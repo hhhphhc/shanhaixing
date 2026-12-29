@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b4944">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; object-src 'none'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>山海行 · 出行手册</title>
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<div id="shell">
+<header><div class="mast">
+<div class="brand"><svg viewBox="0 0 36 34" aria-hidden="true"><circle cx="25" cy="8" r="4" fill="#ffd28b"/><path d="M0 23L12 5L20 16L23 12L36 23Z M8 16L12 10L16 16L12 15Z" fill-rule="evenodd" fill="#f5f6e4"/><path d="M4 27Q11 25 18 27T32 27" fill="none" stroke="#9edab9" stroke-linecap="round" stroke-width="2.3"/></svg>山海行</div>
+<div id="actions"></div>
+</div>
+<div class="hero"><div><h1 id="headline">地铁换乘</h1><div id="subline">正在加载本机数据…</div></div></div></header>
+<main id="main"><div class="card splash">正在展开路线图…<br><small>如长时间未显示，请更新系统 WebView 后重试。</small></div></main>
+<nav id="nav" aria-label="主导航"></nav>
+</div>
+<div id="overlay" hidden><div id="shade"></div><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+<div class="sheetTop"><h2 id="sheetTitle"></h2><button id="close" aria-label="关闭">×</button></div>
+<div id="inner"></div>
+</section></div>
+<div id="toast" role="status" hidden></div>
+<script src="boot.js"></script><script src="metro-data.js"></script><script src="engine.js"></script><script src="rail/info.js"></script>
+<script src="plan.js"></script><script src="ui.js"></script><script src="rail.js"></script><script src="journey.js"></script><script src="start.js"></script>
+<script src="desktop.js"></script><script src="schedule.js"></script></body></html>

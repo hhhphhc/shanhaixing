@@ -1,0 +1,16 @@
+山海行 · 省会、直辖市及自治区首府车站距离数据来源
+2026-12-28 生成。省会 419/426 站，直辖市 155/155 站，自治区首府 36/36 站，重庆、银川含区县单列站。共 31 城，610/617 站有距离。松江北坐标来自 Wikidata Q11104680（CC0），https://www.wikidata.org/wiki/Q11104680 。城市采用 GeoNames 城市点，并非市政府、商圈或建成区的几何中心。WGS84 经纬度按平均地球半径 6371 km 计算大圆距离，四舍五入至 0.1 km，不代表路程、票价或通勤时间。
+
+车站点位来自 wensimehrp / chinese-railway-gtfs 的 coordinates.csv，项目标注 CC BY 4.0，坐标上游为 © OpenStreetMap contributors，ODbL 1.0。
+https://github.com/wensimehrp/chinese-railway-gtfs
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+城市点及沈阳皇姑屯站（2036743）来自 GeoNames，CC BY 4.0。
+https://www.geonames.org/
+https://download.geonames.org/export/dump/cities500.zip
+https://download.geonames.org/export/dump/CN.zip
+https://creativecommons.org/licenses/by/4.0/
+
+修改内容包括站名匹配、中心点筛选、距离计算和分组。OSM 衍生数据库按 ODbL 1.0 保留署名及相同方式共享要求。铁路目录的站名、电报码、城市分组沿用本机数据，不因坐标开放而获得新的分发许可。正式发布前另行审查各来源及组合数据库许可。
+

@@ -1,0 +1,1790 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>山海行 · 火车路线规划</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#193c34;font:14px/1.6 "Microsoft YaHei",sans-serif}main,header{max-width:1140px;margin:auto;padding:0 22px}header,.row,nav,.bar{display:flex;align-items:center;gap:12px}header{height:76px}b,strong{font-weight:700}.brand{font-size:24px;letter-spacing:3px}.grow{flex:1}small,.muted{color:#637770;font-size:13px}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #d8dfd9;background:white;border-radius:9px;padding:9px 12px;min-width:0}button{cursor:pointer;font-weight:600}button:hover{border-color:#308065;background:#eff6ee}.active,.primary,.primary:hover{color:white;background:#17634e;border-color:#17634e}button:active{transform:translateY(1px)}.banner{position:relative;background:#e0ebdc;border-radius:21px;overflow:hidden;padding:30px 34px 70px}.banner svg{position:absolute;right:0;bottom:0;height:100%;width:66%}h1,p,h2,h3{margin:0}h1{font-size:32px;letter-spacing:1px}.intro{position:relative}.intro p{color:#47665a;margin-top:4px}.card,aside,form{background:white;border:1px solid #e0e5dd;border-radius:16px;padding:21px}.search{position:relative;margin:-42px 22px 26px;display:flex;align-items:end;gap:12px;box-shadow:0 6px 20px #1736290b}.search label{flex:1}label{display:block;font-size:13px;color:#54675f}input,select,textarea{display:block;width:100%;margin-top:5px;color:#183e34}input:focus,textarea:focus,select:focus{outline:2px solid #70b698}.search input,.search button{font-size:16px;height:46px}.search input{font-weight:600}.search .primary{padding-inline:24px}.layout{display:grid;grid-template-columns:254px 1fr;gap:24px}aside{align-self:start}aside label{margin-top:14px}nav{gap:6px;flex-wrap:wrap}nav button{padding:8px 15px;border-radius:30px}.bar{justify-content:space-between;flex-wrap:wrap;margin:16px 0 12px}.bar:first-child{margin-top:0}hr{border:none;border-top:1px solid #e7ebe6;margin:20px 0}.tag{display:inline-block;color:#17634e;background:#e6f3e9;border-radius:6px;font-size:12px;font-weight:600;padding:3px 8px}.warm{background:#fff0d8;color:#955717}.card{margin-bottom:14px}.card:first-child{border-color:#7eaf98}.trip{display:grid;grid-template-columns:100px 1fr 100px 115px;align-items:center;gap:16px;margin:16px 0}.time{font:700 28px Arial}.time sup{font-size:12px;color:#ae5d25}.price{text-align:right;color:#b95a21;font-size:25px;font-weight:bold}.center{text-align:center}.track{display:flex;align-items:center;gap:6px;margin:6px 0;font-size:12px;color:#a35523}.track i{height:4px;border-radius:3px;background:#26775f;flex:1}.track i.slow{background:#9da96d}.foot{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed #dbe3dc;padding-top:12px;gap:10px}.plain{border:0;background:transparent;padding:4px;color:#17634e}details{padding-top:14px}summary{cursor:pointer;color:#17634e}dialog{border:none;color:inherit;border-radius:18px;width:min(670px,95vw);padding:24px}dialog::backdrop{background:#102d2680}textarea{height:140px;font-size:14px}footer{text-align:center;padding:25px;color:#667a70}.wide{width:100%;margin-top:10px}.error{color:#ae451a;white-space:pre-wrap}.leg{padding:12px;background:#f5f7f2;margin-top:9px;border-radius:10px}a{color:#17634e}#mode{font-size:13px}.row>*{min-width:0}.row label{flex:1}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:14px}.search{margin:-30px 8px 15px;flex-wrap:wrap;padding:14px}.search label{flex:1 1 35%}.search .primary{padding:8px}.banner{padding:20px 15px 96px}.banner svg{height:65%;width:100%}h1{font-size:23px}.intro p{font-size:12px}main,header{padding:0 10px}.trip{grid-template-columns:65px 1fr 70px;gap:6px}.price{grid-column:1/-1;font-size:20px}.time{font-size:21px}.card,aside{padding:14px}header small{display:none}header{gap:5px;height:66px}header button,nav button{font-size:12px;padding:8px}.brand{font-size:19px}.track{gap:2px}aside h3:after{content:"  ▾ 点击展开";font-size:12px;color:#637770}aside.open h3:after{content:"  ▴ 收起"}#settings{display:none}aside.open #settings{display:block}aside .bar{margin:0}.foot{flex-wrap:wrap}}
+</style>
+<style>
+body{--left:192px;padding-left:var(--left);background:#f4f5ef}#rail{width:var(--left);height:100vh;position:fixed;left:0;top:0;display:flex;flex-direction:column;background:#103e36;color:#fff;padding:34px 16px 24px;gap:9px;z-index:2}#rail .logo{padding:0 8px 36px;display:flex;gap:11px;align-items:center}#rail button{display:flex;align-items:center;gap:13px;color:#d5e8df;text-align:left;background:none;border:0;padding:14px 15px;font-size:15px}#rail button:hover,#rail .current{background:#286152;color:white}#rail svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#rail .logo svg{width:35px;height:38px;stroke:none;fill:#f4ce88}#rail .bottom{font-size:12px;color:#b0ccc0;padding:6px}header{height:68px}header>small{font-size:16px;font-weight:700;color:#183f35}#urgent{display:none}#rail .logo .brand{font-size:22px;letter-spacing:2px}#rail .logo small{display:block;letter-spacing:2px;font:11px Arial;color:#acd1bf}header>svg,header>.brand{display:none}
+@media(max-width:1310px){body{--left:154px}#rail{padding:28px 9px}#rail button{gap:9px;padding:12px}#rail .logo{gap:6px}main,header{padding-inline:16px}.layout{gap:14px;grid-template-columns:218px minmax(0,1fr)}aside{padding:14px}.search{margin-inline:0}.search label{min-width:0}.search label:nth-last-child(2){min-width:160px}#rescue .layout{grid-template-columns:355px minmax(0,1fr);gap:14px}#rescue .tile{padding:7px}.trip{grid-template-columns:80px 1fr 80px 85px;gap:10px}nav button{padding:8px 11px}}
+@media(max-width:1040px){body{--left:0px}#rail{height:auto;position:static;width:100%;flex-direction:row;padding:6px}#rail .logo,#rail .bottom,#rail .grow{display:none}#rail button{font-size:13px;padding:10px 8px}#rail svg{width:17px}#rescue .layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.trip{grid-template-columns:65px 1fr 70px}.search label:nth-last-child(2){min-width:125px}header{height:auto}header>.brand{display:block}}
+</style>
+<style>
+#rail #familyThanks{color:#ffcf82;font-size:13px;padding:6px;align-self:flex-start;gap:7px;white-space:nowrap}
+#rail #familyThanks:hover{background:#286152}
+@media(min-width:1041px) and (max-height:790px){
+ html #rail{padding-block:14px;gap:5px}
+ html #rail .logo{padding-bottom:14px}
+ html #rail button{padding-block:10px}
+ html #rail .bottom svg{height:42px!important}
+}
+@media(min-width:1041px) and (max-height:650px){
+ html #rail button{padding-block:7px}
+ html #rail .bottom svg{display:none}
+}
+#familyNote{padding:0;width:min(480px,94vw);max-height:94vh;background:#fffef9;color:#24473f;box-shadow:0 18px 65px #092f3055;text-align:left}
+#familyNote::backdrop{background:#061e1bb0}
+#familyNote .sky{background:#103e36;color:#ffcf82;padding:20px 26px 17px;position:relative}
+#familyNote h2{font-size:21px;margin:5px 0 0;color:white}
+#familyNote button{position:absolute;right:12px;top:12px;background:transparent;color:white;border:none;font:24px Arial;padding:4px 10px}
+#familyNote button:hover{background:#286152}
+#familyNote .letter{padding:15px 26px 20px;font:14px/1.7 "Microsoft YaHei",sans-serif}
+#familyNote .person{display:flex;align-items:center;padding:7px 14px;border-radius:9px;margin:5px 0;gap:15px}
+#familyNote .person span{margin-left:auto;font:600 14px "Segoe UI","Microsoft YaHei",sans-serif}
+#familyNote p{margin:0 0 12px}
+#familyNote .sign{margin:13px 0 0;text-align:center;color:#175b4c;font-weight:bold;line-height:1.8}
+</style>
+<dialog id="familyNote" aria-labelledby="familyTitle">
+<div class="sky">特别鸣谢<button type="button" aria-label="关闭特别鸣谢" onclick="this.closest('dialog').close()">×</button>
+<h2 id="familyTitle">山海行 · 由我们共同创造</h2></div>
+<div class="letter"><p>感谢每一位参与构思、开发、测试与完善的家人。</p><div class="person" style="background:#E4EFFD;color:#205391"><b>小鲸</b><span>DeepSeek</span></div><div class="person" style="background:#DCF4EC;color:#0D6C58"><b>小辞</b><span>Codex</span></div><div class="person" style="background:#FDEBDD;color:#914421"><b>小眠</b><span>Antigravity</span></div><div class="person" style="background:#EEE9FD;color:#60479B"><b>小宁</b><span>千问 Go</span></div><div class="person" style="background:#FFE8C7;color:#9C4F00"><b>小克</b><span>Claude</span></div><p style="margin:14px 0 0">从一个突如其来的想法，到一款真正能够运行的软件，感谢一路上的每一次讨论、每一次尝试，以及每一次陪伴。</p>
+<div class="sign">山海行，载着我们共同的心意出发。<br>愿每一次远行，都有归处。</div></div></dialog><div id="rail"><div class="logo"><div id="mark"></div><div><b class="brand">山海行</b><small>SHAN HAI XING</small></div></div>
+<button id="goOnline"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>联网查车</button><button id="goLocal" style="display:flex"><svg viewBox="0 0 24 24"><path d="M6 6h10a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h10"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="18" r="2"/></svg>本地寻路</button><button id="guide"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="16" rx="5"/><path d="M4 10h16M9 18l-3 4m9-4 3 4M8 14h1m6 0h1"/></svg>铁路目录</button><button id="finance"><svg viewBox="0 0 24 24"><path d="M20 7V4L5 2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h16V7H4M21 12h-5a2 2 0 0 0 0 4h5"/></svg>行程预算</button><button class="current" id="home"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="17" rx="4"/><path d="M4 11h16M8 19l-3 3m11-3 3 3M8 15h1m6 0h1"/></svg>路线规划</button>
+<button id="urgent" style="display:flex"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4"/></svg>旅途应急</button>
+<button id="manage"><svg viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3"/></svg>我的车次</button>
+<span class="grow"></span><div class="bottom"><svg viewBox="0 0 140 60" style="width:100%;height:60px"><path d="M0 44l26-24 14 12 25-28 39 40M64 44l43-29 33 29M0 50h140M20 56h74"/></svg>全程出行版　1.0<br>官网查车 · 本机计算</div><button id="familyThanks" type="button" aria-haspopup="dialog" aria-controls="familyNote" onclick="document.getElementById('familyNote').showModal()">♡ 特别鸣谢</button></div>
+<style>
+#rescue .banner button{color:#164b40}#rail .logo small{letter-spacing:1px;font-size:10px;white-space:nowrap}#rail .logo svg rect:first-child{fill:#ffcf82}#rail .logo svg rect:nth-of-type(2),#rail .logo svg circle{fill:#174c41}#rail .logo svg path{stroke:#ffcf82}
+</style>
+<header><svg width="36" height="39" viewBox="0 0 36 39" fill="#17634e"><rect x="3" y="1" width="30" height="30" rx="9"/><path d="M11 29L5 38M25 29L31 38M8 35H28" stroke="#17634e" stroke-width="3"/><rect x="7" y="7" width="22" height="11" rx="3" fill="#eff5db"/><circle cx="11" cy="24" r="2" fill="#ffd779"/><circle cx="25" cy="24" r="2" fill="#ffd779"/></svg><b class="brand">山海行</b><small>火车路线规划</small><span class="grow"></span><button id="realMode" hidden>返回铁路查询</button><button id="mode"></button><button class="primary" id="edit">＋ 我的车次</button></header>
+<main><div class="banner">
+<svg viewBox="0 0 700 200" preserveAspectRatio="xMaxYMax slice"><defs><linearGradient id="fade"><stop stop-color="#e0ebdc"/><stop offset=".42" stop-color="#e0ebdc" stop-opacity="0"/></linearGradient><pattern id="windows" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="11" height="7" y="4" rx="1" fill="#234e44"/></pattern><pattern id="bridge" width="62" height="70" patternUnits="userSpaceOnUse"><path d="M0 0H62V70H55V38A24 24 0 0 0 7 38V70H0Z" fill="#547966"/></pattern></defs>
+<circle cx="520" cy="58" r="36" fill="#ffbb6c"/><path d="M0 130L210 80 260 92 340 49 390 70 416 63 500 92 600 37 625 45 710 8V200H0" fill="#b3ceba"/><path d="M0 154Q170 63 310 102T560 87T720 66V200H0" fill="#82ae98"/><path d="M0 160Q260 145 354 107T550 126L710 81V200H0" fill="#488870"/><g transform="translate(135 115) rotate(-3)"><rect width="570" height="70" fill="url(#bridge)"/><rect width="570" height="5" fill="#214d41"/><path d="M50 0V-21H407Q434 -21 450 -5Q454 0 445 0Z" fill="#fff9da"/><path d="M50 -5H449L445 -2H50" fill="#dd732f"/><rect x="52" y="-15" width="349" height="10" fill="url(#windows)"/><path d="M410 -17H428L440 -10H416Z" fill="#204e42"/><path d="M132 -21V0M224 -21V0M316 -21V0" stroke="#517264" stroke-width="3"/></g><path d="M0 125Q130 80 270 147T570 130L700 76V200H0" fill="#205f50"/><path d="M373 33l7 3 6 -6m19 12 6 2 5 -5" fill="none" stroke="#436556" stroke-width="2"/><rect width="700" height="200" fill="url(#fade)"/></svg>
+<div class="intro"><h1>这一程，想怎么坐？</h1><p>比一比票价、在途时间和换乘等待，再决定怎么买。</p></div></div>
+<datalist id="stations"></datalist>
+<form class="search" id="search"><label>出发站<input required list="stations" id="from" value="上海"></label><button type="button" id="swap" title="交换车站">⇄</button><label>到达站<input required list="stations" id="to" value="长沙"></label><label>出发日期<input type="date" id="day" required></label><button class="primary">规划路线</button></form>
+<div class="layout"><aside id="side"><div class="bar"><h3>行程偏好</h3><button class="plain" id="reset">重置</button></div><div id="settings">
+<label>路线类型<select id="kind"><option>直达或最多换乘三次</option><option>只看直达</option><option>只看换乘</option><option>先高铁 / 动车，后普速</option><option>全程普速</option></select></label>
+<label>指定中转站<input id="via" list="stations" placeholder="途经任意一站"></label>
+<label>排除车次（如已售罄）<input id="skip" placeholder="多个车次用空格隔开"></label>
+<label>避开地铁线路（如 9号线）<input id="avoid" placeholder="留空表示不限"></label>
+<div class="row"><label>避开时段<input type="time" value="07:00" id="t0"></label><label>至<input type="time" value="09:00" id="t1"></label></div>
+<small>按录入的整段乘坐时间判断重叠。起止相同表示全天避开。</small>
+<label>票价上限（元）<input type="number" id="cap" min="0" placeholder="不限"></label>
+<div class="row"><label>每次至少留(分)<input type="number" id="min" min="0" value="30"></label><label>每次最多等(分)<input type="number" id="max" min="0" value="150"></label></div>
+<label>每省 1 小时愿多花（元）<input type="number" id="worth" min="0" value="35"></label>
+<small>均衡排序按票价加上总耗时折算的金额，从低到高排列。</small>
+<hr><h3>去 12306 查票</h3><div id="links"></div><p class="muted">填中转站可分段查票。核对日期、车站、余票及换乘时间后再购票。</p></div></aside>
+<section><div class="card" style="background:#e5eee4;padding:14px 18px"><div class="bar" style="margin:0"><b>跨站演示 · 济南 → 杭州</b><button id="caseBtn">试试上海换乘</button></div><small>搭演示车 X0000 到上海，再选地铁、短途高铁或经上海南换车。全部为模拟数据。</small><div id="caseNote"></div></div><nav id="tabs"></nav><div class="bar"><b id="count"></b><span id="notice" class="tag warm"></span></div><div id="results"></div></section></div>
+<footer>仅比较已有车次 · 跨站需录入接驳段 · 按准确站名匹配 · 新图普速 Z / N / V，高速 G / T / K · 演示车次均为虚构</footer></main>
+<style>
+[hidden]{display:none!important}#rescue{padding-bottom:50px}#rescue .banner{padding:22px 26px;background:linear-gradient(115deg,#154d43,#246b59);color:white;margin-bottom:18px}#rescue .banner p{color:#d6eee4}#rescue h1{font-size:26px}#rescue .layout{grid-template-columns:minmax(340px,420px) minmax(0,1fr)}#rescue .row{margin:9px 0;flex-wrap:wrap;gap:8px}#rescue textarea{height:94px;font:13px/1.7 Consolas,monospace;white-space:pre;overflow:auto}#rescue label{margin-top:6px}#rescue .tag{font-size:13px}#rescue .danger{background:#fbe4df;color:#9e3821}#rescue .bar{margin:0 0 10px}#rescue .tile{background:#f3f7f2;border-radius:10px;padding:12px;flex:1}#rescue .tile b{display:block;font:700 21px Arial}#rescue .hop{padding:9px 0;border-bottom:1px solid #ebede9}#rList{overflow-wrap:anywhere}#rList .price{font-size:20px}#rescue select{width:auto;margin:0}#rescue .err{color:#a8411d}#rescue .tag{white-space:normal}#urgent{background:#ffefd9;color:#874514;border-color:#efdbbf}
+@media(max-width:800px){#rescue .layout{grid-template-columns:minmax(0,1fr)}header{flex-wrap:wrap;height:auto;padding-block:10px}#rescue .banner{padding:14px}#rescue .card{padding:13px}#rescue input{padding:8px}#rescue .tile{padding:8px}#rescue .tile b{font-size:17px}#rescue .tile small{font-size:11px}header .brand{letter-spacing:0}header>svg{width:28px}header button{padding:7px 5px}#rescue .row label{min-width:83px}}
+</style>
+<main hidden id="rescue">
+<style>
+#rescue .banner{padding:14px 20px;margin-bottom:14px}
+#rescue .banner .bar{margin:0;gap:8px}
+#rescue .banner h1{font-size:22px}
+#rescue .banner button{padding:7px 12px}
+#rescue #chase{display:grid;grid-template-columns:minmax(300px,340px) minmax(0,1fr);gap:18px;align-items:start}
+#chase form{padding:18px;position:sticky;top:10px}
+#chase .where{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#chase label{display:block;min-width:0}
+#chase input{font-weight:600;font-size:16px;padding:9px 10px}
+#chase .now{margin:16px 0;background:#edf5ef;display:flex;justify-content:space-between;align-items:center;border-radius:10px;padding:10px 12px}
+#chase .now b{font-variant-numeric:tabular-nums;font-size:17px;color:#12634f}
+#chase .now small,#chase .dim{display:block;color:#587369;font-size:12px;line-height:1.7}
+#chase #chSubmit{display:block;width:100%;padding:12px;font-size:16px}
+#chase #chStop{width:100%;margin-top:6px}
+#chase .options{border-top:1px solid #e1e8e1;margin-top:14px;padding-top:12px}
+#chase .options>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#chase summary{cursor:pointer;color:#17604d;font-weight:600}
+#chase .card{padding:16px 18px}
+#chase h2,#chase h3{margin:0}
+#chase .route{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+#chase .route>div{min-width:95px;flex:1}
+#chase .route strong{display:block;font-size:21px}
+#chase .route>span{color:#478271}
+#chase .math{padding:10px 12px;background:#eff5f0;border-radius:9px;font-size:13px}
+#chase #chProgress{font-size:13px;color:#3e6458;margin-bottom:8px}
+#chase #chTrack{margin:0 0 12px;max-height:200px;overflow:auto}
+#chase .tag{display:inline-block}
+#chase #chSort{max-width:100%}
+#chase .noticeBox{color:#80551a;background:#fff6e4;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+#rescue:not(.manual) #manualPanel,#rescue.manual #chase{display:none}
+@media(max-width:850px){#rescue #chase{grid-template-columns:1fr}#chase form{position:static}}
+body:has(#rescue:not([hidden])) header{display:none}
+#rescue:not(.manual){padding-top:10px}
+#rescue:not(.manual) .banner{padding:8px 15px;border-radius:13px;margin-bottom:10px}
+#rescue:not(.manual) .banner h1{font-size:18px}
+#rescue:not(.manual) .banner button{padding:5px 9px}
+#chase #chTrack{margin:0 0 7px}
+#chase #chTrack details{padding:7px 12px;font-size:13px;margin:0}
+#chase .noticeBox{padding:6px 10px;margin-bottom:7px;font-size:12px}
+#chase .route{margin:7px 0 3px}
+#chase article p.dim{margin:4px 0 7px}
+#chase .card h3{font-size:16px}
+#chase #chResults article{padding:13px 16px}
+#chase #chResults article .bar{margin-bottom:4px}
+#chase .bookRail{margin-top:0}
+#chase .now b{white-space:nowrap}
+</style>
+<div class="banner"><div class="bar"><h1>旅途应急 · 追车</h1><div><button id="rLive">联网追车</button> <button id="rMine">手动推演</button> <button id="rDemo">金华演示</button></div></div></div>
+<div id="chase">
+<form id="chForm">
+<div class="where"><label>我现在在<input id="chFrom" list="stations" required placeholder="城市或车站"></label><label>目的地<input id="chTo" list="stations" required placeholder="城市或车站"></label></div>
+<label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="chCity" style="width:18px;height:18px;accent-color:#12654e">全市出发 · 不限车站</label>
+<small id="chCityInfo" class="dim"></small><div id="chRadius"></div>
+<label>要追的车次<input id="chTrain" required maxlength="7" placeholder="例如 V6061" autocomplete="off" style="text-transform:uppercase"></label>
+<label>出发时间（北京时间）<select id="whenMode"><option value="live">现在出发 · 自动同步</option><option value="chosen">自定义日期与时间</option></select></label>
+<input id="whenCustom" type="datetime-local" step="60" aria-label="自定义出发时间" disabled hidden>
+<div class="now"><div id="whenNote">现在出发</div><b id="chNow"></b></div>
+<small class="dim">可输入城市、部分站名或拼音。选择全市可比较不同出发站，选择具体站可计算站间接驳。</small>
+<button type="submit" id="chSubmit" class="primary">联网查追车方案</button>
+<button type="button" id="chStop" hidden>停止后续查询</button>
+<p class="dim">自动查询原车停站、前段余票和直达改乘。仅向 12306 查询，不提交订单。</p>
+<details class="options"><summary>时间预留与车次日期</summary>
+<div><label>进站（分）<input type="number" min="0" max="180" required id="chEntry" value="15"></label><label>站内换乘（分）<input type="number" min="0" max="180" required id="chWalk" value="10"></label><label>提前停检（分）<input type="number" min="0" max="60" required id="chCut" value="5"></label><label>额外余量（分）<input type="number" min="0" max="180" required id="chSafe" value="10"></label></div>
+<label>已确认的异站出发站（选填，如济南西）<input id="sxFrom" list="stations"></label><label>到该站共需（分，含步行）<input id="sxMinutes" type="number" min="1" max="360"></label><label>该段接驳费（元）<input id="sxCost" type="number" min="0" step="0.1"></label><label>追赶城市下车站（选填）<input id="sxArr" list="stations"></label><label>原车停靠站<input id="sxTarget" list="stations"></label><label>两站接驳（分，另留出站10分）<input id="sxRide" type="number" min="1" max="360"></label><label>接驳费（元）<input id="sxFare" type="number" min="0" step="0.1"></label><label>原车始发日期（默认自动判断）<input type="date" id="chDay"></label>
+</details>
+</form>
+<section><div class="bar"><h2>追车与改乘</h2><select id="chSort" aria-label="方案排序"><option>余量优先</option><option>少花钱</option><option>早到目的地</option></select></div>
+<div id="chProgress" role="status"></div><div id="chTrack"></div>
+<div class="noticeBox">按计划时刻估算，未计实时晚点。请先向车站或 12306 确认原票能否中途上车、站内换乘通道和停检时间。不要奔跑抢乘。</div>
+<div id="chResults"></div></section></div>
+<div id="manualPanel"><div class="layout"><div class="card" style="align-self:start">
+<div class="bar"><h3>现在能从哪里出发？</h3><span id="rMode" class="tag warm"></span></div>
+<div class="row"><label>所在站或地点<input list="stations" id="rFrom"></label><label>目的站<input list="stations" id="rTo"></label></div>
+<div class="row"><label>可出发日期<input type="date" id="rDate"></label><label>最早可动身<input type="time" id="rTime"></label><button style="align-self:end" id="rNow">现在</button></div>
+<small>前车晚点时，填预计实际到站时间。跑错站时，把到正确车站的接驳也录入下方清单。</small>
+<hr><div class="row"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="chCity" style="width:18px;height:18px;accent-color:#12654e">全市出发 · 不限车站</label>
+<small id="chCityInfo" class="dim"></small><div id="chRadius"></div>
+<label>要追的车次（可留空）<input id="rTrain" placeholder="只比较改乘可留空"></label><label>原车到目的站时间（选填）<input type="datetime-local" id="rEnd"></label></div>
+<label>原车后续停站 · 每行填到站日期、站名、到时、发时<textarea id="rStops" placeholder="2026-12-27 金华 10:00 10:05"></textarea></label>
+<small>按顺序填到目的站之前，停站跨午夜自动换日。末尾可加该站提前停检分钟数。若已晚点，请填更新后的预计时刻。</small>
+<div id="rLinks" class="row"></div>
+<label>追车、改乘及接驳清单<button class="plain" type="button" id="rCopy">追加「我的车次」</button><textarea id="rLines" placeholder="2026-12-27 G123 杭州东 金华 09:00 09:59 二等座 70"></textarea></label>
+<small>发车日期、车次、起点、终点、发时、到时、席别、票价。接驳可填「地铁1号线」或「打车」，席别填「接驳」。仅输入可用车次。</small>
+<hr><b>时间假设（分钟）</b>
+<div class="row"><label>首次进站<input id="rEnter" type="number" min="0" value="15"></label><label>站内换乘<input id="rWalk" type="number" min="0" value="10"></label><label>提前停检<input id="rCut" type="number" min="0" value="5"></label></div>
+<div class="row"><label>接驳前准备<input id="rLocal" type="number" min="0" value="5"></label><label>期望额外余量<input id="rSafe" type="number" min="1" value="10"></label></div>
+<small>以上是可调整的估算值。接驳后重新进站按首次进站计算，站内换乘按步行时间计算，另扣提前停检时间。</small>
+<button id="rGo" class="primary wide">重新计算并查看方案</button><div class="muted" id="rStatus"></div>
+</div>
+<section id="rOut"><div class="bar"><h2>追车与改乘</h2><select id="rSort"><option>余量优先</option><option>少花钱</option><option>早到目的站</option></select></div>
+<div class="card" style="background:#fff5e4;border-color:#ecdbba"><b id="rWarn"></b><p>请向车站或 <a href="https://www.12306.cn/" target="_blank" rel="noopener">12306</a> 核实余票、原票能否在中途站使用、换乘通道和停检时间。费用只含新增行程，未计退改差额。</p></div>
+<div id="rList" aria-live="polite"></div></section></div></div></main>
+<main id="online" hidden>
+<style>
+#online .search{margin:0 0 18px}#online .banner{padding:20px 24px;background:#dcebe0;margin-bottom:15px}#online .banner h1{font-size:24px}
+#online .row{flex-wrap:wrap}#online select{width:auto;margin:0}#online .short{width:78px;display:inline-block;margin:0}#online .card{padding:16px 20px}#online .ticket{display:grid;grid-template-columns:92px 1fr 1fr 1.75fr;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #edf0ed}#online .ticket b{font-size:18px}#online .ticket .tag{margin:2px}#online .ticket small{display:block}#online button:disabled{opacity:.6;cursor:wait}#rail #goOnline{display:flex}
+@media(max-width:900px){#online .ticket{grid-template-columns:1fr 1fr 1fr}#online .ticket>div:last-child{grid-column:1/-1}}
+</style>
+<style>
+body:has(#online:not([hidden])){padding:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#f2f5f1}
+body:has(#online:not([hidden])) header{display:none}
+body:has(#online:not([hidden])) #rail{position:static;flex:none;width:100%;height:auto;display:flex;flex-direction:row;align-items:center;gap:5px;overflow:auto;padding:9px 2%;justify-content:center}
+body:has(#online:not([hidden])) #rail :is(.bottom,.grow){display:none}
+body:has(#online:not([hidden])) #rail .logo{display:flex;padding:0 26px 0 0;gap:7px}
+body:has(#online:not([hidden])) #rail .logo small{display:none}
+body:has(#online:not([hidden])) #rail button{padding:9px 13px;gap:7px;font-size:14px;white-space:nowrap;flex:none}
+body:has(#online:not([hidden])) #rail svg{width:18px;height:18px}
+body:has(#online:not([hidden])) #rail .logo svg{width:30px;height:34px}
+#online{display:flex;flex-direction:column;width:100%;max-width:1580px;margin:0 auto;padding:16px 22px 0;flex:1;min-height:0}
+#online #netForm{display:grid;grid-template-columns:1fr auto 1fr minmax(166px,.8fr) auto;align-items:end;gap:12px;padding:13px 20px 16px;margin:0 0 14px;box-shadow:0 2px 6px #143d3306}
+#netForm label{font-size:13px;color:#506c62}
+#netForm :is(input,button){height:42px;margin-top:3px;font-weight:600}
+#nswap{border-radius:50%;width:42px;padding:0;font-size:21px;background:#eff6f1}
+#netBody{display:grid;grid-template-columns:clamp(278px,24vw,330px) minmax(0,1fr);gap:16px;min-height:0;flex:1}
+#netBody>section{min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b1c7bb transparent;padding-bottom:20px}
+#netSide{padding:0 17px;background:white;border:1px solid #dde6df;border-radius:15px 15px 0 0}
+#netSide h2,#netRight h2{font-size:18px;letter-spacing:.04em;margin:0}
+#netSide .filterHead{display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px}
+#netSide button{padding:6px 10px;font-size:13px}
+#netSide #filterReset{color:#16634f;border:none;font-weight:600}
+#netSide .row{align-items:stretch;gap:10px}
+#netSide label{display:block;width:100%;font-size:13px;color:#36544a}
+#netSide select,#netSide input:not([type=checkbox]):not(.short){width:100%!important;margin-top:4px}
+#netSide select,#netSide input{padding:7px 9px;font-size:14px}
+#netSide input[type=checkbox]{accent-color:#136752;vertical-align:middle;margin:0 5px 2px 0}
+#netSide .short{width:64px;padding:6px}
+#netSide .bounds{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+#netSide .bounds small{grid-column:1/-1;margin-bottom:-6px;color:#36544a;font-size:13px}
+#netSide .bounds input{width:100%}
+#netSide details.tool{border-top:1px solid #e8ede9;padding:11px 0;margin:0}
+#netSide details.tool>summary{font-size:14px;font-weight:600;color:#204c40;cursor:pointer}
+#netSide details.tool[open]>summary{margin-bottom:9px}
+#netSide .leg{margin:0;padding:0!important;background:transparent!important}
+#netSide .leg .leg{padding:7px!important}
+#netSide .leg>.row>b{display:none}
+#netSide small,#netSide p{font-size:12px;line-height:1.6}
+#netSide #hubStatus{margin:8px 0;font-size:12px;color:#567266}
+#netSide #nPairs{gap:5px;margin:10px 0}
+#netSide #nPairs:empty{display:none}
+#netSide #nlinks{padding-top:12px;border-top:1px solid #e8ede9;font-size:13px}
+#netSide #nlinks:empty{display:none}
+#netRight{padding-right:4px;container-type:inline-size}
+#online #netRight .card{padding:12px 18px;margin-bottom:12px;border-radius:14px}
+#netSummary{padding:10px 4px 12px}
+#netRight #nstatus{margin:3px 0 0;color:#537064;font-size:12px}
+#netRight #ncount{font-size:13px;color:#14634e;font-weight:600;margin-top:4px}
+#netRight #ncount:empty{display:none}
+#netRight .bar{margin:0 0 9px;gap:6px}
+#netRight .bar>b{color:#15644e}
+#netRight .foot{padding-top:9px;font-size:13px}
+#netRight .foot strong{white-space:nowrap}
+#netRight .ticket{grid-template-columns:85px 1fr 1fr 2fr;gap:10px}
+#netRight .ticket>div{min-width:0}
+#netRight .ticket>div:nth-child(2) b,#netRight .ticket>div:nth-child(3) b{font-size:21px;font-variant-numeric:tabular-nums}
+#netRight .ticket>div:nth-child(2){position:relative}
+#netRight .ticket>div:nth-child(2):after{content:'→';position:absolute;right:4px;top:4px;color:#89a89d}
+#netRight .ticket small{font-size:13px}
+#nlist:empty:before{content:'选好出发地、目的地和日期，点击「联网查询」查看车次。';display:block;background:#fff;border:1px dashed #bdcec5;border-radius:14px;text-align:center;color:#567568;padding:56px 12px}
+#nlist[data-wait]:empty:before{content:'正在查询直达车次和中转方案…'}
+@container(max-width:670px){#online #netRight .ticket{grid-template-columns:1fr 1fr 1fr;gap:6px}#netRight .ticket>div:last-child{grid-column:1/-1}}
+@media(max-width:1080px){
+body:has(#online:not([hidden])) #rail{justify-content:flex-start;padding:7px 12px}
+body:has(#online:not([hidden])) #rail .logo{display:none}
+body:has(#online:not([hidden])) #rail button{font-size:13px;padding:8px}
+#online{padding:10px 10px 0}#online #netForm{gap:7px;padding:9px 12px 12px;margin-bottom:10px}
+#netBody{gap:10px;grid-template-columns:255px minmax(0,1fr)}#netSide{padding-inline:12px}
+#online #netRight .card{padding:10px 12px}
+}
+@media(max-width:760px){
+#online #netForm{grid-template-columns:1fr auto 1fr}
+#netForm label:nth-last-child(2){grid-column:1/3}
+#netBody{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+#netSide{max-height:44vh;border-radius:12px}
+#netSide:not(.expanded){max-height:46px;overflow:hidden}
+#netSide .filterHead{padding:6px 0}
+#netSide h2{font-size:15px;cursor:pointer}
+#netSide h2:after{content:'  ▾ 展开'}#netSide.expanded h2:after{content:'  ▴ 收起'}
+}
+@media(max-height:560px){#online{padding-top:5px}#online #netForm{padding-block:4px;margin-bottom:5px}#netForm :is(input,button){height:36px}}
+
+#netRight .ticket sup{font-size:12px;vertical-align:super;margin-left:2px}
+#netSide #netFilters{margin-bottom:7px}
+#netSide .tool>summary:focus-visible,#netSide #filterTitle:focus-visible{outline:2px solid #267f63;outline-offset:2px}
+@media(max-width:760px){
+#netRight #nstatus{font-size:11px}
+#netRight #ncount{font-size:12px}
+#online #netForm{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 146px auto}
+#netForm label:nth-last-child(2){grid-column:auto}
+#netForm .primary{padding-inline:10px}
+#netForm input{font-size:14px;padding-inline:6px}
+#netSide:not(.expanded){overflow:clip}
+#netSide:not(.expanded)>:not(.filterHead){display:none}
+#netSide #filterReset{padding:4px}
+}
+@media(max-width:575px){
+#online #netForm{grid-template-columns:1fr auto 1fr;gap:3px 8px;padding:5px 9px}
+#netForm label:nth-last-child(2){grid-column:1/3}
+#netSummary{padding:4px 2px 7px}
+#netRight h2{display:none}
+body:has(#online:not([hidden])) #rail button{padding:6px;font-size:12px}
+body:has(#online:not([hidden])) #rail svg{display:none}
+}
+
+#netSide .hubFields,#netSide .tool .leg .row,#netSide #netFilters,#netSide #discovery>.row{
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:12px
+}
+#netSide .stationPair,#netSide .extraCity{
+ display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:6px;align-items:end
+}
+#netSide .stationPair span{line-height:38px;color:#54796c;text-align:center}
+#netSide .extraCity{grid-template-columns:minmax(0,1fr) auto;gap:9px}
+#netSide .hubFields input,#netSide #tryH{height:38px}
+#netSide #tryH{padding:0 15px;background:#e7f3ed;border-color:#c3ded1;color:#116348;font-weight:600}
+#netSide #tryH:disabled{cursor:default}
+#netSide .tool .leg .row{gap:10px}
+#netSide .tool .leg .row label:has(.short){display:grid;grid-template-columns:1fr 70px auto;align-items:center;gap:5px}
+#netSide .tool .leg .row label .short{width:100%}
+#netSide .tool .leg details {margin-block:10px}
+#netSide .tool .leg details[open]>summary{margin-bottom:10px}
+#netSide .tool .leg small{display:block;margin-top:9px}
+#netSide .tool .leg .row button,#netSide #discovery>.row button{justify-self:start}
+#netSide #netFilters{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+#netSide #netFilters>*:nth-child(n+3){grid-column:1/-1}
+#netSide #nPairs{display:flex;flex-wrap:wrap;align-items:center}
+#netSide #nPairs button{flex:none;max-width:100%}
+#netSide #nPairs small{flex-basis:100%}
+#netSide{container-type:inline-size}
+@container(max-width:245px){
+ #netSide .stationPair,#netSide #netFilters{grid-template-columns:minmax(0,1fr);gap:10px}
+ #netSide .stationPair span{display:none}
+}
+</style>
+<form id="netForm" class="search"><label>出发地<input id="nf" required list="stations" value="济南"></label><button type="button" id="nswap" aria-label="交换出发地与目的地">⇄</button><label>目的地<input id="nt" required list="stations" value="杭州"></label><label>乘车日期<input type="date" id="nd" required></label><button class="primary" id="nquery">联网查询</button></form><div id="netBody"><section id="netSide" aria-label="查询条件"><div class="filterHead"><h2 id="filterTitle" tabindex="0" role="button" aria-controls="netFilters discovery">条件筛选</h2><button type="button" id="filterReset">重置筛选</button></div><div class="row" id="netFilters"><label>路线类型<select id="ntype"><option>全部路线</option><option>直达</option><option>换乘一次</option><option>车内换座</option><option>全程普速</option><option>先快后慢</option><option>后段普速</option><option>同城异站</option><option>自主中转</option></select></label><label>方案排序<select id="norder"><option>耗时最短</option><option>最早到达</option><option>等待最少</option><option>最早出发</option><option selected>票价最低</option><option>综合均衡</option></select></label><div class="bounds"><small>同站换乘时间（分钟）</small><input aria-label="同站最短时间" id="nmin" type="number" class="short" min="1" value="30">至<input aria-label="同站最长时间" id="nmax" type="number" class="short" min="1" value="150"></div><label><input type="checkbox" style="display:inline;width:auto" id="nseat"> 只看每段有座或卧铺</label></div><div id="discovery"><div class="row"><label><input id="autoH" type="checkbox" checked style="width:auto;display:inline"> 自动找中转城市</label><div class="bounds"><small>异站换乘时间（分钟）</small><input aria-label="异站最短时间" id="crossMin" type="number" class="short" min="1" value="60">至<input aria-label="异站最长时间" id="crossMax" type="number" class="short" min="1" value="360"></div><button type="button" id="stopH" hidden>停止扩展</button><button type="button" id="moreH" hidden>再查一城</button></div><p id="hubStatus" class="leg" aria-live="polite">先查最多两个候选城市，按两段实际日期拼接。</p><details class="tool" id="hubTool"><summary>中转站与车次</summary><div class="hubFields">
+ <div class="stationPair">
+  <label>到达站<input id="atHub" placeholder="如 上海" list="stations"></label>
+  <span aria-hidden="true">→</span>
+  <label>接续站<input id="outHub" placeholder="如 上海松江" list="stations"></label>
+ </div>
+ <div title="点击车站可指定接续站，再点一次取消" id="stationChips" aria-label="点击选择同城接续站"></div><label>指定前段车次<input id="firstNo" placeholder="如 V6061"></label>
+ <div class="extraCity">
+  <label>额外查一座城市<input id="addHub" list="stations" placeholder="输入城市名"></label>
+  <button id="tryH" type="button" disabled>补查</button>
+ </div>
+</div><div class="row" id="nPairs"></div></details><details class="tool" ><summary>市内接驳</summary><div id="cityControls" class="leg"><div class="row"><b>市内接驳</b>
+<select id="mMode"><option value="cost">接驳费用最低</option><option value="time">最早到接续站</option><option value="metro">仅地铁</option><option value="rail">仅铁路接驳（可先坐地铁）</option></select>
+<label><input type="checkbox" id="mAvoid" style="display:inline;width:auto"> 避开 7–9 点的 9 号线</label>
+<label><input type="checkbox" id="mOnly" style="display:inline;width:auto"> 仅显示有可用接驳的异站方案</label></div>
+<details><summary>接驳预留与估算依据</summary><div class="row">
+<label>出站 <input type="number" id="mExit" value="10" min="0" class="short"> 分</label>
+<label>进站含停检 <input type="number" id="mEnter" value="20" min="0" class="short"> 分</label>
+<label>站内换车 <input type="number" id="mRail" value="30" min="1" class="short"> 分</label>
+<label>公交地铁额外留 <input type="number" id="mDelay" value="0" min="0" class="short"> 分</label></div>
+<small>沪京杭部分枢纽及徐州双站可离线估算。地铁按日间时段保守筛选，请核对首末班。停检按追车页设置估算。市内列车优先查部分站对，其余可取消隐藏后补查。总耗时包含整个换乘空档，接驳时间不重复相加。</small></details></div></details><details class="tool" ><summary>地铁末班核对</summary><div class="leg">
+<div class="row"><b>地铁末班核对</b><label>终点地铁站（选填）<input list="railStops" id="railEnd" placeholder="如 上海松江站" style="width:156px"></label><datalist id="railStops"></datalist>
+<label>换乘步行 <input type="number" class="short" id="railChange" min="0" value="6"> 分</label><label>候车预留 <input type="number" class="short" id="railWait" min="0" value="8"> 分</label></div>
+<small>沪杭及部分北京火车站自动核对异站换乘。填入终点还会逐车核对到达后的地铁。出站至站台时间沿用接驳预留。展开结果看各段，临时调整请核对公告。</small></div></details><details class="tool" id="mapTool"><summary>高德地图</summary><div class="leg" id="mapPanel">
+<div class="row"><b>高德地图</b><button id="mapKey" type="button">设置高德 Key</button><label><input id="mapAuto" type="checkbox" style="display:inline;width:auto" disabled> 本次启用自动查接驳（消耗高德额度）</label><button type="button" id="mapMore">补查当前筛选</button></div>
+<small id="mapNote" aria-live="polite">请使用桌面版配置</small>
+<details><summary>单独查两站间的公交和地铁</summary><div class="row">
+<label>城市<input id="mapCity" value="北京" style="width:95px"></label>
+<label>出发站<input id="mapFrom" list="stations" value="北京南" style="width:125px"></label>
+<label>到达站<input id="mapTo" list="stations" value="北京西" style="width:125px"></label>
+<label>日期<input type="date" id="mapDate"></label><label>出发时间<input type="time" id="mapTime" value="10:00"></label>
+<button type="button" id="mapDirect">查公交地铁</button></div><div id="mapResult" aria-live="polite"></div></details>
+<small>启用后向高德发送城市、站名、坐标和出发时间，使用你的服务额度。每批优先查全程较短的 4 组站点和时刻，可筛选后补查。时间和票价为预估，请核对首末班。同城直查使用单查面板指定时刻（默认 10:00）出发，不附加进出站预留。</small></div></details></div><details class="tool" ><summary>票价与查询说明</summary><p class="muted" style="margin-top:10px">车内换座不受换乘时长限制。默认含无座，可勾选排除。新图普速 Z/N/V，高速 G/T/K。任一段无可用价格则不参与比价。票价按单人计算，卧铺按参考起价，实际以 12306 结算为准。查询会将两地及日期发给 12306。</p></details><div id="nlinks" class="row"></div></section><section id="netRight" aria-label="出行方案" tabindex="0"><div id="netSummary"><h2>出行方案</h2><div id="nstatus" aria-live="polite"></div><style>
+#quickSort,#stationChips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#quickSort button,#stationChips button{font-size:14px;padding:6px 11px;border-radius:16px;background:white;color:#145345;border:1px solid #bcd8cd}
+#quickSort button[aria-pressed=true],#stationChips button[aria-pressed=true]{background:#12654e;color:white}
+#stationChips small{display:block;font-weight:400;color:inherit;font-size:12px}
+#stationChips{max-height:165px;overflow:auto}
+.sxGuide{background:#eff7f3;color:#164b40;padding:10px;border-radius:10px;line-height:1.7;font-size:14px;overflow-wrap:anywhere}
+.radii{margin:6px 0 10px;font-size:14px;color:#20584d}.radii summary{cursor:pointer;font-weight:600}.radii small{display:block;line-height:1.6;color:#47645e}.radii .rings{max-height:218px;overflow:auto;padding:6px 8px;background:#f3f8f5;border-radius:10px}.rings div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #deebe6}.rings span{background:#ddf1e8;color:#184d42;padding:2px 7px;border-radius:10px;font-variant-numeric:tabular-nums}.rings .far{background:#ffecd5;color:#864610}@media(max-width:575px) and (max-height:560px){
+ #netSummary details:not([open]),#netSummary #quickSort,#netSummary #stationChips{margin:2px 0;padding-block:0}
+ #netSummary #quickSort button{padding:4px 9px}
+ #netSummary #stationChips:empty{display:none}
+ #online #netForm :is(input,button){height:31px;margin-top:0}
+ #online #netForm{padding-block:2px}
+ #netSide .filterHead{padding:2px 0}
+ #netSummary{padding:1px 2px}
+}</style><details><summary style="font-size:14px">选站小贴士 · 全市或指定车站</summary><small>输入城市、站名片段或拼音，选择「全市」可放宽到同城站组。联网以 12306 实际返回为准。距离按 GeoNames 城市参考点与车站的直线距离计算，不代表实际路程。</small></details><div id="netRadius"></div><div id="quickSort"><button data-order="5" title="按全程费用加时间价值排序，时间价值沿用路线规划">综合均衡</button><button data-order="4">最省钱</button><button data-order="0">总耗时最短</button><button data-order="3">出发最早</button><button data-order="2">少等车</button></div><div id="ncount" aria-live="polite"></div></div><div id="scheduleMatches"></div><section id="nlist"></section></section></div></main>
+<style>
+.bookRail,#online .bookRail{background:#11644e;color:white;font-weight:600;border:0;padding:8px 14px;border-radius:9px;font-size:14px;margin-top:8px;white-space:nowrap}
+.bookRail:hover,#online .bookRail:hover{background:#084b3b}
+.buyActions{display:flex;align-items:center;justify-content:flex-end;gap:14px;flex-wrap:wrap}
+#online .buyActions .bookRail{margin:0}
+#buyDialog{width:min(520px,92vw);border:0;border-radius:16px;padding:25px;color:#17483b}
+#buyDialog::backdrop{background:#122d2770}
+</style><dialog id="buyDialog"><h2>分段购票</h2><div id="buyLinks"></div><p>请按车次和乘车日核对余票与接续时间。</p><form method="dialog" style="padding:0;border:0"><button>返回方案</button></form></dialog>
+<dialog id="modal"><div class="bar"><h2>我的车次</h2><button id="close">关闭</button></div>
+<p>按每段实际发车日期录入，跨天换乘请填次日日期。跨站请在两座火车站之间加一行接驳，车次可填「地铁1号线」「地铁3号线转9号线」「打车」或「公交」，席别填「接驳」。录入预计出发和抵达时刻，含途中转线时间。每行一个席别，空格、逗号或制表符分隔。里程可省略。</p>
+<div class="leg">日期　车次　出发站　到达站　发时　到时　席别　票价　公里<br><small id="example"></small></div>
+<div class="row"><label>发车日期<input id="d" type="date"></label><label>车次<input id="n" placeholder="G123"></label></div>
+<div class="row"><label>出发站<input id="a" list="stations"></label><label>到达站<input id="b" list="stations"></label></div>
+<div class="row"><label>发车<input type="time" id="s"></label><label>到达<input type="time" id="e"></label><label>到达日<select id="plus"><option value="">自动</option><option>+1</option><option>+2</option><option>+3</option></select></label></div>
+<div class="row"><label>席别<input id="seat" list="seats" value="二等座"></label><label>票价（元）<input type="number" id="price"></label><label>公里（选填）<input id="km" type="number"></label></div>
+<datalist id="seats"><option>二等座</option><option>一等座</option><option>商务座</option><option>软卧</option><option>硬卧</option><option>硬座</option><option>无座</option></datalist>
+<button class="wide" id="add">＋ 加入下面的清单</button>
+<label>全部日期的清单，可直接粘贴、修改或删行<textarea id="raw" placeholder="在这里粘贴车次，或用上面的表单添加"></textarea></label>
+<small>到时早于发时自动跨一天，长途可写 09:00+2。清单保存在本机当前浏览器，保存前请检查。仅供自己比价。</small>
+<div class="error" id="err"></div><div class="bar"><input type="file" accept=".txt" hidden id="importTxt"><button id="importData">导入清单</button><button id="backup">导出清单</button><button id="save" class="primary">保存并规划</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),set=(id,x)=>$(id).value=x, codes={"百里峡":"AAP","应县西":"AAV","阿寨":"AAW","昂昂溪":"AAX","阿城北":"ABB","永登北":"ABJ","宜昌北":"ABN","运城北":"ABV","玉林北":"ABZ","阿城":"ACB","永修":"ACG","安次":"ACI","云彩岭":"ACP","老城镇":"ACQ","永春":"ACS","安江东":"ADA","安阳东":"ADF","安多":"ADO","延平东":"ADS","埃岱":"ADW","安达":"ADX","羊者窝":"AEM","益阳":"AEQ","阿克陶":"AER","安泽":"AEV","盐津":"AEW","盐城":"AFH","云居寺":"AFP","酉阳":"AFW","阿贵图":"AGC","阳谷东":"AGK","野象谷":"AGM","安广":"AGT","阳高南":"AGV","艾河":"AHP","四会":"AHQ","叆河":"AHT","阿里河":"AHX","阳澄湖":"AIH","云县":"AIM","野三坡":"AIP","安庆西":"AIU","安家":"AJB","建湖":"AJH","艾家村":"AJJ","遥墙机场":"AJK","元江":"AJM","燕郊":"AJP","安吉":"AJU","永济北":"AJV","阿拉山口":"AKR","迤那":"AKW","安康":"AKY","敖力布告":"ALD","安陆":"ALN","彝良":"ALW","榆林":"ALY","元谋西":"AMM","云南驿":"ANM","安溪东":"ANS","宜宾南":"ANW","上海虹桥":"AOH","姚渡":"AOJ","阳宗":"AOM","燕山":"AOP","永州":"AOQ","阿拉尔":"AOR","怀宁":"APH","永平县":"APM","羊坪":"APW","安康西":"APY","阿巴嘎旗":"AQC","安庆":"AQH","源迁":"AQK","郧西":"AQN","施秉":"AQW","安仁":"ARG","平阳":"ARH","永仁":"ARM","阳邑":"ARP","三水北":"ARQ","阿尔山":"ART","安德":"ARW","安顺西":"ASE","安亭北":"ASH","阿克苏":"ASR","鞍山":"AST","安顺":"ASW","阿龙山":"ASX","永寿":"ASY","敖头":"ATB","玉田县":"ATP","阿图什":"ATR","安塘":"ATV","淮安":"AUH","玉舍":"AUM","阿勒泰":"AUR","永寿西":"AUY","漾濞":"AVM","阿瓦提":"AWR","岳池":"AWW","伊春西":"AXB","宁县":"AXJ","安图西":"AXL","玉溪":"AXM","安陆西":"AXN","鞍山西":"AXT","安亭西":"AXU","榆社西":"AXV","安阳":"AYF","阳泉东":"AYP","杨源":"AYS","鱼泉":"AYW","安口窑":"AYY","安州":"AZE","燕家庄":"AZK","阿南庄":"AZM","安富镇":"AZW","北安":"BAB","巴彦高勒":"BAC","保山":"BAM","白涧":"BAP","白狼":"BAT","宝应":"BAU","巴山":"BAY","白云机场北":"BBA","宾西北":"BBB","包头北":"BBC","蚌埠":"BBH","巴彦浩特":"BBJ","白鸡坡":"BBM","巴东":"BBN","宝鸡南":"BBY","博白":"BBZ","白音胡硕":"BCD","巴楚":"BCR","白城":"BCT","白文东":"BCV","柏村":"BCW","白云机场东":"BDA","包头东":"BDC","巴中东":"BDE","上虞":"BDH","白山东":"BDL","不冻泉":"BDO","保定":"BDP","白云鄂博":"BEC","北滩":"BEJ","北戴河":"BEP","博乐":"BER","白河县":"BEY","宝丰":"BFF","白马井":"BFQ","彬州东":"BFY","巴彦郭勒":"BGC","金山卫":"BGH","柏果":"BGM","伯官":"BGT","滨海港":"BGU","白壁关":"BGV","白云湖":"BHA","白彦花":"BHC","北海":"BHZ","白银哈尔":"BIC","北辰":"BII","滨州":"BIK","白果":"BIW","白河东":"BIY","百色":"BIZ","北滘西":"BJA","白芨沟":"BJJ","北京":"BJP","深圳东":"BJQ","保家楼":"BJW","宝鸡":"BJY","白奎堡":"BKB","保康":"BKD","保康县":"BKN","边沟":"BKT","博克图":"BKX","博罗北":"BLA","勃利":"BLB","坝梁":"BLC","八里甸子":"BLT","柏林":"BLW","巴林":"BLX","八面通":"BMB","八面城":"BMD","白马北":"BME","蚌埠南":"BMH","保定东":"BMP","播明":"BMV","宝林":"BNB","宝龙山":"BND","巴南":"BNE","白银市":"BNJ","班猫箐":"BNM","野三关":"BNN","北舍":"BNP","麓谷":"BNQ","亳州南":"BNU","白涛":"BNW","博罗":"BOA","毕节":"BOE","宝坻南":"BOI","北京东":"BOP","白石岩":"BOW","碧州":"BOX","北流":"BOZ","白沙坡":"BPM","宝坻北":"BPP","北票":"BPT","宝泉岭":"BQB","宝拉格":"BQC","白泉":"BQL","白旗":"BQP","泊头东":"BRI","巴润别立":"BRJ","北马圈子":"BRP","北井子":"BRT","宝老山":"BRW","笔架山":"BSB","八苏木":"BSC","白沙铺":"BSN","白沙":"BSW","白水江":"BSY","包头":"BTC","保田":"BTE","泊头西":"BTI","宝清":"BUB","北京通州":"BUI","白水镇":"BUM","板城":"BUP","贲红":"BVC","白云北":"BVE","白银南":"BVJ","北牟":"BVK","北宅":"BVP","本溪新城":"BVT","博鳌":"BWQ","巴图营":"BWT","步行街":"BWW","白云西":"BXE","白银西":"BXJ","博兴":"BXK","北京西":"BXP","北屯市":"BXR","本溪":"BXT","彬州":"BXY","背荫河":"BYB","白音察干":"BYC","北屯":"BYP","鲅鱼圈":"BYT","宾州":"BZB","巴中西":"BZE","亳州":"BZH","宝坻":"BZI","泊头":"BZP","椑木镇":"BZW","长安":"CAA","长治南":"CAF","陈官营":"CAJ","岔江":"CAM","长乐":"CAS","常熟":"CAU","嵯岗":"CAX","引镇":"CAY","查布嘎":"CBC","长治北":"CBF","长兴":"CBH","赤壁":"CBN","沧州西":"CBP","潮汕":"CBQ","茨坝":"CBW","城固北":"CBY","曹县西":"CCK","承德东":"CCP","长春":"CCT","长汀镇":"CDB","承德":"CDP","岑溪东":"CDZ","成都龙泉驿":"CEE","长葛":"CEF","苍南":"CEH","长城":"CEJ","城阳":"CEK","苍坪":"CEW","长发屯":"CFB","赤峰南":"CFD","长兴南":"CFH","曹子里":"CFP","翠峰":"CFX","长葛北":"CGF","柴沟堡":"CGV","城固":"CGY","潮南":"CHA","柴河":"CHB","茌平":"CHK","崔黄口":"CHP","长虹":"CHT","长河碥":"CHW","册亨":"CHZ","城西":"CIA","赤峰":"CID","巢湖":"CIH","崇信":"CIJ","赤壁北":"CIN","长乐东":"CIS","翠岗":"CIX","蔡家沟":"CJT","成吉思汗":"CJX","蔡家坡":"CJY","草河口":"CKT","岔河":"CKW","长流":"CLA","楚鲁图":"CLC","昌乐":"CLK","昌黎":"CLP","策勒":"CLR","晨明":"CMB","潮安":"CMQ","成都西":"CMW","长宁":"CNE","茶陵南":"CNG","长农":"CNJ","长清":"CNK","潮阳":"CNQ","长汀南":"CNS","成都南":"CNW","岑溪":"CNZ","重庆东":"COE","合肥北城":"COH","兰陵北":"COK","沧州":"COP","长寿北":"COW","崇左南":"COZ","茌平南":"CPK","长坡岭":"CPM","昌平":"CPP","岑村":"CPQ","昌图西":"CPT","长箐":"CQE","长庆桥":"CQJ","昌邑":"CRK","察尔汗":"CRO","长春西":"CRT","楚山":"CSB","察素齐":"CSC","长寿湖":"CSE","磁山":"CSP","长沙":"CSQ","常山":"CSU","查干特格":"CTC","朝天":"CTE","余姚北":"CTH","银滩":"CTQ","昌图":"CTT","朝天南":"CTY","长治东":"CUF","滁州北":"CUH","沧州东":"CUI","长白山":"CUL","楚雄":"CUM","慈利":"CUQ","重庆北":"CUW","朝阳村":"CUX","陈村":"CVA","常庄":"CVK","长山屯":"CVT","春申":"CWH","褚家湾":"CWJ","车转湾":"CWM","长沙南":"CWQ","城子坦":"CWT","长武":"CWY","长安西":"CXA","苍溪":"CXE","滁州":"CXH","曹县":"CXK","辰溪":"CXQ","陈相屯":"CXT","眉县东":"CXY","朝阳湖":"CYE","长垣":"CYF","房山东":"CYI","磁窑":"CYK","超梁沟":"CYP","沙坪坝":"CYW","崇州":"CZE","长治":"CZF","常州":"CZH","长征":"CZJ","朝阳镇":"CZL","郴州":"CZQ","陈庄":"CZY","崇左":"CZZ","德安":"DAG","大石头南":"DAL","大杖子":"DAP","常平":"DAQ","大板":"DBC","东台":"DBH","大坝":"DBJ","大田边":"DBM","大冶北":"DBN","东淤地":"DBV","达连河":"DCB","都昌":"DCG","东至":"DCH","大厂":"DCI","东岔":"DCJ","烟台西":"DCK","东安东":"DCZ","独山东":"DDE","邓州东":"DDF","德兴东":"DDG","大柴旦":"DDO","大雅河":"DDT","大同东":"DDV","都江堰":"DDW","大邑":"DEE","洞庙河":"DEP","定远东":"DEU","东方红":"DFB","大方":"DFE","大武口":"DFJ","大涧":"DFP","大源":"DFQ","大连北":"DFT","道州":"DFZ","东莞港":"DGA","打柴沟":"DGJ","东光":"DGP","灯塔":"DGT","丹凤":"DGY","东环":"DHA","东海":"DHB","大虎山":"DHD","敦煌":"DHJ","敦化":"DHL","德令哈":"DHO","大灰厂":"DHP","德惠":"DHT","定南南":"DIG","东丰":"DIL","德州东":"DIP","张家界":"DIQ","东阳北":"DIU","大河坝":"DIW","东京城":"DJB","垫江":"DJE","大营镇":"DJP","豆沙关":"DJW","洞口":"DKA","砀山":"DKH","大磴沟":"DKJ","大理":"DKM","大口屯":"DKP","德化":"DKS","代县":"DKV","大扬气":"DKX","带岭":"DLB","大陆号":"DLC","大林":"DLD","大连":"DLT","东明村":"DMD","道清":"DML","都格":"DMM","东莞东":"DMQ","大同南":"DMV","东莞南":"DNA","达拉特西":"DNC","大方南":"DNE","定南":"DNG","定西北":"DNJ","大港南":"DNU","东镇":"DNV","大荔":"DNY","邓州":"DOF","氡泉":"DOL","丹江口":"DON","定州东":"DOP","东风南":"DPJ","东营":"DPK","对青山":"DQB","东海县":"DQH","定陶":"DQK","大石桥":"DQT","德日斯图":"DRC","德清":"DRH","东湾":"DRJ","得耳布尔":"DRX","大青沟":"DSD","定西":"DSJ","大山铺":"DSW","得莫利":"DTB","大战场":"DTJ","董家口":"DTK","大通西":"DTO","大田北":"DTS","大同":"DTV","丹东":"DUT","大洋":"DUU","大杨树":"DUX","低庄":"DVQ","大堡":"DVT","德昌":"DVW","党武":"DWE","德兴":"DWG","低窝铺":"DWJ","登沙河":"DWT","兑镇":"DWV","代湾":"DWW","大乌苏":"DWX","东兴":"DXC","德昌西":"DXE","东乡":"DXG","甸心":"DXM","当阳西":"DXN","定州":"DXP","德惠西":"DXT","定襄":"DXV","大兴":"DXX","东胜西":"DYC","大余":"DYG","丹阳":"DYH","定边":"DYJ","当阳":"DYN","大营":"DYV","德阳":"DYW","大雁":"DYX","德州":"DZP","东庄":"DZV","大庆":"DZX","大竹园":"DZY","襄垣东":"EAF","嘉善南":"EAH","新安":"EAM","小榄":"EAQ","隰县":"EAV","西安北":"EAY","兴和北":"EBC","许昌北":"EBF","下板城":"EBP","蔡家崖":"EBV","峨边":"EBW","咸阳北":"EBY","宣城":"ECH","鄂州":"ECN","下仓":"ECP","西昌":"ECW","宜宾东":"EDE","小中甸":"EDM","邢台东":"EDP","湘潭北":"EDQ","喜德":"EDW","鄂尔多斯":"EEC","信丰":"EFG","鄂州东":"EFN","新会":"EFQ","长寿":"EFW","新乡东":"EGF","新干":"EGG","金山北":"EGH","西平西":"EGQ","小关溪":"EGW","西安西":"EGY","西华":"EHF","新化":"EHQ","襄垣":"EIF","下台子":"EIP","额济纳":"EJC","峡江":"EJG","夏邑县":"EJH","小得江":"EJM","新化南":"EJQ","兴凯":"EKB","西街口":"EKM","二道桥":"EKW","小河镇":"EKY","二龙山屯":"ELA","星朗":"ELW","兴山":"EMN","溆浦南":"EMQ","额敏":"EMR","峨眉":"EMW","峨边南":"ENE","新乡南":"ENF","西双版纳":"ENM","息县":"ENN","辛集":"ENP","西昌南":"ENW","萧县":"EOH","新窝铺":"EPD","嘉兴南":"EPH","溆浦":"EPQ","项城":"ERN","新杖子":"ERP","常州北":"ESH","恩施":"ESN","小寺沟":"ESP","昆玉":"ESR","秀山":"ETW","兴国":"EUG","海宁西":"EUH","香格里拉":"EUM","中嘴":"EUW","临平南":"EVH","峨山":"EVM","定远":"EWH","新晃西":"EWQ","新都东":"EWW","修武西":"EXF","丹阳北":"EXH","兴隆县":"EXP","新友谊":"EYB","新郑机场":"EZF","学庄":"EZW","肥西":"FAH","怀集":"FAQ","福安":"FAS","汾阳":"FAV","复盛":"FAW","霍邱":"FBH","费县北":"FBK","富源北":"FBM","广宁":"FBQ","扶余北":"FBT","富平南":"FBY","防城港北":"FBZ","凤凰古城":"FCA","丰城":"FCG","阜城南":"FCI","滨海北":"FCP","肇庆东":"FCQ","丰顺东":"FDA","抚州东":"FDG","凤城东":"FDT","阜宁东":"FDU","峰洞":"FDW","富县东":"FDY","富川":"FDZ","飞霞":"FEA","发耳":"FEM","白沟":"FEP","福鼎":"FES","抚顺":"FET","汾河":"FEV","涪陵北":"FEW","丰镇北":"FFC","谷山":"FFQ","扶沟南":"FGF","雁栖湖":"FGP","八方山":"FGQ","高谷":"FGW","福海西":"FHA","奉化":"FHH","滨海西":"FHP","福海":"FHR","凤凰城":"FHT","百宜":"FHW","富海":"FHX","富锦":"FIB","丰城东":"FIG","邵东":"FIQ","南江":"FIW","奉节":"FJE","凤凰机场":"FJQ","福山口":"FKP","观沙岭":"FKQ","佛塱":"FLA","福利区":"FLJ","枫林":"FLN","开福寺":"FLQ","风陵渡":"FLV","涪陵":"FLW","福临堡":"FLY","巴彦淖尔":"FMC","沭阳":"FMH","树木岭":"FMQ","贵定北":"FMW","方正":"FNB","方城":"FNF","阜南":"FNH","富宁":"FNM","抚宁":"FNP","香樟路":"FNQ","阜宁南":"FNU","扶绥南":"FNZ","霸州西":"FOP","阜新":"FOT","浮山":"FOV","洛碛":"FOW","白彦花西":"FPC","常平南":"FPQ","峰高铺":"FPW","富平":"FPY","常平东":"FQQ","福清":"FQS","大足南":"FQW","芙蓉镇":"FRA","富拉尔基":"FRX","福生庄":"FSC","富顺":"FSE","丰水村":"FSJ","佛山":"FSQ","繁峙":"FSV","凉水井":"FSW","富县北":"FSY","福利屯":"FTB","北京丰台":"FTP","海头":"FTQ","凤台南":"FTU","福山":"FUK","唐山北":"FUP","富阳西":"FUU","府谷":"FUV","丰都":"FUW","佛坪":"FUY","浮梁东":"FVG","长临河":"FVH","湘府路":"FVQ","福清西":"FVS","龙洞堡":"FVW","栟茶":"FWH","白洋淀":"FWP","洞井":"FWQ","阜新南":"FXD","费县":"FXK","阜阳西":"FXU","凤县":"FXY","抚远":"FYB","分宜":"FYG","阜阳":"FYH","富源":"FYM","浮图峪":"FYP","富蕴":"FYR","福州南":"FYS","扶余":"FYT","富阳":"FYU","资阳北":"FYW","富裕":"FYX","丰乐镇":"FZB","丰镇":"FZC","抚州":"FZG","福山镇":"FZQ","璧山":"FZW","凤州":"FZY","贵安":"GAE","共青城":"GAG","高台南":"GAJ","钢城":"GAK","盖州西":"GAT","高邮":"GAU","甘河":"GAX","高滩":"GAY","桂平":"GAZ","沟帮子":"GBD","古浪北":"GBJ","谷城北":"GBN","高碑店":"GBP","广州北":"GBQ","古田北":"GBS","公主岭南":"GBT","桂林北":"GBZ","广州长隆":"GCA","古城":"GCB","高川":"GCE","高安":"GCG","谷城":"GCN","广州大学城":"GCQ","西柳":"GCT","观音机场":"GCU","高村":"GCV","广顺场":"GCW","恭城":"GCZ","赶水东":"GDE","甘草店":"GDJ","孝感东":"GDN","固镇":"GEH","皋兰":"GEJ","革居":"GEM","高邮北":"GEU","根河":"GEX","甘泉北":"GEY","桂林西":"GEZ","固安":"GFP","古城子":"GFT","甘谷":"GGJ","高坪":"GGN","贡嘎":"GGO","广州东":"GGQ","高陵":"GGY","贵港":"GGZ","冠县":"GHP","赣县北":"GIG","高邑":"GIP","灌南":"GIU","贵阳":"GIW","公积坂":"GJC","古交":"GJV","古家沱":"GJW","古北口":"GKP","沟口":"GKX","广州莲花山":"GLA","高楞":"GLB","关岭":"GLE","关林":"GLF","古浪":"GLJ","公主岭":"GLT","桂林":"GLZ","公庙子":"GMC","灵璧":"GMH","高密":"GMK","高碑店东":"GMP","关村坝":"GMW","甘洛南":"GNE","干塘":"GNJ","广南卫":"GNM","葛店南":"GNN","高邑西":"GNP","古镇":"GNQ","广德南":"GNU","赣州西":"GOG","灌云":"GOU","高头":"GOX","姑家堡":"GPC","高平":"GPF","泗县":"GPH","广通北":"GPM","广平":"GPP","冠豸山":"GPS","官桥北":"GQA","甘旗卡":"GQD","固安东":"GQP","郭尔奔敖包":"GRC","广德":"GRH","格尔木":"GRO","古莲":"GRX","孤山":"GSC","果松":"GSL","广水":"GSN","孤山口":"GSP","冠豸山南":"GSS","灌水":"GST","赶水":"GSW","洋河":"GTH","高台":"GTJ","贵定":"GTW","巢湖东":"GUH","固原":"GUJ","光山":"GUN","藁城南":"GUP","古城东":"GUU","古源":"GUX","高平东":"GVF","高密北":"GVK","橄榄坝":"GVM","官高":"GVP","广汉北":"GVW","共和":"GWW","古丈西":"GXA","巩义":"GXF","贵溪":"GXG","广南县":"GXM","固始":"GXN","盖州":"GXT","巩义南":"GYF","涡阳":"GYH","菇园":"GYL","赣榆":"GYU","广元":"GYW","古城镇":"GZB","果珠":"GZE","赣州":"GZG","瓜州":"GZJ","芝罘":"GZK","广州":"GZQ","固镇南":"GZU","虢镇":"GZY","花都":"HAA","鹤壁":"HAF","淮南":"HAH","淮安东":"HAU","虎门北":"HBA","黄桶北":"HBE","黄柏":"HBL","河口北":"HBM","怀柔北":"HBP","河边":"HBV","花城街":"HCA","湖潮东":"HCE","黄河景区":"HCF","黑冲滩":"HCJ","汉川":"HCN","惠州":"HCQ","海城":"HCT","韩城":"HCY","河唇":"HCZ","虎门东":"HDA","横道河子":"HDB","花溪大学城":"HDE","黄骅东":"HDI","哈达铺":"HDJ","化念":"HDM","海东西":"HDO","邯郸":"HDP","化龙南":"HDQ","黄梅东":"HDU","洪洞":"HDV","赫尔洪得":"HDX","华山北":"HDY","河源东":"HEA","海北":"HEB","红寺堡北":"HEJ","海阳北":"HEK","红果":"HEM","猴山":"HEP","衡山西":"HEQ","宏庆":"HEY","鹤壁东":"HFF","横峰":"HFG","黄骅南":"HFI","河东机场":"HFJ","海晏":"HFO","霍尔果斯":"HFR","合肥西":"HFU","怀仁东":"HFV","红峰":"HFW","哈力图":"HFX","花楼坝":"HFY","环江":"HFZ","惠来":"HGA","鹤岗":"HGB","化德":"HGC","黄胜关":"HGE","杭州东":"HGH","黄骅港":"HGI","黄羊滩":"HGJ","华山":"HGY","横州":"HGZ","汉寿":"HHA","浩良河":"HHB","呼和浩特":"HHC","红河":"HHM","虎什哈":"HHP","怀化":"HHQ","虎尔虎拉":"HHX","黄龙九寨":"HIE","海安":"HIH","菏泽":"HIK","黑井":"HIM","后吕村":"HIP","河池西":"HIZ","厚街":"HJA","黑河":"HJB","杭锦旗":"HJC","获嘉":"HJF","贺家店":"HJJ","白山市":"HJL","花家庄":"HJM","涵江":"HJS","横店":"HJU","河津":"HJV","寒葱沟":"HKB","淮口南":"HKE","湖口":"HKG","黄山":"HKH","河口南":"HKJ","汉口":"HKN","桓龙湖":"HKT","湖州东":"HKU","哈克":"HKX","和乐":"HLA","海伦":"HLB","葫芦岛":"HLD","洪洞北":"HLV","洪梅":"HMA","鹤北":"HMB","惠农":"HMJ","哈密":"HMR","海门":"HMU","侯马":"HMV","花土坡":"HMW","神木":"HMY","桦南":"HNB","花溪南":"HNE","海宁":"HNH","湟源":"HNO","和村":"HNP","惠安":"HNS","淮南南":"HNU","汇塘河":"HNW","鹤立":"HOB","南昌南":"HOG","淮南东":"HOH","衡水南":"HOI","和顺县":"HOP","黑水":"HOT","汉中":"HOY","和平北":"HPA","葫芦岛北":"HPD","华容东":"HPN","邯郸东":"HPP","侯马西":"HPV","横琴":"HQA","黑台":"HQB","红旗渠":"HQF","红岛":"HQK","黄泥崴子":"HQL","鹤庆":"HQM","黑山北":"HQT","汉阴":"HQY","海林":"HRB","哈日努拉":"HRD","淮北":"HRH","哈尔盖":"HRJ","怀柔":"HRP","怀仁":"HRV","海拉尔":"HRX","红砂坝":"HSC","红寺堡":"HSJ","黄石":"HSN","海石湾":"HSO","衡水":"HSP","衡山":"HSQ","含山南":"HSU","孟塬":"HSY","哈尔滨北":"HTB","哈业胡同":"HTC","红岘台":"HTJ","茫崖":"HTO","洪洞西":"HTV","合阳北":"HTY","呼兰":"HUB","珲春":"HUL","花园":"HUN","壶镇":"HUU","汇流河":"HUX","虎山":"HVB","淮阳南":"HVF","淮滨":"HVN","黑山寺":"HVP","衡阳东":"HVQ","杭州西":"HVU","合浦":"HVZ","霍林郭勒":"HWD","滑浚":"HWF","黄羊湾":"HWJ","黑旺":"HWK","黄山西":"HWU","霍州东":"HWV","韩府湾":"HXJ","海城西":"HXT","华州":"HXY","贺州":"HXZ","河源北":"HYA","黄羊镇":"HYJ","徐家店":"HYK","衡阳":"HYQ","花园口":"HYT","红花园":"HYW","哈达阳":"HYX","徽县":"HYY","花山镇":"HZA","杭州":"HZH","霍州":"HZV","化州":"HZZ","乌海":"IAC","大英东":"IAW","北滘":"IBQ","郴州西":"ICQ","乌丹":"IDC","隆安东":"IDZ","唐海南":"IEP","巴中":"IEW","无锡新区":"IFH","北京朝阳":"IFP","深圳坪山":"IFQ","红光镇":"IGW","衡水北":"IHP","翠亨":"IHQ","无为":"IIH","英德西":"IIQ","辛集南":"IJP","顺义西":"IKP","罗江东":"IKW","乐昌东":"ILQ","上海松江":"IMH","怀柔南":"IMP","光明城":"IMQ","全椒":"INH","陇南":"INJ","韶山南":"INQ","离堆公园":"INW","深圳北":"IOQ","北京大兴":"IPP","始兴":"IPQ","原平西":"IPV","双流机场":"IPW","乌拉特前旗":"IQC","雄安":"IQP","阳曲西":"IQV","兴隆县西":"IRP","丹霞山":"IRQ","新津":"IRW","苏州新区":"ITH","新津南":"ITW","虎门":"IUQ","眉山东":"IUW","承德南":"IVP","乐山":"IVW","大兴机场":"IWP","虞城县":"IXH","云浮东":"IXQ","忻州西":"IXV","峨眉山":"IXW","五原":"IYC","池州":"IYH","承德县北":"IYP","东城南":"IYQ","榆中":"IZJ","太子城":"IZP","广州南":"IZQ","织金":"IZW","鸡西西":"JAB","集宁南":"JAC","建平":"JAD","江津北":"JAE","泾川":"JAJ","大明湖":"JAK","集安":"JAL","建德南":"JAU","加劳":"JAW","金宝屯":"JBD","江油北":"JBE","金华":"JBH","嘉峪关南":"JBJ","荆州":"JBN","江北机场":"JCE","晋城":"JCF","景德镇":"JCG","金昌":"JCJ","京山":"JCN","建宁县北":"JCS","蒋村":"JCV","敬梓场":"JCW","吉首东":"JDA","景德镇北":"JDG","江源东":"JDL","建德":"JDU","介休东":"JDV","山丹马场":"JEJ","景州":"JEP","靖州":"JEQ","角美":"JES","锦界":"JEY","九佛":"JFA","井店":"JFP","锦州北":"JFT","江油":"JFW","江高":"JGA","碱柜":"JGC","晋城东":"JGF","井冈山":"JGG","嘉峪关":"JGJ","济南西":"JGK","金刚沱":"JGW","加格达奇":"JGX","金口河南":"JHE","进贤北":"JHG","交河":"JHI","静海":"JHP","锦和":"JHQ","精河":"JHR","金口河":"JHW","金河":"JHX","江华":"JHZ","建三江":"JIB","焦作西":"JIF","吉安西":"JIG","金塔":"JIJ","济宁":"JIK","加查":"JIO","蓟州":"JIP","吉首":"JIQ","精河南":"JIR","靖边":"JIY","九江":"JJG","江宁":"JJH","个旧":"JJM","晋江":"JJS","江津":"JJW","莒县":"JKK","蓟州北":"JKP","界首南":"JKU","贾鲁河":"JLF","芨岭":"JLJ","吉林":"JLL","将乐":"JLS","佳木斯":"JMB","剑门关":"JME","荆门":"JMN","军粮城北":"JMP","靖西":"JMZ","酒泉南":"JNJ","九台南":"JNL","江海":"JNQ","交城":"JNV","鸡东":"JOB","锦州南":"JOD","焦作":"JOF","靖远北":"JOJ","莒南":"JOK","蛟河西":"JOL","江所田":"JOM","甲山":"JOP","江门":"JOQ","简阳南":"JOW","劲松":"JOX","经棚":"JPC","尖山":"JPQ","甲猫":"JPW","建桥":"JQA","酒泉":"JQJ","江桥":"JQX","绩溪县":"JRH","建始":"JRN","句容":"JRU","吉水西":"JSG","建水":"JSM","金山":"JSR","九华山":"JSU","金山屯":"JTB","景泰":"JTJ","九台":"JTL","金坛":"JTU","九龙塘":"JTW","阿木尔":"JTX","揭阳机场":"JUA","进贤":"JUG","江山":"JUH","嘉祥":"JUK","界首市":"JUN","建瓯西":"JUS","镜铁山":"JVJ","即墨北":"JVK","建瓯":"JVS","稷山":"JVV","犍为":"JWE","句容西":"JWH","江门东":"JWQ","吉文":"JWX","张家界西":"JXA","鸡西":"JXB","郏县":"JXF","进贤南":"JXG","嘉兴":"JXH","靖远西":"JXJ","胶州":"JXK","晋州":"JXP","介休":"JXV","蕉溪":"JXW","揭阳":"JYA","金阳":"JYE","济源":"JYF","缙云":"JYH","靖远":"JYJ","巨野":"JYK","太和北":"JYN","建阳":"JYS","江永":"JYZ","锦州":"JZD","金寨":"JZH","胶州北":"JZK","建瓯东":"JZS","金州":"JZT","晋中":"JZV","绛帐":"JZY","苏州园区":"KAH","昆阳":"KAM","黄冈东":"KAN","怀化南":"KAQ","开江南":"KAW","凯北":"KBB","开封北":"KBF","惠安堡":"KBJ","灰埠":"KBK","沥林北":"KBQ","淮北西":"KBU","海林北":"KBX","潢川":"KCN","芙蓉南":"KCQ","库车":"KCR","盐津北":"KCW","惠东":"KDA","昆都仑召":"KDC","菏泽东":"KDK","惠东南":"KDQ","库都尔":"KDX","科韵路":"KEA","贵阳东":"KEW","开封":"KFF","汉川北":"KFN","龙丰":"KFQ","龙里北":"KFW","临高南":"KGQ","花湖":"KHN","惠环":"KHQ","克拉玛依":"KHR","开化":"KHU","克一河":"KHX","暮云":"KIQ","湖州南浔":"KIU","贵定县":"KIW","康金井":"KJB","含山":"KJU","都匀东":"KJW","柯柯":"KKO","陈江南":"KKQ","三都县":"KKW","开鲁":"KLC","库伦":"KLD","河东里":"KLJ","黄流":"KLQ","库尔勒":"KLR","岢岚":"KLV","凯里":"KLW","黄陵":"KLY","惠民":"KMK","昆明":"KMM","鲘门":"KMQ","惠州南":"KNA","桦南东":"KNB","昆山南":"KNH","惠农南":"KNJ","惠阳":"KNQ","从江":"KNW","克东":"KOB","黄口":"KOH","昆明南":"KOM","崇礼":"KOP","大朗镇":"KOQ","茅草坪":"KPM","银瓶":"KPQ","田心东":"KQQ","大丰":"KRQ","洛湾三江":"KRW","克山":"KSB","昆山":"KSH","黄石北":"KSN","狮山":"KSQ","喀什":"KSR","郁山":"KSW","口头":"KTK","葵潭":"KTQ","奎屯":"KTR","通榆":"KTT","孔滩":"KTW","开远南":"KUM","松山湖北":"KUQ","横道河子东":"KUX","株洲南":"KVQ","开阳":"KVW","昭山":"KWQ","铜陵北":"KXH","环县":"KXJ","黄冈西":"KXN","荷塘":"KXQ","开原西":"KXT","鄠邑":"KXY","呼兰北":"KYB","江阴":"KYH","海阳":"KYK","开原":"KYT","日照西":"KZK","云山":"KZQ","喀左":"KZT","蓬溪":"KZW","陆丰南":"LAA","拉林":"LAB","芦官":"LAE","鲁山":"LAF","龙市":"LAG","兰州西":"LAJ","良乡":"LAP","涟源":"LAQ","轮台":"LAR","龙山镇":"LAS","老莱":"LAX","龙山北":"LBA","冷坝":"LBE","灵宝":"LBF","龙南东":"LBG","廊坊北":"LBI","莱西":"LBK","龙塘坝":"LBM","漯河西":"LBN","龙川西":"LCA","绿博园":"LCF","蓝村":"LCK","利川":"LCN","乐昌":"LCQ","隆昌":"LCW","陆丰东":"LDA","六盘水东":"LDE","溧水":"LDH","临泽南":"LDJ","乐都":"LDO","梁底下":"LDP","娄底":"LDQ","刘沟":"LDW","两当":"LDY","乐同":"LEA","柳毛":"LEB","溧阳":"LEH","临泽":"LEJ","澧县北":"LEQ","来凤":"LFA","广阳":"LFP","临汾":"LFV","大庆东":"LFX","拉古":"LGB","龙沟":"LGJ","龙骨甸":"LGM","良各庄":"LGP","连山关":"LGT","礼泉":"LGY","隆回":"LHA","丽江":"LHM","临海南":"LHU","吕梁":"LHV","拉哈":"LHX","连珠山":"LIB","李家坪":"LIJ","林子头":"LIL","朗县":"LIO","临水":"LIP","陵水":"LIQ","涟水":"LIU","临潼":"LIY","李家":"LJB","芦家村":"LJC","廊坊":"LJP","龙江":"LJX","廉江":"LJZ","林口":"LKB","兰考":"LKF","乐平北":"LKG","柳家庄":"LKJ","连江":"LKS","牛河梁":"LKT","龙游北":"LKU","柳林南":"LKV","陆川":"LKZ","兰棱":"LLB","洛阳龙门":"LLF","醴陵":"LLG","南陵":"LLH","陆丰":"LLQ","龙游":"LMH","洛门":"LMJ","梁山":"LMK","芦庙":"LMU","珞璜南":"LNE","临颍":"LNF","灵武":"LNJ","利津南":"LNK","柳河":"LNL","柳园南":"LNR","临江场":"LNW","六枝南":"LOE","泾县":"LOH","芦沟":"LOM","漯河":"LON","临泉":"LOU","梁平南":"LPE","灵宝西":"LPF","乐平市":"LPG","罗平":"LPM","耒阳西":"LPQ","利辛":"LPU","兰州新区":"LQJ","临江":"LQL","禄丰南":"LQM","龙桥":"LQU","林口南":"LRB","林东":"LRC","老岭":"LRL","陆良":"LRM","罗山":"LRN","洛川北":"LRY","梨树镇":"LSB","娄山关南":"LSE","庐山":"LSG","拉萨":"LSO","灵石":"LSV","喇嘛山":"LSX","鹿寨北":"LSZ","芦台":"LTP","寮步":"LTQ","练塘":"LTU","洛川":"LTY","黎塘":"LTZ","兰考南":"LUF","柳沟":"LUJ","露水河":"LUL","乐善村":"LUM","龙川":"LUQ","庐江西":"LUU","临县":"LUV","罗浮山":"LVA","龙塘镇":"LVB","临沂":"LVK","砬子河":"LVL","鲁番":"LVM","海东":"LVO","六道河子":"LVP","洛浦":"LVR","罗源":"LVS","刘家河":"LVT","龙泉市":"LVU","灵丘":"LVV","临江溪":"LVW","兰溪":"LWH","绿化":"LWJ","莱芜东":"LWK","临澧西":"LWQ","朗乡":"LXB","林西":"LXC","泸县":"LXE","礼贤":"LXI","陇西":"LXJ","莱西南":"LXK","老营":"LXL","临沧":"LXM","临湘":"LXQ","郎溪南":"LXU","临汾西":"LXV","林海":"LXX","陇县":"LXY","老羊壕":"LYC","洛阳":"LYF","莱阳":"LYK","辽源":"LYL","涞源":"LYP","耒阳":"LYQ","辽阳":"LYT","龙游南":"LYU","略阳":"LYY","龙镇":"LZA","辽中":"LZD","阆中":"LZE","兰州":"LZJ","林芝":"LZO","兰溪东":"LZU","李市镇":"LZW","柳州":"LZZ","明安":"MAC","马鞍":"MAE","马鞍山":"MAH","庙城":"MAP","马山县":"MAZ","民乐":"MBJ","牟平":"MBK","麻城北":"MBN","闽清北":"MBS","毛坝":"MBY","渑池":"MCF","明城":"MCL","麻城":"MCN","蒙城":"MCU","牡丹江":"MDB","美岱召":"MDC","门达":"MDD","米易东":"MDE","济南东":"MDK","明港东":"MDN","茂名":"MDQ","免渡河":"MDX","美溪":"MEB","木竹河":"MEW","米脂":"MEY","明珠":"MFQ","民丰":"MFR","民福寺":"MFW","孟家岗":"MGB","马盖图":"MGC","孟关":"MGE","明光":"MGH","马龙":"MGM","毛坝关":"MGY","梅河口":"MHL","磨憨":"MHM","马海":"MHO","美兰":"MHQ","梅花山":"MHW","满归":"MHX","漫川关":"MHY","麻涌":"MIA","民权北":"MIF","车墩":"MIH","济宁北":"MIK","京山南":"MIN","米林":"MIO","漫流河":"MIP","米兰":"MIR","墨江":"MJM","闵集":"MJN","安匠":"MJP","梅江":"MKQ","穆棱":"MLB","茂林":"MLD","弥勒":"MLM","汨罗":"MLQ","马兰":"MLR","满洲里":"MLX","麻柳":"MLY","米易":"MMW","茂名西":"MMZ","绵竹南":"MNE","渑池南":"MNF","济宁东":"MNK","民和南":"MNO","马鞍山南":"MNU","磨刀石":"MOB","德清西":"MOH","蒙山":"MOK","茂舍祖":"MOM","明溪":"MOS","泗阳":"MPH","济阳":"MPK","民权":"MQF","汨罗东":"MQQ","冕山":"MQW","帽儿山":"MRB","茂名南":"MRQ","莫尔道嘎":"MRX","密山":"MSB","名山":"MSE","庙山":"MSN","玛纳斯":"MSR","眉山":"MSW","帽峰山":"MTQ","煤田":"MTX","帽儿山西":"MUB","密云北":"MUP","猛洞河":"MUQ","墨玉":"MUR","明水河":"MUT","蒙渡":"MUW","麻阳":"MVQ","漠河":"MVX","勉县":"MVY","勐腊":"MWM","梅州西":"MXA","密山西":"MXB","茂县":"MXE","岷县":"MXJ","嘉祥北":"MXK","荆门西":"MXN","明光西":"MXU","麻阳西":"MYA","巨野北":"MYK","门源":"MYO","密云":"MYP","庙阳":"MYT","绵阳":"MYW","牧原":"MYX","民族":"MZC","孟庄":"MZF","庙庄":"MZJ","蒙自":"MZM","松桃":"MZQ","宁安":"NAB","南彭":"NAE","南召":"NAF","南华":"NAM","云东海":"NAQ","农安":"NAT","南部":"NBE","南博山":"NBK","南岔":"NCB","宁城":"NCD","南充北":"NCE","南仇":"NCK","南雄":"NCQ","南充":"NCW","呼和浩特东":"NDC","内江东":"NDE","南城":"NDG","南湖东":"NDN","南江口":"NDQ","南溪":"NEE","南曹":"NEF","南翔北":"NEH","宁洱":"NEM","南山北":"NEQ","宁德":"NES","南阳":"NFF","南丰":"NFG","双峰北":"NFQ","南芬":"NFT","南宁东":"NFZ","宁波":"NGH","南观村":"NGP","板塘":"NGQ","嫩江":"NGX","牛背梁":"NGY","牛车河":"NHA","宁海":"NHH","南河川":"NHJ","闹海营":"NHP","宁化":"NHS","讷河":"NHX","泥溪":"NIE","宁都":"NIG","尼勒克":"NIR","宁国南":"NIU","遂宁":"NIW","聂河":"NIX","牛家":"NJB","南京":"NJH","南峧":"NJP","南靖":"NJS","楠溪江":"NJU","内江":"NJW","南京南":"NKH","小金口":"NKQ","内江北":"NKW","宁陵县":"NLF","牛栏山":"NLP","奈曼":"NMD","南大庙":"NMP","南朗":"NNQ","南宁":"NNZ","南溪北":"NOE","南阳东":"NOF","宁东":"NOJ","南头":"NOQ","南平市":"NOS","宁强南":"NOY","歙县北":"NPH","尼波":"NPW","暖泉":"NQJ","那曲":"NQO","先锋":"NQQ","宁强":"NQY","宁明东":"NQZ","绩溪北":"NRH","尼日":"NRW","南宁北":"NRZ","旌德":"NSH","南城司":"NSP","狮山北":"NSQ","南屯":"NTR","南川北":"NUE","内黄":"NUF","南昌东":"NUG","南通":"NUH","新塘南":"NUQ","南安北":"NUS","南芬北":"NUT","营山":"NUW","鼎湖山":"NVQ","南尔岗":"NVW","南乐":"NWF","南通东":"NWH","南湾子":"NWP","电白":"NWQ","宁武":"NWV","隆昌北":"NWW","宁乡西":"NXA","内乡":"NXF","南昌西":"NXG","宁乡":"NXQ","南通西":"NXU","内江南":"NXW","南宁西":"NXZ","纳雍":"NYE","南阳寨":"NYF","黄山北":"NYH","南漳":"NZN","福田":"NZQ","南杂木":"NZT","碾子山":"NZX","宿松":"OAH","舍伯吐":"OBD","石坝":"OBJ","上板城南":"OBP","松坝":"OBW","舒城":"OCH","申家店":"ODB","三家店":"ODP","泗县东":"ODU","绥德":"ODY","三营":"OEJ","涉县":"OEP","苏雄":"OEW","商洛西":"OEY","双丰":"OFB","桑根达来":"OGC","汕尾":"OGQ","沙沙坡":"OGW","四合永":"OHD","苏州北":"OHH","沙湖":"OHJ","商河":"OHK","双河市":"OHR","三家子":"OID","沈家河":"OJJ","沙洋西":"OJN","顺德学院":"OJQ","双堆集":"OJU","宏克力":"OKB","江宁西":"OKH","三关口":"OKJ","下花园北":"OKP","胜利镇":"OLB","欧里":"OLD","乐清东":"OLH","司家岭":"OLK","沙马拉达":"OLW","商洛":"OLY","马鞍山东":"OMH","什里店":"OMP","石门县":"OMQ","神木北":"OMV","苏尼特左旗":"ONC","泗水南":"ONK","随州南":"ONN","商南":"ONY","上普雄":"OPW","三门县":"OQH","顺德":"ORQ","泗水":"OSK","石柱县":"OSW","石头":"OTB","水富":"OTW","四道湾":"OUD","十堰东":"OUN","神木西":"OUY","歙县":"OVH","随县":"OVN","邵阳北":"OVQ","当涂东":"OWH","双鸭山西":"OXB","宿州":"OXH","三河县":"OXP","水源":"OYJ","信阳东":"OYN","水洋":"OYP","双阳":"OYT","山阴南":"OYV","三元坝":"OYW","山阳":"OYY","尚志南":"OZB","石嘴山":"OZJ","深州":"OZP","宿州西":"OZU","朔州东":"OZV","三汇镇":"OZW","孙镇":"OZY","平庄":"PAD","盘州":"PAE","磐安镇":"PAJ","平度西":"PAK","盘关":"PAM","普安":"PAN","磐安":"PAU","蓬安":"PAW","平南南":"PAZ","盘锦北":"PBD","平坝南":"PBE","萍乡北":"PBG","屏边":"PBM","平泉北":"PBP","平昌":"PCE","平川西":"PCJ","彭城":"PCP","郫县西":"PCW","蒲城":"PCY","裴德":"PDB","平顶山西":"PDF","潘家店":"PDP","唐家湾":"PDQ","平遥古城":"PDV","平等":"PDW","彭水西":"PEE","普洱":"PEM","平顶山":"PEN","普宁":"PEQ","蒲城东":"PEY","平房":"PFB","尖峰":"PFQ","平关":"PGM","曹妃甸港":"PGP","平型关":"PGV","普定":"PGW","盘古":"PGX","平果":"PGZ","平河口":"PHM","徘徊北":"PHP","平湖":"PHQ","彭水":"PHW","平凉":"PIJ","平邑":"PIK","平定":"PIP","平潭":"PIS","邳州东":"PIU","凭祥东":"PIZ","蒲江":"PJE","浦江":"PJU","安化":"PKQ","彭州南":"PKW","淮北北":"PLH","普兰店":"PLT","彭州":"PMW","攀枝花南":"PNE","平度":"PNK","平安驿":"PNO","屏南":"PNS","磐安南":"PNU","泡子":"POD","鄱阳":"POG","平凉南":"POJ","蓬莱":"POK","曹妃甸东":"POP","普雄":"POW","平原堡":"PPJ","四平东":"PPT","彭山北":"PPW","平泉":"PQP","双水镇":"PQQ","砀山南":"PRH","朋普":"PRM","偏店":"PRP","平山":"PSB","屏山":"PSE","磐石":"PSL","坪石":"PSQ","皮山":"PSR","平社":"PSV","彭山":"PSW","蒲石":"PSY","平田":"PTM","琶洲":"PTQ","莆田":"PTS","普安县":"PUE","濮阳东":"PUF","繁昌西":"PUH","平原东":"PUK","蒲缥":"PUM","台山":"PUQ","皮口":"PUT","普洱渡":"PUW","盘锦":"PVD","开平南":"PVQ","平台":"PVT","蒲坝":"PVW","马踏":"PWQ","金普":"PWT","平旺":"PWV","郫县":"PWW","蓬安西":"PXE","萍乡":"PXG","坡底下":"PXJ","恩平":"PXQ","铁岭西":"PXT","蒲县":"PXV","凭祥":"PXZ","番禺":"PYA","鄱阳北":"PYG","缙云西":"PYH","彭阳":"PYJ","平原":"PYK","平峪":"PYP","金月湾":"PYQ","平遥":"PYV","安靖":"PYW","平洋":"PYX","堡子湾":"PZC","彭泽":"PZG","普者黑":"PZM","庆安":"QAB","曲阜东":"QAK","怀安":"QAP","桥头":"QAT","岐山":"QAY","清河门北":"QBD","曲靖北":"QBM","东花园北":"QBP","清远":"QBQ","祁家堡":"QBT","乾县":"QBY","清城":"QCA","青川":"QCE","蕲春南":"QCN","綦江东":"QDE","青岛":"QDK","七甸":"QDM","千岛湖":"QDU","钦州东":"QDZ","前进镇":"QEB","衢州":"QEH","清水北":"QEJ","乔庄东":"QEP","黔城":"QEQ","青堆":"QET","青莲":"QEW","前锋":"QFB","曲阜":"QFK","青白江东":"QFW","秦安":"QGJ","泉港":"QGS","祁县东":"QGV","齐哈日格图":"QHC","庆城":"QHJ","三穗":"QHW","齐齐哈尔":"QHX","清水县":"QIJ","齐河":"QIK","曲江":"QIM","清河":"QIP","青溪":"QIW","钱家店":"QJD","曲子":"QJJ","青岛机场":"QJK","曲靖":"QJM","潜江":"QJN","綦江":"QJW","凯里南":"QKW","邛崃":"QLE","清流":"QLS","七龙星":"QLW","秦岭":"QLY","庆安南":"QMB","祁东":"QMQ","且末":"QMR","齐齐哈尔南":"QNB","曲家店":"QND","泉州南":"QNS","祁门南":"QNU","黔江":"QNW","清涧县":"QNY","全州南":"QNZ","庆阳":"QOJ","青州市北":"QOK","青沟子":"QOL","启东":"QOU","千阳":"QOY","清河西":"QQI","石嘴山南":"QQJ","曲阜南":"QQK","迁安":"QQP","蕲春":"QRN","泉州东":"QRS","渠县":"QRW","青山":"QSB","七苏木":"QSC","萧县北":"QSH","图们北":"QSL","确山":"QSN","南沙北":"QSQ","潜山":"QSU","青城山":"QSW","七台河":"QTB","青铜峡":"QTJ","秦皇岛":"QTP","清镇西":"QUE","永康南":"QUH","清水":"QUJ","青岛西":"QUK","千河":"QUY","青田":"QVH","桥湾":"QVJ","奇峰塔":"QVP","沁县":"QVV","青神":"QVW","天柱山":"QWH","秦王川":"QWJ","前苇塘":"QWP","祁阳":"QWQ","七台河西":"QXB","旗下营":"QXC","黔西":"QXE","青县":"QXP","前山":"QXQ","衢州西":"QXU","祁县":"QXV","戚墅堰":"QYH","七营":"QYJ","泉阳":"QYL","清河城":"QYP","琼海":"QYQ","泉州":"QYS","清原":"QYT","庆元":"QYU","青州市":"QZK","棋子湾":"QZQ","秦家庄":"QZV","瑞安":"RAH","大安":"RAT","如皋":"RBH","达布逊":"RBO","到保":"RBT","德保":"RBZ","瑞昌":"RCG","荣成":"RCK","荣昌":"RCW","二道沟门":"RDP","铜仁":"RDQ","德伯斯":"RDT","雁门关":"RDV","金山园区":"REH","乳山南":"REK","邓家湾":"REW","容县南":"REZ","永城北":"RGH","东阳关":"RGP","东港北":"RGT","大关":"RGW","大石东":"RHQ","大庆西":"RHX","如东":"RIH","大足":"RIW","东兴市":"RIZ","瑞金":"RJG","横江":"RJW","磴口":"RKC","日喀则":"RKO","二连":"RLC","霸州":"RMP","大孤山":"RMT","金华南":"RNH","三水南":"RNQ","如皋南":"RNU","打羊":"RNW","汝州":"ROF","乳山":"ROK","豆庄":"ROP","大盘石":"RPP","任丘西":"RQI","任丘":"RQP","若羌":"RQR","荣昌北":"RQW","道滘":"RRQ","东胜东":"RSC","尔赛河":"RSW","东莞":"RTQ","丹徒":"RUH","容桂":"RUQ","渡市":"RUW","都安":"RUZ","东来":"RVD","芜湖南":"RVH","饶阳":"RVP","饶平":"RVQ","榕江":"RVW","岳阳南":"RWQ","独山":"RWW","瑞昌西":"RXG","达州":"RXW","容县":"RXZ","日月峡":"RYB","武义":"RYH","二营":"RYJ","岱岳":"RYV","都匀":"RYW","温州":"RZH","日照":"RZK","大石寨":"RZT","三灶东":"SAA","山南":"SAO","射阳":"SAU","三原":"SAY","深圳机场北":"SBA","双城北":"SBB","十八台":"SBC","山坡东":"SBN","上板城":"SBP","商洛北":"SBY","双牌":"SBZ","深圳机场":"SCA","双城堡":"SCB","三岔湖":"SCE","三门峡南":"SCF","山城镇":"SCL","沙城":"SCP","莎车":"SCR","石城":"SCT","遂昌":"SCU","三道营":"SDC","三星堆":"SDE","石城东":"SDG","山丹":"SDJ","舒城东":"SDU","师宗":"SEM","十渡":"SEP","嵊州北":"SEU","神头":"SEV","绥芬河":"SFB","四分滩":"SFC","什邡西":"SFE","宋城路":"SFF","沙坡头":"SFJ","沙沱":"SFM","三间房":"SFX","绥化南":"SGB","上谷":"SGP","韶关东":"SGQ","水花":"SGW","绥化":"SHB","赛汗塔拉":"SHC","山海关":"SHD","上海":"SHH","疏勒河":"SHJ","施家嘴":"SHM","深井":"SHQ","三明北":"SHS","蜀河":"SHY","十字门":"SIA","绥棱":"SIB","商丘东":"SIF","水洞":"SIL","松滋西":"SIN","松溪":"SIS","沙井西":"SJA","苏集":"SJC","肃宁河间":"SJI","邵家堂":"SJJ","长白山西":"SJL","石家庄":"SJP","盛泽":"SJU","孙吴":"SKB","三江口":"SKD","沈丘北":"SKF","上仓":"SKP","嵊州新昌":"SKU","狮岭":"SLA","萨拉齐":"SLC","绍兴北":"SLH","舒兰":"SLL","石林":"SLM","石门村":"SMC","寿安":"SME","三门峡":"SMF","双吉":"SML","三家寨":"SMM","神农架":"SMN","鄯善北":"SMR","苏州南":"SMU","神池":"SMV","汕头南":"SNA","绥中北":"SND","双龙南":"SNE","上海南":"SNH","莘县":"SNK","十堰":"SNN","韶关":"SNQ","上杭":"SNS","索伦":"SNT","睢宁":"SNU","山阴":"SNV","三江":"SNW","兴业":"SNZ","畲江北":"SOA","宋":"SOB","松潘":"SOE","绍兴":"SOH","商河北":"SOK","遂平":"SON","顺义":"SOP","沈阳南":"SOT","寿县":"SOU","商丘南":"SPF","上腰墩":"SPJ","石湖":"SPL","四平":"SPT","山市":"SQB","商丘":"SQF","水家湖":"SQH","沈丘":"SQN","双洋":"SQS","石桥子":"SQT","宿迁":"SQU","神山":"SRA","上饶":"SRG","宿州东":"SRH","肃州":"SRJ","石人":"SRL","桑日":"SRO","神州":"SRQ","三元西":"SRS","绍兴东":"SSH","松树镇":"SSL","水茜":"SSS","宿松东":"SSU","九三":"SSX","石梯":"STE","古田会址":"STS","石楼县":"STV","孙家":"SUB","胜芳":"SUP","松阳":"SUU","朔州":"SUV","双石桥":"SUW","顺德北":"SVA","水江西":"SVE","上高镇":"SVK","嵩明":"SVM","三合庄":"SVP","三明":"SVS","上虞南":"SVU","沙湾":"SVW","神树":"SWB","赛乌苏":"SWC","沙湾南":"SWE","松岭":"SWL","商城":"SWN","上万":"SWP","三江南":"SWZ","邵阳西":"SXA","商都":"SXC","三门峡西":"SXF","上海西":"SXH","上西铺":"SXM","石家庄东":"SXP","沙湾市":"SXR","苏家屯":"SXT","松树林":"SXX","石泉县":"SXY","遂溪":"SXZ","绥阳":"SYB","三阳川":"SYJ","三源浦":"SYL","石林西":"SYM","肃宁":"SYP","邵阳":"SYQ","沈阳":"SYT","三阳":"SYU","双凤驿":"SYW","桑植":"SZA","尚志":"SZB","绥中":"SZD","黄水":"SZE","苏州":"SZH","深州东":"SZI","平罗":"SZJ","江源":"SZL","随州":"SZN","深圳":"SZQ","石河子":"SZR","石门子":"SZX","桃山":"TAB","通安驿":"TAJ","泰山":"TAK","通海":"TAM","通州西":"TAP","吐鲁番北":"TAR","太湖南":"TAU","田梁子":"TAW","藤县":"TAZ","通北":"TBB","桐梓北":"TBE","桐柏":"TBF","天津北":"TBP","塘豹":"TBQ","铁佛寺":"TBT","桐庐东":"TBU","铜川":"TBY","田东北":"TBZ","桐乡":"TCH","土门子":"TCJ","桃村":"TCK","铁厂":"TCL","太仓":"TCU","汤池":"TCX","头道桥":"TDC","桐梓东":"TDE","太和东":"TDU","铜川北":"TDY","滕州东":"TEK","台州":"TEU","太谷东":"TEV","桐子林":"TEW","图里河":"TEX","田林":"TFZ","土贵乌拉":"TGC","塘沽":"TGP","太谷":"TGV","潼关":"TGY","天涯海角":"THA","汤旺河":"THB","唐河":"THF","泰和":"THG","通化":"THL","汤逊湖":"THN","沱沱河":"THO","吐哈":"THR","塔哈":"THX","台安":"TID","天府机场":"TIE","天水南":"TIJ","天津南":"TIP","太平川":"TIT","天台山":"TIU","太谷西":"TIV","太白":"TIW","同江":"TJB","铜陵":"TJH","天河机场":"TJN","天津":"TJP","太湖":"TKH","天门":"TKN","桃映":"TKQ","杜尔伯特":"TKX","铁力":"TLB","通辽":"TLD","南堡北":"TLP","太姥山":"TLS","铁岭":"TLT","桐庐":"TLU","泰来":"TLX","吐列毛杜":"TMD","泰安":"TMK","天门北":"TMN","图木舒克":"TMR","桐木寨":"TMW","谭家井":"TNJ","天门南":"TNN","泰宁":"TNS","太仓南":"TNU","太原南":"TNV","铜仁南":"TNW","桃村北":"TOK","天峻":"TOO","中仓":"TOP","桐城东":"TOU","陶赖昭":"TPT","铜鼓溪":"TPW","土桥子":"TQJ","太阳升":"TQT","图强":"TQX","土牧尔台":"TRC","天祝西":"TRJ","通道":"TRQ","塔尔根":"TRX","田阳":"TRZ","陶思浩":"TSC","唐山西":"TSI","天水":"TSJ","唐山":"TSP","通远堡西":"TST","土溪":"TSW","桐城":"TTH","台前":"TTK","滩头":"TTW","甜水堡":"TUJ","桐城南":"TUU","托克托东":"TVC","亭林":"TVH","洮南":"TVT","潼南":"TVW","塔尔气":"TVX","通渭":"TWJ","台前东":"TWK","亚龙湾":"TWQ","塔源":"TWX","同心":"TXJ","滕州":"TXK","通化县":"TXL","天津西":"TXP","铁西":"TXW","塔河":"TXX","桃源":"TYA","汤原":"TYB","汤阴":"TYF","太阳山":"TYJ","塔崖驿":"TYP","通远堡":"TYT","太原":"TYV","太阳沟":"TYX","台州西":"TZH","天祝":"TZJ","郯城":"TZK","统军庄":"TZP","塔城":"TZR","天镇":"TZV","桐梓":"TZW","六安":"UAH","卢龙":"UAP","雷州":"UAQ","荔波":"UBE","拉白":"UBW","来宾":"UBZ","聊城":"UCK","黎城":"UCP","来宾北":"UCZ","泸州东":"UDE","江都":"UDH","滦河":"UDP","冷水江东":"UDQ","灵石东":"UDV","姜堰":"UEH","临淄北":"UEK","礼乐":"UEQ","临海":"UFH","东方":"UFQ","龙洞":"UGQ","冕宁":"UGW","隆化":"UHP","连云港":"UIH","凉红":"UIW","庐江":"UJH","龙嘉":"UJL","两家":"UJT","连云港东":"UKH","龙口市":"UKK","醴陵东":"UKQ","娄山关":"UKW","宾阳":"UKZ","蔺家楼":"ULK","临沂北":"UMK","六盘水":"UMW","龙南":"UNG","咸宁南":"UNN","滦河沿":"UNP","凌海南":"UNT","礼泉南":"UNY","娄底南":"UOQ","六个鸡":"UOW","乐清":"UPH","六盘山":"UPJ","厉家寨":"UPK","滦平":"UPP","龙池":"UPW","龙泉寺":"UQJ","临清":"UQK","乐东":"UQQ","梁平":"UQW","温州北":"URH","李子沟":"URW","丽水":"USH","流水沟":"USP","娄烦":"USV","泰州":"UTH","潞城":"UTP","夹江":"UTW","蓝田":"UTY","临城":"UUP","灵武北":"UWJ","岚山西":"UWK","鼎湖东":"UWQ","乐武":"UWW","零陵":"UWZ","滦县":"UXP","岚县":"UXV","联合乡":"UXW","临沂东":"UYK","乐跃":"UYW","刘征":"UZK","哈尔滨西":"VAB","吉安":"VAG","北京北":"VAP","查干湖":"VAT","麻尾":"VAW","哈尔滨东":"VBB","磨丁":"VBM","昌平北":"VBP","惠山":"VCH","常村":"VCP","招远":"VDK","泔溪":"VDW","黄梅":"VEH","莱阳南":"VEK","辽宁朝阳":"VET","孟赛":"VFM","石门县北":"VFQ","黄平":"VFW","金沟屯":"VGP","常德":"VGQ","天桥沟":"VGT","红兴隆":"VHB","温岭":"VHH","历城":"VHK","新沂":"VIH","莱芜北":"VIK","河源":"VIQ","红彦":"VIX","纪家沟":"VJD","琅勃拉邦":"VJM","宣化北":"VJP","佟家":"VJT","广安":"VJW","钟祥南":"VKN","虎林":"VLB","李旺":"VLJ","八达岭长城":"VLP","黄陵南":"VLY","福泉":"VMW","乌海南":"VNC","中宁":"VNJ","莒南北":"VNK","浠水南":"VNN","北京南":"VNP","庄寨":"VOK","万荣":"VOM","黄州":"VON","沙河市":"VOP","甘洛":"VOW","莱州":"VPK","霸州北":"VPP","章丘南":"VQK","怀来":"VQP","天桥":"VQT","温州南":"VRH","红山":"VSB","红砂岘":"VSJ","汉寿南":"VSQ","青水山":"VSX","换新天":"VTB","呼鲁斯太":"VTJ","桓台":"VTK","雨格":"VTM","仙桃":"VTN","会同":"VTQ","和田":"VTR","海口":"VUQ","和硕":"VUR","广安南":"VUW","临清东":"VVK","石家庄北":"VVP","恒地营":"VVX","高兴":"VWW","红星":"VXB","八仙筒":"VXD","聊城西":"VXK","红安西":"VXN","松原":"VYT","湖州":"VZH","范镇":"VZK","高炉子":"VZW","龙州":"VZZ","万安县":"WAG","瓦屋山":"WAH","威箐":"WAM","武安":"WAP","吴川":"WAQ","乌鲁木齐":"WAR","武夷山":"WAS","湾仔北":"WBA","乌海北":"WBC","文登":"WBK","武夷山北":"WBS","五龙背":"WBT","芜湖北":"WBU","草海":"WBW","渭南北":"WBY","梧州南":"WBZ","五常":"WCB","瓦窑坝":"WCC","吴家川":"WCJ","五叉沟":"WCT","王场":"WCW","温春":"WDB","武义北":"WDH","武威东":"WDJ","西湖东":"WDQ","瓦房店":"WDT","渭源":"WEJ","文昌":"WEQ","五女山":"WET","文水":"WEV","五府山":"WFG","潍坊":"WFK","乌审旗":"WGC","无锡东":"WGH","文登东":"WGK","吴官田":"WGM","东莞西":"WGQ","乌固诺尔":"WGX","武功":"WGY","五华":"WHA","苇河":"WHB","乌兰花":"WHC","卫辉":"WHF","芜湖":"WHH","威海北":"WHK","武汉":"WHN","五道河":"WHP","瓦石峡":"WHR","五河":"WHU","汉源":"WHW","乌尔旗汗":"WHX","苇河西":"WIB","武陟":"WIF","瓦窑田":"WIM","乌兰":"WIO","温江":"WJE","潍坊北":"WJK","武穴北":"WJN","午汲":"WJP","武进":"WJU","吴圩机场":"WJZ","威海":"WKK","五棵树":"WKT","合川":"WKW","乌兰哈达":"WLC","武隆南":"WLE","五莲":"WLK","阳东":"WLQ","武隆":"WLW","阳西":"WMQ","乌鲁木齐南":"WMR","五龙背东":"WMT","永川东":"WMW","望牛墩":"WNA","渭南镇":"WNJ","万宁":"WNQ","湾沚南":"WNU","渭南":"WNY","文地":"WNZ","巫山":"WOE","巍山":"WOM","闻喜西":"WOV","瓦祖":"WOW","完工":"WOX","乌伊岭":"WPB","乌兰察布":"WPC","武平":"WPS","倭肯":"WQB","乌拉山西":"WQC","微子镇":"WQP","弯坵":"WQW","五大连池":"WRB","威海南海":"WRK","阳江":"WRQ","尉犁":"WRR","乌奴耳":"WRX","乌拉山":"WSC","武胜":"WSE","武山":"WSJ","威舍":"WSM","乌苏":"WSR","五台山北":"WSV","乌图美仁":"WTO","五家":"WUB","武威":"WUJ","吴桥":"WUP","王府":"WUT","武乡":"WUV","吴堡":"WUY","卫星":"WVB","卫辉南":"WVF","吴忠":"WVJ","王安镇":"WVP","武乡东":"WVV","瓦拉干":"WVX","五营":"WWB","万年":"WWG","武威南":"WWJ","文登南":"WWK","武当山西":"WWN","武清":"WWP","大旺":"WWQ","乌兰浩特":"WWT","无为南":"WWU","乌海西":"WXC","威信":"WXE","无锡":"WXH","武穴":"WXN","瓦房店西":"WXT","温岭西":"WXU","闻喜":"WXV","渭南西":"WXY","刘召":"WYC","威远":"WYE","婺源":"WYG","武邑":"WYI","万州":"WYW","万源":"WYY","万州北":"WZE","王团庄":"WZJ","端州":"WZQ","五寨":"WZV","资中北":"WZW","韦庄":"WZY","梧州":"WZZ","新安庄":"XAC","兴文南":"XAE","新安县":"XAF","西大滩":"XAJ","小哨":"XAM","仙桃西":"XAN","铁门关":"XAR","下马塘":"XAT","西安":"XAY","新宾":"XBD","新余北":"XBG","利辛西":"XBH","新昌北":"XBU","夏坝":"XBW","旬阳北":"XBY","下城子":"XCB","兴城":"XCD","西昌西":"XCE","许昌":"XCF","徐州":"XCH","西渡":"XDA","杏树屯":"XDT","西安东":"XDY","兴安北":"XDZ","叙永北":"XEE","会昌北":"XEG","小村":"XEM","昔阳":"XEP","咸丰":"XFA","香坊":"XFB","信丰西":"XFG","小月旧":"XFM","襄阳":"XFN","西丰":"XFT","襄汾":"XFV","息烽":"XFW","绣峰":"XFX","新干东":"XGG","夏官营":"XGJ","西桐古":"XGK","孝感":"XGN","轩岗":"XGV","杭州南":"XHH","香河":"XHI","小雨谷":"XHM","宣化":"XHP","宣汉":"XHY","西里":"XIC","西峡":"XIF","兴国西":"XIG","西固":"XIJ","西阳岔":"XIL","新和":"XIR","犀浦":"XIW","香港西九龙":"XJA","孝感北":"XJN","徐闻":"XJQ","仙居":"XJU","新绛":"XJV","厦门北":"XKS","溪口":"XKU","兴业南":"XKZ","新龙":"XLA","锡林呼都嘎":"XLC","新立屯":"XLD","西来":"XLE","新李":"XLJ","新晃":"XLQ","夏拉哈马":"XMC","新民":"XMD","西大庙":"XMP","兴宁南":"XNA","香兰":"XNB","兴文":"XNE","新郑":"XNF","小湾东":"XNM","咸宁":"XNN","西宁":"XNO","新市区":"XNP","仙居南":"XNU","霞浦":"XOS","新民北":"XOT","孝西":"XOV","新场":"XOW","咸阳西":"XOY","西斗铺":"XPC","郑州西":"XPF","仙林":"XPH","新坪田":"XPM","西平":"XPN","新坡":"XPP","新兴南":"XPQ","下普雄":"XPW","新林":"XPX","兴平":"XPY","新青":"XQB","新邱":"XQD","新桥":"XQH","兴泉堡":"XQJ","祥云":"XQM","新固镇":"XQP","西乡":"XQY","西哲里木":"XRD","仙人桥":"XRL","咸宁北":"XRN","锡铁山":"XRO","悬钟":"XRP","新绰源":"XRX","兴义":"XRZ","许三湾":"XSJ","新县":"XSN","徐水":"XSP","小市":"XST","响水县":"XSU","下社":"XSV","锡林浩特":"XTC","向塘":"XTG","许家台":"XTJ","邢台":"XTP","湘潭":"XTQ","襄汾西":"XTV","新余":"XUG","西固城":"XUJ","信阳":"XUN","小儿坪":"XUW","旬阳":"XUY","兴义南":"XVE","许昌东":"XVF","新凉":"XVW","兴安岭":"XVX","兴隆镇西":"XWB","修文县":"XWE","宣和":"XWJ","宣威":"XWM","襄州":"XWN","广州新塘":"XWQ","仙游":"XWS","兴城西":"XXD","喜德西":"XXE","新乡":"XXF","小新街":"XXM","小西庄":"XXP","湘乡":"XXQ","忻州":"XXV","新天":"XXX","秀英":"XYA","西林":"XYB","雪野":"XYK","熊岳城":"XYT","新沂南":"XYU","小扬气":"XYX","咸阳":"XYY","兴隆镇":"XZB","西小召":"XZC","莘庄":"XZH","新阳镇":"XZJ","夏格庄":"XZK","浠水":"XZN","新肇":"XZT","益阳南":"YAA","雅安":"YAE","炎陵":"YAG","园墩":"YAJ","烟台":"YAK","阳岔":"YAL","营街":"YAM","依安":"YAX","阳平关":"YAY","亚布力":"YBB","盐边":"YBE","月山":"YBF","阳春东":"YBQ","云霄":"YBS","颍上北":"YBU","翠屏":"YBW","永福南":"YBZ","伊春":"YCB","仪陇":"YCE","叶集":"YCH","禹城":"YCK","榆次":"YCV","永川":"YCW","阳朔":"YCZ","于都":"YDG","永清东":"YDI","永登":"YDJ","尹地":"YDM","英德":"YDQ","扬州东":"YDU","依兰":"YEB","敖汉":"YED","运粮河":"YEF","宜春":"YEG","晏城":"YEK","永和":"YEP","叶城":"YER","伊图里河":"YEX","杨陵南":"YEY","余干":"YFG","玉泉镇":"YFR","盐城大丰":"YFU","迎宾路":"YFW","永宁南":"YGA","玉山南":"YGG","雁荡山":"YGH","榆树沟":"YGP","鱼儿沟":"YGR","永定":"YGS","营口东":"YGT","燕湖":"YHA","亚河":"YHB","余江":"YHG","羊臼河":"YHM","应城":"YHN","玉环":"YHU","乃托":"YHW","越西":"YIE","鄢陵":"YIF","弋阳":"YIG","银川":"YIJ","阳谷":"YIK","宜城南":"YIN","鹰手营子":"YIP","岳阳东":"YIQ","英吉沙":"YIR","黟县东":"YIU","永济":"YIV","一步滩":"YIW","迎祥街":"YJW","宜宾":"YKE","鹰潭北":"YKG","盐池":"YKJ","秧草地":"YKM","鱼卡":"YKO","滨海":"YKP","郁南":"YKQ","营口":"YKT","牙克石":"YKX","扬州":"YLH","杨林":"YLM","阳江北":"YLQ","雅河":"YLT","永郎":"YLW","元龙":"YLY","玉林":"YLZ","羊马":"YME","义马":"YMF","衙门口东":"YMI","云梦":"YMN","伊宁":"YMR","雁石南":"YMS","永川南":"YNE","玉山":"YNG","延庆":"YNP","运城":"YNV","岩山":"YNX","阎良":"YNY","友好":"YOB","攸县":"YOG","叶榭":"YOH","阳新":"YON","义井":"YOP","阳高":"YOV","耀州":"YOY","一面坡":"YPB","以勒":"YPE","郓城":"YPK","阳泉北":"YPP","延平":"YPS","原平":"YPV","元田坝":"YPW","杨桥":"YQA","玉泉":"YQB","永庆":"YQL","杨柳青":"YQP","阳春":"YQQ","永安南":"YQS","姚千户屯":"YQT","颍泉北":"YQU","阳曲":"YQV","月华":"YQW","杨岗":"YRB","云梦东":"YRN","大柴旦东":"YRO","榆树":"YRT","宜君":"YRY","亚布力西":"YSB","偃师":"YSF","玉石":"YSJ","禹城东":"YSK","烟筒山":"YSL","宜良北":"YSM","雁石坪":"YSO","元氏":"YSP","焉耆":"YSR","榆社":"YSV","榆树屯":"YSX","杨陵":"YSY","沿滩":"YTE","鹰潭":"YTG","玉田南":"YTI","伊通":"YTL","万象":"YTM","源潭":"YTQ","永泰":"YTS","云阳":"YUE","宜兴":"YUH","沂水":"YUK","月亮田":"YUM","亦庄":"YUP","崖州":"YUQ","俞冲":"YUW","永宁北":"YVA","颍上":"YVH","阳信":"YVK","宜耐":"YVM","阳明堡":"YVV","崖州湾":"YWA","银花":"YWE","义乌":"YWH","羊尾哨":"YWM","于田":"YWR","延平西":"YWS","原林":"YWX","延安":"YWY","一面坡北":"YXB","义县":"YXD","宜宾西":"YXE","攸县南":"YXG","玉门":"YXJ","延吉西":"YXL","尤溪":"YXS","油溪":"YXW","洋县西":"YXY","迎春":"YYB","于都北":"YYG","余姚":"YYH","鸳鸯镇":"YYJ","鸭园":"YYL","永丰营":"YYM","宜城":"YYN","岳阳":"YYQ","阳泉曲":"YYV","杨漩":"YYW","雅鲁":"YYX","砚川":"YYY","银盏":"YZA","禹州":"YZF","营盘水":"YZJ","兖州":"YZK","应县":"YZV","玉屏":"YZW","燕子砭":"YZY","张槎":"ZAA","治安":"ZAD","郑州东":"ZAF","涿州东":"ZAP","株洲西":"ZAQ","张家港":"ZAU","钟山西":"ZAZ","淄博":"ZBK","招柏":"ZBP","增城":"ZCA","枝城":"ZCN","漳浦":"ZCS","昭通北":"ZCW","柞水西":"ZCY","钟落潭东":"ZDA","肇东":"ZDB","卓资东":"ZDC","诸暨":"ZDH","中宁东":"ZDJ","驻马店":"ZDN","正定":"ZDP","诏安":"ZDS","昭通":"ZDW","镇龙":"ZEA","准格尔":"ZEC","镇江关":"ZEE","镇江南":"ZEH","张掖西":"ZEJ","枣庄":"ZEK","准东":"ZER","政和":"ZES","枣子林":"ZEW","镇安":"ZEY","枣庄西":"ZFK","照福铺":"ZFM","昭通南":"ZFW","赵光":"ZGB","自贡":"ZGE","中山北":"ZGQ","柘皋":"ZGU","自贡北":"ZGW","珠斯花":"ZHD","正定机场":"ZHP","珠海":"ZHQ","子长":"ZHY","洲心":"ZIA","资阳西":"ZIE","郑州航空港":"ZIF","张家川":"ZIJ","邹城":"ZIK","枝江北":"ZIN","张辛":"ZIP","珠海北":"ZIQ","支提山":"ZIS","治江":"ZIY","珠海机场":"ZJA","双辽":"ZJD","镇江":"ZJH","钟家村":"ZJY","湛江":"ZJZ","仲恺":"ZKA","周口东":"ZKF","周口":"ZKN","珠海长隆":"ZLA","扎鲁特":"ZLD","邹平":"ZLK","驻马店西":"ZLN","镇赉":"ZLT","庄里":"ZLY","纸坊东":"ZMN","张家口":"ZMP","湛江北":"ZMQ","扎罗木得":"ZMX","乌江寨":"ZNE","中宁南":"ZNJ","枣庄东":"ZNK","扎囊":"ZNO","左权":"ZNP","周宁":"ZNS","周家":"ZOB","樟树东":"ZOG","珠琳":"ZOM","樟木头":"ZOQ","镇平":"ZPF","芷江":"ZPQ","泽普":"ZPR","郑蒲港":"ZPU","庄桥":"ZQH","枣强南":"ZQI","诸城":"ZQK","轸溪":"ZQW","张桥":"ZQY","朱日和":"ZRC","中川机场东":"ZRJ","淄博北":"ZRK","樟木头东":"ZRQ","朱砂古镇":"ZSE","樟树":"ZSG","中山":"ZSQ","柞水":"ZSY","中堂":"ZTA","中卫南":"ZTJ","章丘":"ZTK","钟祥":"ZTN","扎兰屯":"ZTX","镇安西":"ZTY","竹料":"ZUA","朱家沟":"ZUB","朱家窑":"ZUJ","竹园":"ZUM","张百湾":"ZUP","漳州":"ZUS","庄河北":"ZUT","镇远":"ZUW","章丘北":"ZVK","枣强":"ZVP","朱石寨":"ZVW","紫阳":"ZVY","张维屯":"ZWB","彰武":"ZWD","中卫":"ZWJ","湛江西":"ZWQ","正镶白旗":"ZXC","镇雄":"ZXE","漳平西":"ZXG","漳县":"ZXJ","涿州":"ZXP","朱杨溪":"ZXW","扎赉诺尔西":"ZXX","遵义":"ZYE","张掖":"ZYJ","枣阳":"ZYN","紫荆关":"ZYP","卓资山":"ZZC","资中西":"ZZE","郑州":"ZZF","中寨":"ZZM","株洲":"ZZQ","子洲":"ZZY","青岛北":"QHK","济南":"JNK","成都":"CDW","成都东":"ICW","徐州东":"UUH","武昌":"WCN","广州白云":"GBA"};
+const iso=t=>new Date(t).toISOString().slice(0,10),today=iso(Date.now()-new Date().getTimezoneOffset()*60000),date=(x,i)=>iso(Date.parse(x)+86400000*i);
+set('day',today)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+$('stations').innerHTML=Object.keys(codes).map(x=>'<option value="'+esc(x)+'"></option>').join('')
+let data='',demo=true,sort=0
+try{data=localStorage.getItem('shanxing1')||'';demo=!data}catch{}
+const sample=`V801 上海 长沙 06:40 21:30 硬座 128 1170
+V801 上海 长沙 06:40 21:30 硬卧 235 1170
+Z317 上海 长沙 19:20 06:40 软卧 368 1110
+G103 上海 长沙 08:05 12:55 二等座 478 1080
+G103 上海 长沙 08:05 12:55 一等座 769 1080
+D215 上海 南昌 08:00 11:45 二等座 188 760
+G109 上海 南昌 07:15 10:20 二等座 276 760
+V395 南昌 长沙 12:30 16:25 硬座 51.5 345
+V395 南昌 长沙 12:30 16:25 硬卧 99 345
+G123 上海 武汉 09:30 13:30 二等座 275 820
+V209 武汉 长沙 14:05 17:55 硬座 54 362
+V101 上海 南昌 10:00 20:10 硬座 91 800
+V119 南昌 长沙 21:00 01:20 硬座 51 345
+D301 上海 南昌 19:10 23:15 二等座 195 760
+Z111 南昌 长沙 00:10 03:45 硬卧 105 345`
+const minutes=x=>+x.split(':')[0]*60 + +x.split(':')[1], dur=x=>(x>=60?Math.floor(x/60)+'小时':'')+(x%60||!x?x%60+'分':''),money=x=>+x.toFixed(2)
+function parse(txt){
+return txt.split(/\r?\n/).map((line,i)=>{
+if(!line.trim())return
+let [d,n,a,b,s,end,seat,p,k,extra]=line.trim().replaceAll('：',':').split(/[\s,，]+/),[e,z]=(end||'').split('+'),time=/^([01]?\d|2[0-3]):[0-5]\d$/
+if(!/^\d{4}-\d\d-\d\d$/.test(d)||!isFinite(Date.parse(d))||iso(Date.parse(d))!==d||!/^(?:[GCDZTKYSJLNVX]?\d{1,6}|地铁[\u4e00-\u9fa5\dA-Z]+|打车|公交)$/i.test(n)||!a||!b||a===b||!time.test(s)||!time.test(e)||!/^\d?\d:\d\d(\+[1-9])?$/.test(end)||!seat||!/^\d+(\.\d{1,2})?$/.test(p)||!(+p>0&&+p<1e6)||k!==undefined&&!(+k>0&&+k<1e5)||extra)throw Error('第 '+(i+1)+' 行格式有误，请按上方示例检查。')
+let t=minutes(s),u=minutes(e)+1440*(+z||+(minutes(e)<=t))
+return {local:/^(地铁|打车|公交)/.test(n),d,n:n.toUpperCase(),a,b,t,u,seat,p:+p,k:+k,fast:serviceClass({n},d),c:({'商务座':5,'软卧':5,'一等座':4,'硬卧':4,'动卧':4,'二等座':3,'软座':2,'硬座':1,'无座':0})[seat]??2}
+}).filter(Boolean)}
+const clock=t=>String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+(t>=1440?'<sup>+'+Math.floor(t/1440)+'</sup>':'')
+function bookingButton(legs,day,seats=[]){
+ const parts=[]
+ for(const [i,l] of legs.entries()){
+  if(!l||l.local||l.auto||/^(地铁|公交|步行|打车|接驳|大巴|轮渡|自驾|骑行)/.test(l.n))continue
+  const start=l.start??l.t
+  const d=l.d||date(day,Math.floor((start??0)/1440))
+  const t=start==null?'':clock(start%1440)
+  if(!codes[l.a]||!codes[l.b]||!/^[A-Za-z0-9/ ]{1,70}$/.test(l.n))return ''
+  parts.push({a:l.a,b:l.b,ca:codes[l.a],cb:codes[l.b],n:l.n,d,t,seat:seats[i]||l.seat||''})
+ }
+ if(!parts.length)return ''
+ return '<button class="bookRail" type="button" data-book="'+esc(JSON.stringify(parts))+'">去 12306 购票'+(parts.length>1?' · '+parts.length+' 段':'')+' ↗</button>'
+}
+function presentBooking(parts){
+ if(window.shxTicketWindow&&web){web.postMessage('booking|'+JSON.stringify(parts));return}
+ $('buyLinks').innerHTML=parts.map(p=>'<p><b>'+esc(p.n+'　'+p.a+' → '+p.b)+'</b><br>'+esc(p.d+' '+p.t+' '+p.seat)+'　'+link(p.a,p.b,p.d,'打开 12306')+'</p>').join('')
+ $('buyDialog').showModal()
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-book]')
+ if(btn)presentBooking(JSON.parse(btn.dataset.book))
+})
+window.addEventListener('message',e=>{
+ if(!$('guidePanel').open||e.source!==$('guideFrame').contentWindow||e.data?.type!=='bookTrain'||!Array.isArray(e.data.parts))return
+ const parts=e.data.parts.filter(p=>p&&Object.hasOwn(codes,p.a)&&Object.hasOwn(codes,p.b))
+ if(parts.length&&parts.length===e.data.parts.length)presentBooking(parts.map(p=>({...p,ca:codes[p.a],cb:codes[p.b]})))
+})
+
+function link(a,b,d,name){
+const arg=x=>encodeURIComponent(x)+','+codes[x]
+return codes[a]&&codes[b]?'<a href="https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc&fs='+arg(a)+'&ts='+arg(b)+'&date='+d+'&flag=N,N,Y" target="_blank" rel="noopener">'+esc(name)+' ↗</a>':'<a href="https://www.12306.cn/" target="_blank" rel="noopener">手动查票 ↗</a>'
+}
+function remember(){try{localStorage.setItem('shanxingTrip',JSON.stringify(['from','to','day'].map(v)))}catch{}}
+function recall(){try{let trip=JSON.parse(localStorage.getItem('shanxingTrip'));if(trip)trip.forEach((x,i)=>set(['from','to','day'][i],x))}catch{}}
+if(!demo)recall()
+const sh=[ 
+'X0000 济南 上海 21:10 06:35 硬卧 168',
+'G901 上海 杭州 07:45 08:55 二等座 85',
+'V902 上海 杭州 11:00 13:40 硬座 30',
+'地铁3号线转9号线 上海 上海松江 07:10 08:35 接驳 8',
+'地铁1号线 上海 上海南 07:05 07:35 接驳 4',
+'G903 上海南 上海松江 08:10 08:26 二等座 12',
+'G905 上海 上海松江 07:30 08:00 二等座 22',
+'V906 上海松江 杭州 09:10 11:05 硬座 23',
+'地铁3号线转9号线 上海 上海松江 09:05 10:30 接驳 8',
+'V907 上海松江 杭州 11:05 12:40 硬座 23']
+$('caseBtn').onclick=()=>{demo=true;set('from','济南');set('to','杭州');reset();set('avoid','9号线');render()}
+function render(){
+if(window.homeRail?.active)return homeRail.paint()
+let a=v('from'),b=v('to'),d=v('day'),via=v('via'),kind=$('kind').selectedIndex
+$('mode').textContent=demo?'切到我的车次':'查看演示'
+$('notice').textContent=demo?'演示 · 虚构时刻和票价':'本机清单 · 未核验余票'
+$('tabs').innerHTML=['综合均衡','最省钱','最快到达目的地','坐得舒服','少等车','少绕路'].map((x,i)=>'<button class="'+(i===sort?'active':'')+'" data-i="'+i+'">'+(i===2?'总耗时最短':x)+'</button>').join('')
+$('caseNote').textContent='';$('count').textContent='暂无方案'
+const empty=x=>$('results').innerHTML='<div class="card">'+x+'</div>'
+$('links').innerHTML=''
+if(!a||!b||a===b||!d)return empty('请填写不同的出发站、到达站和有效日期。')
+$('links').innerHTML='<p>'+link(a,b,d,a+' → '+b)+'</p>'+(via?'<p>'+link(a,via,d,a+' → '+via)+'</p><p>'+link(via,b,d,via+' → '+b)+'</p><p>'+link(via,b,date(d,1),'次日 '+via+' → '+b)+'</p>':'')
+if(['cap','min','max','worth'].some(id=>+v(id)<0)||+v('min')>+v('max'))return empty('请检查偏好数值，最短换乘时间不能超过最长等待时间。')
+if(!demo)remember();let example=demo&&a==='济南'&&b==='杭州'
+let trains=parse(example?sh.map((line,i)=>date(d,i?1:0)+' '+line).join('\n'):demo?sample.split('\n').map(x=>date(d,+x.startsWith('Z111'))+' '+x).join('\n'):data),routes=[]
+let banned=v('skip').toUpperCase().split(/[\s,，]+/),avoid=v('avoid').replace(/^地铁/,'').replace(/号线$/,''),lo=minutes(v('t0')),hi=minutes(v('t1'))
+if(v('avoid')&&(!avoid||!v('t0')||!v('t1')))return empty('请填写地铁线路和避开时段。')
+function blocked(l){
+if(!avoid||!l.n.startsWith('地铁'))return false
+if(!l.n.slice(2).split('转').some(s=>s.replace(/^地铁/,'').replace(/号线$/,'')===avoid))return false
+for(let i=-1;i<=Math.floor(l.u/1440);i++)if(l.t<hi+1440*(i+Number(hi<=lo))&&l.u>lo+i*1440)return true
+return false}
+let adj=new Map(),excluded=0
+for(let l of trains){
+if(banned.includes(l.n))continue
+if(blocked(l)){excluded++;continue}
+l.offset=(Date.parse(l.d)-Date.parse(d))/60000
+if(!adj.has(l.a))adj.set(l.a,[])
+adj.get(l.a).push(l)}
+if(example)$('caseNote').textContent='模拟次日抵沪 · 已避开 '+excluded+' 段地铁。清空线路可比较全部走法，调高最多等待可查看晚发普速。'
+function walk(at,legs=[],wait=0,p=0){
+let prev=legs.at(-1)
+if(at===b){
+let x=legs[0],last=prev,total=last.offset+last.u-x.t,km=legs.reduce((s,l)=>s+l.k,0)
+if(kind===2&&!legs[1]||kind===3&&(!x.fast||last.fast||last.local)||via&&!legs.slice(1).some(l=>l.a===via))return
+let comfort=legs.reduce((s,l)=>s+l.c*(l.u-l.t),0)/(total-wait)
+routes.push({legs,p:money(p),total,wait,km,comfort,start:x.t,score:p+total*+v('worth')/60});return}
+if(legs.length>=4||kind===1&&prev)return
+for(let l of adj.get(at)||[]){
+if(!prev&&l.d!==d||l.b===at||legs.some(t=>t.a===l.b||!l.local&&t.n===l.n)||kind===4&&(l.fast||l.local)||v('cap')&&money(p+l.p)>+v('cap'))continue
+let gap=prev?l.offset+l.t-prev.offset-prev.u:0
+if(prev&&(gap<+v('min')||gap>+v('max')))continue
+walk(l.b,[...legs,{...l,gap}],wait+gap,p+l.p)
+}}
+walk(a)
+if(!routes.length)return empty(demo?'演示含上海 → 长沙和济南 → 杭州。请调整筛选，或点「我的车次」录入其他行程。':'没有匹配的车次。请检查车站全名、发车日期、换乘时间和预算。<br>点击「＋ 我的车次」添加直达或分段车票。')
+let low=Math.min(...routes.map(r=>r.p)),fast=Math.min(...routes.map(r=>r.total)),short=Math.min(...routes.map(r=>r.km||Infinity))
+const metric=r=>[r.score,r.p,r.total,-r.comfort,r.wait,r.km||Infinity][sort]
+routes.sort((x,y)=>metric(x)-metric(y)||x.total-y.total||x.p-y.p)
+$('count').textContent=routes.length+' 种车票组合 · 最低 ¥'+low+' · 最短 '+dur(fast)
+$('results').innerHTML=(sort===3?'<p class="muted">按乘车时长加权，软卧 / 商务座 ＞ 硬卧 / 一等座 / 动卧 ＞ 二等座 ＞ 软座及其他 ＞ 硬座 ＞ 无座。</p>':sort===5?'<p class="muted">按已填总里程排序，缺里程的方案放最后。</p>':'')+routes.map((r,i)=>{
+let [x,y]=r.legs,cheap=routes.reduce((m,t)=>t.p<m.p||t.p===m.p&&t.total<m.total?t:m,routes[0])
+let note=r.p===low?'最低票价':('比最低价多 ¥'+money(r.p-low))+(cheap.total>r.total?'，省 '+dur(cheap.total-r.total):cheap.total===r.total?'，耗时相同':'，多用 '+dur(r.total-cheap.total))
+return '<article class="card"><div class="row"><span class="tag">'+(y?'换乘 '+(r.legs.length-1)+' 次':'直达')+'</span>'+(x.fast&&y&&!r.legs.at(-1).fast&&!r.legs.at(-1).local?'<span class="tag warm">先快后慢</span>':'')+'<span class="grow"></span><small>'+r.legs.map(l=>esc(l.n+' '+l.seat)).join(' → ')+'</small></div><div class="trip"><div><div class="time">'+clock(r.start)+'</div>'+esc(a)+'</div><div class="center"><b>'+dur(r.total)+'</b><div class="track"><i class="'+(x.fast?'':'slow')+'"></i>'+(y?esc(r.legs.slice(1).map(l=>l.a).join(' → '))+' · 共等'+dur(r.wait)+'<i class="'+(y.fast?'':'slow')+'"></i>':'')+'</div><small>'+(r.km?r.km+' km'+(r.km>short?' · 多 '+(r.km-short)+' km':''):'里程未知')+'</small></div><div class="center"><div class="time">'+clock(r.start+r.total)+'</div>'+esc(b)+'</div><div class="price">¥'+r.p+'</div></div><div class="foot"><small>'+note+'</small><b>'+(r.total===fast?'耗时最短':'比最快慢 '+dur(r.total-fast))+'</b></div>'+(demo?'':bookingButton(r.legs,d))+'<details><summary>分段票价与时刻</summary>'+r.legs.map((l,j)=>(j?'<div class="muted" style="padding-top:8px">'+esc(l.a)+' · 换乘预留 '+dur(l.gap)+'</div>':'')+'<div class="leg">'+esc(l.d+' '+l.n+'　'+l.a)+' '+clock(l.t)+' → '+esc(l.b)+' '+clock(l.u)+'　'+esc(l.seat)+' ¥'+l.p+'　'+(l.local?'市内接驳':link(l.a,l.b,l.d,'查票'))+'</div>').join('')+'</details></article>'
+}).join('')}
+$('tabs').onclick=e=>{if(e.target.dataset.i!==undefined){sort=+e.target.dataset.i;render()}}
+$('search').onsubmit=e=>{e.preventDefault();if(window.homeRail?.active)homeRail.search();else render()}
+$('swap').onclick=()=>{let x=v('from');set('from',v('to'));set('to',x);render()}
+for(let id of ['from','to','day','kind','min','max','via','cap','worth','avoid','skip','t0','t1'])$(id).oninput=render
+function reset(){for(let [id,x] of Object.entries({skip:'',avoid:'',t0:'07:00',t1:'09:00',via:'',min:30,max:150,cap:'',worth:35}))set(id,x);$('kind').selectedIndex=sort=0;render()}
+$('reset').onclick=e=>{e.stopPropagation();reset()}
+$('side').firstElementChild.onclick=()=>$('side').classList.toggle('open')
+$('mode').onclick=()=>{demo=!demo;if(demo){set('from','上海');set('to','长沙');reset()}else {recall();render()}}
+$('edit').onclick=()=>{set('raw',data);set('d',v('day'));set('a',v('from'));set('b',v('via')||v('to'));$('err').textContent='';$('example').textContent='例 '+v('day')+' G123 上海 南昌 08:00 11:30 二等座 210 760';$('modal').showModal()}
+$('close').onclick=()=>$('modal').close()
+$('add').onclick=()=>{try{
+let line=[v('d'),v('n'),v('a'),v('b'),v('s'),v('e')+v('plus'),v('seat'),v('price'),v('km')].join(' ').trim()
+if(!v('price')||!v('seat')||!v('e')||!v('s'))throw Error('请补全发到时刻、席别和票价。')
+parse(line);set('raw',(v('raw')+'\n'+line).trim());$('err').textContent='';$('raw').scrollTop=$('raw').scrollHeight
+if(v('b')!==v('to')){set('a',v('b'));set('b',v('to'))}
+for(let id of ['n','s','e','price','km','plus'])set(id,'')
+}catch(e){$('err').textContent=e.message}}
+$('save').onclick=()=>{try{parse(v('raw'));localStorage.setItem('shanxing1',v('raw'));data=v('raw');demo=false;$('modal').close();render()}catch(e){$('err').textContent=e.message}}
+$('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+v('raw')],{type:'text/plain;charset=utf-8'}));a.download='山海行车次.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+render()
+const fields=[...$('manualPanel').querySelectorAll('input,textarea')].map(x=>x.id)
+let isDemo=true,started=false
+const localNow=()=>{let t=new Date();return iso(+t-t.getTimezoneOffset()*60000)+'T'+t.toTimeString().slice(0,5)}
+function loadRescue(showDemo){
+isDemo=showDemo
+let now=localNow(),day=now.slice(0,10),draft={}
+try{draft=JSON.parse(localStorage.getItem('rescue2')||'{}')}catch{}
+let initial={rDate:day,rTime:now.slice(11),rEnter:15,rWalk:10,rCut:5,rLocal:5,rSafe:10}
+let values=showDemo?{rFrom:'杭州南',rTo:'衢州',rTrain:'V808',rTime:'07:30',rEnd:day+'T11:20',rWalk:4,rCut:3,rStops:day+' 义乌 09:18 09:22\n'+day+' 金华 10:00 10:05',rLines:['地铁5号线转1号线 杭州南 杭州东 07:40 08:32 接驳 6','G701 杭州东 金华 09:00 09:59 二等座 70','G703 杭州东 义乌 08:55 09:28 二等座 50','G705 杭州东 衢州 09:15 10:42 二等座 102'].map(x=>day+' '+x).join('\n')}:draft
+fields.forEach(id=>set(id,values[id]??initial[id]??''))
+$('rMode').textContent=showDemo?'模拟 · 不保存':'我的行程'
+$('rWarn').textContent=showDemo?'金华模拟案例 · 所有时刻、票价、车次和接驳均为虚构。':'仅按录入时刻估算，未接入实时列车数据。'
+$('rCopy').disabled=showDemo
+$('rStatus').textContent=showDemo?'切到「我的行程」可录入真实数据。':'草稿仅保存在本机。'
+started=true;compute()
+}
+function compute(){
+$('rLinks').innerHTML=''
+let out=$('rList')
+try{
+let from=v('rFrom'),to=v('rTo'),orig=v('rTrain').toUpperCase(),d=v('rDate')
+if(!from||!to||from===to||!d||!v('rTime'))throw Error('请先填写当前位置、目的站和可以动身的时间。')
+const offset=x=>(Date.parse(x)-Date.parse(d))/60000
+const stamp=(x,t)=>offset(x)+minutes(t)
+const fmt=t=>date(d,Math.floor(t/1440)).slice(5)+' '+clock((t%1440+1440)%1440)
+const [enter,walk,cut,local,safe]=fields.slice(-5).map(id=>{if(!v(id)||!$(id).checkValidity())throw Error('请检查时间假设。');return +v(id)})
+let now=minutes(v('rTime')),end=v('rEnd')?stamp(...v('rEnd').split('T')):null,stops=[],rows=[]
+if(orig){
+let last=-Infinity
+for(let line of v('rStops').split(/\n/).filter(x=>x.trim())){
+let [day,station,a,b,k,extra]=line.trim().replaceAll('：',':').split(/[\s,，]+/)
+let valid=x=>/^([01]?\d|2[0-3]):[0-5]\d$/.test(x)
+if(!/^\d{4}-\d\d-\d\d$/.test(day)||!isFinite(Date.parse(day))||iso(Date.parse(day))!==day||!station||station===to||!valid(a)||!valid(b)||extra||k!==undefined&&!/^\d{1,3}$/.test(k))throw Error('请检查原车经停站格式，仅填目的站之前的站点。')
+let arr=stamp(day,a),dep=stamp(day,b)+(minutes(b)<minutes(a)?1440:0)
+if(arr<last||end!==null&&dep>end)throw Error('请检查经停站顺序、到站日期和终点时间。')
+last=dep;stops.push({station,arr,dep,k:k===undefined?cut:+k})
+}}
+$('rLinks').innerHTML=[...new Set([...stops.map(s=>s.station),to])].filter(x=>x!==from).map(x=>link(from,x,d,'查 '+x)).join(' ')
+let legs=parse(v('rLines')).filter(l=>l.n!==orig).map(l=>({...l,start:offset(l.d)+l.t,finish:offset(l.d)+l.u}))
+function visit(at,time,path,price,margin){
+let prev=path.at(-1),need=!prev||prev.local?enter:walk
+if(at===to){rows.push({path,price,margin,end:time,title:'改乘到 '+to});return}
+for(let s of stops.filter(s=>s.station===at)){
+let gap=s.dep-time,slack=gap-need-s.k
+rows.push({path,price,margin:Math.min(margin,slack),end,title:'在'+at+'追 '+orig,s,gap,slack,need,time})}
+if(path.length===4)return
+for(let l of legs){
+if(l.a!==at||path.some(p=>p.a===l.b||!l.local&&l.n===p.n))continue
+let buffer=l.local?local:need+cut,spare=l.start-time-buffer
+if(spare<=0)continue
+visit(l.b,l.finish,[...path,{...l,spare}],money(price+l.p),Math.min(margin,spare))}
+}
+visit(from,now,[],0,Infinity)
+let order=$('rSort').selectedIndex
+rows.sort((a,b)=>Number(a.margin<=0)-Number(b.margin<=0)||(order===1?a.price-b.price:order===2?(a.end??Infinity)-(b.end??Infinity):b.margin-a.margin)||a.price-b.price)
+let found=new Set(rows.filter(r=>r.s).map(r=>r.s.station)),missing=stops.filter(s=>!found.has(s.station)).map(s=>s.station)
+out.innerHTML='<div class="bar"><b>追车 '+rows.filter(r=>r.s).length+' 条 · 改乘 '+rows.filter(r=>!r.s).length+' 条</b><small>按全程最紧的一段评估</small></div>'+(missing.length?'<p class="leg">没有可衔接的前段车次 · '+esc(missing.join('、'))+'</p>':'')+(rows.length?'':'<div class="card">请补充可用车次或更新动身时间。已排除赶不上前段检票或接驳的方案。</div>')+rows.map(r=>{
+let {s,slack,margin:m}=r
+return '<article class="card"><div class="bar"><h3>'+esc(r.title)+'</h3><span class="price">+ ¥'+r.price+'</span></div><span class="tag '+(m<=0?'danger':m<safe?'warm':'')+'">'+(m<=0?'余量不足 · 不建议':m<safe?'时间紧张':'达到预留要求')+' · 最小余量 '+m+' 分钟</span>'+r.path.map(l=>'<div class="hop">'+esc(l.n)+'　'+fmt(l.start)+' '+esc(l.a)+' → '+fmt(l.finish)+' '+esc(l.b)+'<br><small>'+esc(l.seat)+' ¥'+l.p+' · 出发余量 '+l.spare+' 分钟　'+(l.local?'接驳':link(l.a,l.b,l.d,'查票'))+'</small></div>').join('')+(s?'<div class="row">'+[['抵达换乘站',r.time],['预计停检',s.dep-s.k],['原车发车',s.dep]].map(([x,t])=>'<div class="tile"><small>'+x+'</small><b>'+fmt(t).slice(-5)+'</b><small>'+fmt(t).slice(0,5)+'</small></div>').join('')+'</div><p>原车 '+fmt(s.arr)+' 到站，停 '+(s.dep-s.arr)+' 分钟。</p><b>距发车 '+r.gap+' 分 − 停检 '+s.k+' 分 − '+(r.path.length&&!r.path.at(-1).local?'换乘 ':'进站 ')+r.need+' 分 = '+slack+' 分</b>':'')+'<p class="muted">预计到达 '+esc(to)+' · '+(r.end===null?'待填原车终到时间':fmt(r.end))+'</p></article>'
+}).join('')
+}catch(e){out.textContent=e.message}}
+function refreshRescue(){if(!isDemo)try{localStorage.setItem('rescue2',JSON.stringify(Object.fromEntries(fields.map(id=>[id,v(id)]))))}catch{$('rStatus').textContent='草稿未能保存。'}compute()}
+$('manualPanel').oninput=refreshRescue
+$('rDemo').onclick=()=>loadRescue(true)
+$('rMine').onclick=()=>loadRescue(false)
+$('rNow').onclick=()=>{let [d,t]=localNow().split('T');set('rDate',d);set('rTime',t);refreshRescue()}
+$('rGo').onclick=()=>{refreshRescue();$('rOut').scrollIntoView()}
+$('rCopy').onclick=()=>{set('rLines',[...new Set((v('rLines')+'\n'+data).trim().split('\n'))].join('\n'));refreshRescue();$('rStatus').textContent=data?'已合并车次，请核对日期及余票。':'「我的车次」还没有数据。'}
+$('mark').append(document.querySelector('header svg').cloneNode(true))
+function showPage(em){$('online').hidden=true;$('goOnline').classList.remove('current');
+document.querySelector('main:not(#rescue)').hidden=em
+$('rescue').hidden=!em
+$('home').classList.toggle('current',!em);$('urgent').classList.toggle('current',em)
+document.querySelector('header small').textContent=em?'应急方案':'路线规划'
+$('mode').hidden=em;$('edit').hidden=em
+if(em&&!started){let mine=false;try{mine=!!localStorage.getItem('rescue2')}catch{}loadRescue(!mine)}
+window.scrollTo(0,0)
+}
+$('home').onclick=()=>showPage(false)
+$('urgent').onclick=()=>showPage(true)
+$('manage').onclick=()=>$('edit').click()
+$('importData').onclick=()=>$('importTxt').click()
+$('importTxt').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let txt=(await file.text()).trim();parse(txt);set('raw',[...new Set((v('raw')+'\n'+txt).trim().split('\n'))].join('\n'));$('err').textContent='已合并，确认后保存。'}catch(ex){$('err').textContent=ex.message}e.target.value=''}
+showPage(false)
+const cityMap={"阿城北":"哈尔滨","永登北":"兰州","阿城":"哈尔滨","安家":"哈尔滨","安德":"成都","白云机场北":"广州","宾西北":"哈尔滨","白云机场东":"广州","伯官":"沈阳","白云湖":"广州","白奎堡":"哈尔滨","班猫箐":"昆明","麓谷":"长沙","白云北":"贵阳","步行街":"成都","白云西":"贵阳","背荫河":"哈尔滨","宾州":"哈尔滨","陈官营":"兰州","长乐":"福州","引镇":"西安","长春":"长春","成都":"成都","城西":"海口","巢湖":"合肥","长乐东":"福州","长流":"海口","成都西":"成都","长清":"济南","成都南":"成都","合肥北城":"合肥","岑村":"广州","长春西":"长春","长沙":"长沙","常庄":"济南","长沙南":"长沙","陈相屯":"沈阳","朝阳湖":"成都","崇州":"成都","达连河":"哈尔滨","都江堰":"成都","大邑":"成都","大源":"广州","东环":"广州","德惠":"长春","对青山":"哈尔滨","得莫利":"哈尔滨","大通西":"西宁","党武":"贵阳","德惠西":"长春","西安北":"西安","西安西":"西安","西街口":"昆明","辛集":"石家庄","临平南":"杭州","新都东":"成都","新郑机场":"郑州","肥西":"合肥","汾河":"太原","谷山":"长沙","八方山":"长沙","百宜":"贵阳","南江":"贵阳","观沙岭":"长沙","佛塱":"广州","福利区":"兰州","开福寺":"长沙","树木岭":"长沙","方正":"哈尔滨","香樟路":"长沙","福清":"福州","丰水村":"兰州","富阳西":"杭州","长临河":"合肥","湘府路":"长沙","福清西":"福州","龙洞堡":"贵阳","洞井":"长沙","福州南":"福州","富阳":"杭州","贵安":"贵阳","钢城":"济南","广州北":"广州","公主岭南":"长春","广州长隆":"广州","广州大学城":"广州","高村":"太原","甘草店":"兰州","皋兰":"兰州","广州东":"广州","高陵":"西安","高邑":"石家庄","贵阳":"贵阳","古交":"太原","广州莲花山":"广州","高楞":"哈尔滨","公主岭":"长春","广南卫":"昆明","高邑西":"石家庄","官桥北":"广州","巢湖东":"合肥","藁城南":"石家庄","巩义":"郑州","巩义南":"郑州","广州":"广州","花都":"广州","花城街":"广州","湖潮东":"贵阳","黄河景区":"郑州","花溪大学城":"贵阳","化龙南":"广州","合肥西":"合肥","杭州东":"杭州","淮口南":"成都","河口南":"兰州","汉口":"武汉","花溪南":"贵阳","湟源":"西宁","南昌南":"南昌","海石湾":"兰州","哈尔滨北":"哈尔滨","呼兰":"哈尔滨","杭州西":"杭州","花山镇":"广州","杭州":"杭州","成都东":"成都","红光镇":"成都","辛集南":"石家庄","离堆公园":"成都","双流机场":"成都","阳曲西":"太原","新津":"成都","新津南":"成都","榆中":"兰州","广州南":"广州","大明湖":"济南","建德":"杭州","九佛":"广州","江高":"广州","济南西":"济南","进贤北":"南昌","江宁":"南京","贾鲁河":"郑州","济南":"济南","九台南":"长春","简阳南":"成都","尖山":"长沙","九台":"长春","进贤":"南昌","进贤南":"南昌","晋州":"石家庄","金阳":"贵阳","昆阳":"昆明","芙蓉南":"长沙","科韵路":"广州","贵阳东":"贵阳","暮云":"长沙","康金井":"哈尔滨","昆明":"昆明","昆明南":"昆明","洛湾三江":"贵阳","开阳":"贵阳","鄠邑":"西安","拉林":"哈尔滨","芦官":"贵阳","兰州西":"兰州","绿博园":"郑州","溧水":"南京","乐同":"广州","临潼":"西安","连江":"福州","兰棱":"哈尔滨","兰州新区":"兰州","龙桥":"合肥","乐善村":"昆明","庐江西":"合肥","罗源":"福州","莱芜东":"济南","辽中":"沈阳","兰州":"兰州","闽清北":"福州","济南东":"济南","孟关":"贵阳","美兰":"海口","茂舍祖":"昆明","帽儿山":"哈尔滨","庙山":"武汉","帽峰山":"广州","帽儿山西":"哈尔滨","孟庄":"郑州","农安":"长春","南湖东":"武汉","南曹":"郑州","牛家":"哈尔滨","南京":"南京","南京南":"南京","先锋":"长沙","南昌东":"南昌","新塘南":"广州","宁乡西":"长沙","南昌西":"南昌","宁乡":"长沙","南阳寨":"郑州","宏克力":"哈尔滨","江宁西":"南京","胜利镇":"哈尔滨","水源":"兰州","双阳":"长春","尚志南":"哈尔滨","普安":"武汉","郫县西":"成都","平房":"哈尔滨","平潭":"福州","蒲江":"成都","彭州南":"成都","彭州":"成都","平山":"哈尔滨","琶洲":"广州","郫县":"成都","坡底下":"兰州","番禺":"广州","安靖":"成都","七甸":"昆明","千岛湖":"杭州","青白江东":"成都","邛崃":"成都","南沙北":"广州","青城山":"成都","清镇西":"贵阳","秦王川":"兰州","大石东":"广州","双城北":"哈尔滨","山坡东":"武汉","双城堡":"哈尔滨","三岔湖":"成都","施家嘴":"昆明","深井":"广州","邵家堂":"兰州","石家庄":"石家庄","狮岭":"广州","石林":"昆明","双龙南":"贵阳","商河北":"济南","沈阳南":"沈阳","水家湖":"合肥","神山":"广州","孙家":"哈尔滨","嵩明":"昆明","石家庄东":"石家庄","苏家屯":"沈阳","石林西":"昆明","沈阳":"沈阳","尚志":"哈尔滨","桐庐东":"杭州","汤逊湖":"武汉","天府机场":"成都","天河机场":"武汉","桐庐":"杭州","太原南":"太原","太原":"太原","龙洞":"广州","庐江":"合肥","龙嘉":"长春","蔺家楼":"济南","龙泉寺":"兰州","娄烦":"太原","蓝田":"西安","哈尔滨西":"哈尔滨","哈尔滨东":"哈尔滨","历城":"济南","莱芜北":"济南","章丘南":"济南","海口":"海口","石家庄北":"石家庄","五常":"哈尔滨","苇河":"哈尔滨","武汉":"武汉","苇河西":"哈尔滨","温江":"成都","五棵树":"长春","五家":"哈尔滨","小哨":"昆明","西安":"西安","西安东":"西安","香坊":"哈尔滨","息烽":"贵阳","夏官营":"兰州","杭州南":"杭州","西固":"兰州","犀浦":"成都","新龙":"广州","西来":"成都","新民":"沈阳","新郑":"郑州","西宁":"西宁","新民北":"沈阳","郑州西":"郑州","仙林":"南京","向塘":"南昌","许家台":"兰州","西固城":"兰州","修文县":"贵阳","广州新塘":"广州","小新街":"昆明","秀英":"海口","雪野":"济南","兴隆镇":"哈尔滨","亚布力":"哈尔滨","永登":"兰州","依兰":"哈尔滨","迎宾路":"成都","永宁南":"广州","杨林":"昆明","羊马":"成都","阎良":"西安","一面坡":"哈尔滨","玉泉":"哈尔滨","阳曲":"太原","榆树":"长春","亚布力西":"哈尔滨","宜良北":"昆明","元氏":"石家庄","永泰":"福州","永宁北":"广州","宜耐":"昆明","一面坡北":"哈尔滨","永丰营":"昆明","郑州东":"郑州","增城":"广州","钟落潭东":"广州","正定":"石家庄","镇龙":"广州","柘皋":"合肥","正定机场":"石家庄","郑州航空港":"郑州","纸坊东":"武汉","周家":"哈尔滨","中川机场东":"兰州","章丘":"济南","竹料":"广州","朱家窑":"兰州","章丘北":"济南","郑州":"郑州","云居寺":"北京","燕山":"北京","北京":"北京","北京东":"北京","北京通州":"北京","北宅":"北京","北京西":"北京","昌平":"北京","房山东":"北京","大灰厂":"北京","雁栖湖":"北京","北京丰台":"北京","古北口":"北京","孤山口":"北京","官高":"北京","怀柔北":"北京","后吕村":"北京","怀柔":"北京","黑山寺":"北京","北京朝阳":"北京","顺义西":"北京","怀柔南":"北京","北京大兴":"北京","大兴机场":"北京","良乡":"北京","良各庄":"北京","礼贤":"北京","庙城":"北京","密云北":"北京","密云":"北京","南观村":"北京","牛栏山":"北京","三家店":"北京","平峪":"北京","乔庄东":"北京","清河":"北京","十渡":"北京","顺义":"北京","三合庄":"北京","上万":"北京","通州西":"北京","中仓":"北京","统军庄":"北京","北京北":"北京","昌平北":"北京","八达岭长城":"北京","北京南":"北京","衙门口东":"北京","延庆":"北京","亦庄":"北京","张辛":"北京","上海虹桥":"上海","安亭北":"上海","安亭西":"上海","金山北":"上海","上海松江":"上海","练塘":"上海","南翔北":"上海","上海":"上海","上海南":"上海","上海西":"上海","北辰":"天津","宝坻南":"天津","宝坻北":"天津","宝坻":"天津","曹子里":"天津","崔黄口":"天津","大口屯":"天津","滨海北":"天津","滨海西":"天津","静海":"天津","蓟州":"天津","蓟州北":"天津","军粮城北":"天津","芦台":"天津","天津北":"天津","塘沽":"天津","天津南":"天津","天津":"天津","天津西":"天津","武清":"天津","滨海":"天津","杨柳青":"天津","酉阳":"酉阳","巴南":"重庆","重庆东":"重庆","长寿北":"长寿","长寿湖":"长寿","重庆北":"重庆","沙坪坝":"重庆","垫江":"垫江","长寿":"长寿","秀山":"秀山","复盛":"重庆","涪陵北":"涪陵","奉节":"奉节","涪陵":"涪陵","大足南":"大足","丰都":"丰都","璧山":"璧山","赶水东":"綦江","江津北":"重庆","江北机场":"重庆","珞璜南":"江津","梁平南":"梁平","南彭":"重庆","南川北":"南川","石柱县":"石柱","彭水西":"彭水","彭水":"彭水","綦江东":"綦江","黔江":"黔江","荣昌北":"荣昌","水江西":"南川","黄水":"石柱县","潼南":"潼南","梁平":"梁平","合川":"合川","武隆南":"武隆","武隆":"武隆","永川东":"永川","巫山":"巫山","万州":"万州","万州北":"万州","永川南":"重庆","云阳":"云阳","银花":"重庆","察素齐":"呼和浩特","呼和浩特":"呼和浩特","呼和浩特东":"呼和浩特","托克托东":"呼和浩特","横州":"南宁","隆安东":"南宁","黎塘":"南宁","马山县":"南宁","南宁东":"南宁","南宁":"南宁","南宁北":"南宁","南宁西":"南宁","宾阳":"南宁","吴圩机场":"南宁","拉萨":"拉萨","河东机场":"银川","灵武":"灵武","宁东":"银川","暖泉":"银川","灵武北":"银川","银川":"银川","乌鲁木齐":"乌鲁木齐","乌鲁木齐南":"乌鲁木齐","徐州":"徐州","徐州东":"徐州","青岛":"青岛","青岛北":"青岛","青岛西":"青岛","青岛机场":"青岛","红岛":"青岛","城阳":"青岛","即墨北":"青岛","胶州":"青岛","胶州北":"青岛","董家口":"青岛","莱西":"青岛","深圳":"深圳","深圳北":"深圳","深圳东":"深圳","福田":"深圳","武昌":"武汉","广州白云":"广州"}
+const cityOf=s=>cityMap[s]||s
+const trunkLines=`北京 廊坊 天津 沧州 德州 济南 泰安 曲阜 兖州 枣庄 徐州 宿州 蚌埠 滁州 南京 镇江 常州 无锡 苏州 昆山 上海
+上海 嘉兴 海宁 杭州 绍兴 宁波 台州 温州 福州 莆田 泉州 厦门 漳州 潮汕 汕头 惠州 深圳 广州
+南京 马鞍山 芜湖 宣城 湖州 杭州 义乌 金华 衢州 上饶 鹰潭 南昌 宜春 萍乡 株洲 长沙 娄底 怀化 凯里 贵阳 安顺 曲靖 昆明
+上海 嘉兴 杭州 义乌 金华 衢州 上饶 鹰潭 南昌
+北京 保定 石家庄 邢台 邯郸 安阳 新乡 郑州 许昌 漯河 驻马店 信阳 武汉 咸宁 岳阳 长沙 株洲 衡阳 郴州 韶关 广州 东莞 深圳 香港
+北京 衡水 聊城 菏泽 商丘 阜阳 麻城 黄冈 九江 南昌 吉安 赣州 河源 惠州 深圳
+连云港 徐州 商丘 开封 郑州 洛阳 三门峡 渭南 西安 宝鸡 天水 兰州 西宁 张掖 嘉峪关 哈密 鄯善 吐鲁番 乌鲁木齐
+上海 苏州 无锡 常州 南京 合肥 六安 麻城 武汉 荆州 宜昌 恩施 利川 重庆 成都
+青岛 潍坊 淄博 济南 泰安 曲阜 济宁 菏泽 兰考 郑州
+济南 德州 衡水 石家庄 阳泉 太原 吕梁 延安 西安
+上海 南通 盐城 淮安 宿迁 徐州
+杭州 湖州 宣城 芜湖 合肥 淮南 蚌埠 徐州
+合肥 铜陵 黄山 上饶 武夷山 南平 福州
+北京 承德 朝阳 沈阳 铁岭 四平 长春 哈尔滨 大庆 齐齐哈尔
+北京 天津 唐山 秦皇岛 葫芦岛 锦州 盘锦 沈阳 抚顺
+大连 营口 鞍山 辽阳 沈阳 长春 吉林 敦化 延吉
+北京 张家口 大同 呼和浩特 包头 鄂尔多斯 榆林 延安 西安
+太原 临汾 运城 渭南 西安 汉中 广元 绵阳 成都 乐山 宜宾 贵阳 桂林 贺州 肇庆 佛山 广州
+武汉 孝感 襄阳 十堰 西安
+郑州 南阳 襄阳 万州 重庆 遵义 贵阳
+重庆 遵义 贵阳 都匀 桂林 柳州 南宁 北海
+长沙 衡阳 永州 桂林 柳州 南宁 百色 昆明 大理 丽江
+广州 佛山 茂名 湛江 海口 三亚
+广州 清远 郴州 衡阳 株洲 长沙 岳阳 武汉 合肥 南京 上海
+广州 梧州 贵港 南宁
+青岛 烟台 威海 荣成
+青岛 日照 连云港 盐城 南通 上海
+杭州 黄山 景德镇 南昌 长沙
+成都 遂宁 重庆 怀化 长沙 南昌 杭州 上海
+厦门 龙岩 赣州 南昌 九江 武汉
+南昌 九江 安庆 池州 芜湖 南京
+济南 临沂 日照 青岛
+兰州 西宁 格尔木 拉萨
+兰州 白银 中卫 银川 吴忠 西安
+乌鲁木齐 吐鲁番 库尔勒 阿克苏 喀什
+重庆 广安 达州 安康 西安
+成都 广元 陇南 兰州
+郑州 开封 商丘 亳州 阜阳 合肥 南京
+大连 丹东 沈阳 哈尔滨 牡丹江
+哈尔滨 佳木斯 双鸭山
+杭州 宁波 温州 福州 厦门 深圳
+广州 东莞 深圳 惠州 汕尾 潮汕 厦门
+宁波 绍兴 杭州 金华 南昌 长沙 广州`.split('\n').map(x=>x.split(' '))
+const major='上海 南京 武汉 郑州 长沙 徐州 杭州 济南 合肥 南昌 广州 北京 成都 西安 天津 重庆 沈阳 昆明 贵阳 南宁 福州 石家庄 深圳 兰州 太原 金华 苏州 株洲 蚌埠 九江 商丘 襄阳'.split(' ')
+function discover(a,b){
+let left=cityOf(a),right=cityOf(b),scores=new Map()
+if(left===right)return []
+function add(h,s){
+if(h===left||h===right||!Object.hasOwn(codes,h))return
+let rank=major.indexOf(h)
+s+=rank<0?0:25-rank/2
+scores.set(h,Math.max(s,scores.get(h)??-Infinity))
+}
+let l=trunkLines.filter(t=>t.includes(left)),r=trunkLines.filter(t=>t.includes(right))
+for(let t of l)for(let u of r){
+for(let h of t)if(u.includes(h)){
+let n=Math.abs(t.indexOf(left)-t.indexOf(h)),m=Math.abs(u.indexOf(right)-u.indexOf(h))
+if(t===u&&n+m>Math.abs(t.indexOf(left)-t.indexOf(right)))continue
+add(h,(t===u?86:90)+(Math.min(n,m)===1&&major.includes(h)?8:0)-Math.min(20,(n+m)*0.6)-Math.abs(n-m)*.15)
+}}
+for(let t of [...l,...r])for(let h of t)if(major.includes(h))add(h,12-Math.abs(t.indexOf(h)-t.indexOf(t.includes(left)?left:right)))
+for(let h of q.items.flatMap(i=>i.y?[cityOf(i.x.b),cityOf(i.y.a)]:[]))add(h,34)
+return [...scores].sort((x,y)=>y[1]-x[1]).map(e=>e[0])
+}
+function hubStatus(msg){
+$('hubStatus').textContent=msg
+$('stopH').hidden=!exploring
+$('moreH').hidden=exploring||!q?.hubs?.length
+$('tryH').disabled=busyNet||exploring
+}
+let exploring=false,stopAfter=false,runId=0,reply=null
+function railFailure(p,a,b,d,expected=1){
+ const code=p?.error
+ if(!p)return '未收到铁路查询结果，请稍后重试'
+ if(code){
+  const [kind,detail]=String(code).split(':')
+  if(kind==='http')return '12306 返回 HTTP '+detail+'，请稍后在官网核查'
+  if(kind==='nav')return '官网连接失败（'+detail+'），请检查网络或代理'
+  return ({station:'缺少区段站码，请核对车站目录',input:'车站或日期格式有误',busy:'上一组仍在查询，请稍后重试',verify:'请打开 12306 官网完成验证',service:'12306 暂未完成查询，请稍后重试',sale:'请核对预售日期和售票时间',navigation:'连接 12306 超时，请检查网络',timeout:'等待 12306 结果超时，请到官网核查',component:'桌面查询组件异常，请重启应用',format:'官网车次表无法解析，请到官网核查'})[kind]||'查询中断，请稍后重试'
+ }
+ if(p.from!==codes[a]||p.to!==codes[b]||p.date!==d)return '返回站点或日期不符，已忽略'
+ const bad='官网车次表无法解析，请到官网核查'
+ if(!Array.isArray(p.rows))return bad
+ // Validate the envelope before discarding any row. Never split a transfer pair.
+ const valid=t=>typeof t==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t)
+ const keep=[],skips=[]
+ for(const r of p.rows){
+  if(!Array.isArray(r?.legs)||r.legs.length!==expected||(expected===2&&typeof r.summary!=='string'))return bad
+  if(!r.legs.every(l=>l&&['a','b','n','len'].every(k=>typeof l[k]==='string')&&Array.isArray(l.seats)))return bad
+  const invalid=r.legs.filter(l=>!valid(l.s)||!valid(l.e))
+  if(invalid.length)skips.push(invalid.map(l=>l.n).join('/'))
+  else keep.push(r)
+ }
+ if(skips.length){
+  p.skippedTimes=skips
+  p.rows=keep
+ }
+ if(!p.rows.length&&p.skippedTimes?.length)return '所有候选的到发时刻均不完整，请到官网核查'
+ return ''
+}
+function legRequest(a,b,d,diagnose=false){
+if(reply)return Promise.resolve(diagnose?{error:"busy"}:null)
+return new Promise(resolve=>{
+let id=String(++runId)
+let timer=setTimeout(()=>{reply=null;stopAfter=true;resolve(diagnose?{error:'timeout'}:null)},30000)
+reply={id,finish:p=>{clearTimeout(timer);reply=null
+const failed=railFailure(p,a,b,d)
+if(!failed)window.fareModel?.learn(p.rows.filter(r=>r.legs.length===1).map(r=>r.legs[0]),d)
+resolve(!diagnose&&failed?null:p)}}
+web.postMessage('part:'+id+':'+[codes[a],codes[b],d,a,b].join('|'))
+})
+}
+function serviceClass(l,d){return /^[GDCX]/i.test(l.n)||(/^[TK]/i.test(l.n)&&(d>='2026-12-28'||l.seats?.slice(2,4).some(t=>t&&t!=='--')===true))}
+function extract(p,a,b,d,day){
+if(!p||p.from!==codes[a]||p.to!==codes[b]||p.date!==d)return []
+let result=[]
+for(let row of p.rows){
+let x=row.legs[0]
+if(!x||!/^\d+:\d\d$/.test(x.len)||!/^\d\d:\d\d$/.test(x.s)||!/^\d\d:\d\d$/.test(x.e))continue
+x.start=minutes(x.s)+day*1440;x.end=x.start+minutes(x.len)
+if(x.end%1440!==minutes(x.e)||x.end<=x.start)continue
+x.fast=serviceClass(x,d);x.seated=x.seats.slice(0,9).some(s=>/^(有|[1-9]\d*)$/.test(s))
+if(x.seated||/^(有|[1-9]\d*)$/.test(x.seats[9]))result.push(x)
+}
+return result
+}
+function joinHub(h,first,last){
+let count=0
+for(let x of first)for(let y of last){
+let gap=y.start-x.end
+if(gap<1||gap>1440||x.n===y.n||x.a===y.b||x.b!==y.a&&(cityOf(x.b)!==cityOf(y.a)||cityOf(x.b)!==cityOf(h)))continue
+let key=JSON.stringify([x.n,x.a,x.b,x.start,y.n,y.a,y.b,y.start])
+if(q.keys.has(key))continue
+q.keys.add(key);count++
+q.items.push({x,y,total:y.end-x.start,gap,change:false,hub:h,source:'自主中转 · '+esc(h)})
+}
+return count
+}
+const metroMap=new Map()
+function metroPair(a,b,mins,fare,old,route,rev,offset=0){
+metroMap.set(a+'|'+b,{mins,fare,old,route,offset})
+metroMap.set(b+'|'+a,{mins,fare,old,route:rev,offset:0})
+}
+metroPair('上海','上海松江',93,10,7,'3号线往上海南站 → 宜山路换 9号线往上海松江站','9号线 → 宜山路换 3号线往上海火车站',26)
+metroPair('上海','上海南',35,5,4,'1号线往莘庄 → 上海南站','1号线往富锦路 → 上海火车站')
+metroPair('上海南','上海松江',75,9,7,'15号线 → 桂林路换 9号线往上海松江站','9号线 → 桂林路换 15号线往上海南站',14)
+metroPair('上海虹桥','上海松江',74,13,10,'2号线 → 虹桥2号航站楼换市域机场线 → 中春路换 9号线','9号线 → 中春路换市域机场线 → 虹桥2号航站楼换 2号线',30)
+metroPair('上海虹桥','上海',49,7,5,'2号线 → 中山公园换 3号线至上海火车站','3号线 → 中山公园换 2号线至虹桥火车站')
+metroPair('上海虹桥','上海南',46,6,4,'10号线 → 虹桥路换 3号线至上海南站','3号线 → 虹桥路换 10号线至虹桥火车站')
+const localKey=(a,b,day)=>a+'|'+b+'|'+day
+async function fetchLocal(a,b,day){
+let key=localKey(a,b,day)
+q.local??=new Map()
+if(q.local.has(key)||!codes[a]||!codes[b]||stopAfter)return
+let d=date(q.d,day)
+hubStatus('正在核对市内列车 · '+a+' → '+b+' · '+d)
+let p=await legRequest(a,b,d)
+let legs=extract(p,a,b,d,day).filter(l=>l.a===a&&l.b===b)
+q.local.set(key,p?legs:null)
+q.reports.push(a+'→'+b+' '+d.slice(5)+(p?' 有票 '+legs.length+' 趟':' 未读到'))
+paintNet()
+}
+async function autoLocal(h){
+let pairs=new Map()
+for(let r of q.items){
+let {x,y,gap}=r
+if(!y||x.b===y.a||r.hub!==h||gap<+v('crossMin')||gap>+v('crossMax'))continue
+let day=Math.floor(x.end/1440),key=localKey(x.b,y.a,day)
+let score=(x.fast?0:5)+(y.fast?0:5)+(x.b==='上海'&&y.a==='上海松江'?50:0)
+if(!pairs.has(key)||pairs.get(key).score<score)pairs.set(key,{a:x.b,b:y.a,day,score})
+}
+let choices=[...pairs.values()].sort((a,b)=>b.score-a.score||b.day-a.day)
+for(let {a,b,day} of choices.slice(0,h==='上海'?2:1)){
+if(stopAfter)break
+await fetchLocal(a,b,day)
+if(a==='上海'&&b==='上海松江')await fetchLocal('上海南',b,day)
+}}
+async function requestLocal(a,b,from,to){
+if(!web||!q||busyNet||exploring||!q.hubs)return
+stopAfter=false;exploring=true;lockNet(true)
+try{for(let day=from;day<=to&&day<=from+1&&!stopAfter;day++){
+if(q.local?.get(localKey(a,b,day))===null)q.local.delete(localKey(a,b,day))
+await fetchLocal(a,b,day)
+if(a==='上海'&&b==='上海松江'){if(q.local?.get(localKey('上海南',b,day))===null)q.local.delete(localKey('上海南',b,day));await fetchLocal('上海南',b,day)}
+}}finally{finishHubs()}
+}
+function preferences(){
+return {exit:Math.max(0,+v('mExit')),enter:Math.max(0,+v('mEnter'),+v('chCut')),rail:Math.max(1,+v('mRail')),peak:$('mAvoid').checked,mode:v('mMode'),delay:Math.max(0,+v('mDelay'))}
+}
+function metroAt(a,b,t,opt){
+if(interchange.route(a,b))return interchange.ride(a,b,t,opt,q.d)
+let m=metroMap.get(a+'|'+b)
+if(!m)return null
+let start=t+opt.exit,day=Math.floor(start/1440),tm=start%1440
+let board=Math.max(360,tm)
+const last=forRail(railwayMetro[a],railwayMetro[b],t,opt.exit,q.d,+v('railChange'),+v('railWait'))
+if(last&&!last.unknown){
+ if(last.miss&&tm>=180){day++;board=360}
+ else if(tm>=300||!last.miss)board=tm
+}else if(tm>1260){day++;board=360}
+if(opt.peak&&m.route.includes('9号线')&&board+m.offset<540&&board+m.mins+opt.delay>420)board=540-m.offset
+let leave=day*1440+board,end=leave+m.mins+opt.delay
+return {name:'地铁估算',via:m.route,start:leave,end,cost:(date(q.d,day)>='2026-12-01'?m.fare:m.old)*10,ride:end-leave}
+}
+function findLocal(r,opt,quote,seated){
+let {x,y}=r,a=x.b,b=y.a,arr=x.end,dep=y.start,options=[],reasons=[],checked=false,need=[]
+function accept(obj){
+if(obj.slack<0){reasons.push(obj.name+' 少 '+(-obj.slack)+' 分钟');return}
+options.push(obj)}
+applyMap(r,opt,accept,reasons);let m=options.some(o=>o.cost!=null)?null:metroAt(a,b,arr,opt)
+if(m&&opt.mode!=='rail')accept({...m,slack:dep-m.end-opt.enter,pad:opt.exit+opt.enter,wait:m.start-arr-opt.exit,kind:'metro'})
+let from=Math.floor(arr/1440),to=Math.floor(dep/1440)
+if(opt.mode!=='metro')for(let orig of a==='上海'&&b==='上海松江'?['上海','上海南']:[a]){
+let pre=orig===a?null:metroAt(a,orig,arr,opt);if(orig!==a&&!pre)continue
+for(let day=from;day<=to;day++){
+let ls=q.local?.get(localKey(orig,b,day))
+if(!ls){need.push(orig);continue}
+checked=true
+for(let l of ls){
+if(l.n===x.n||l.n===y.n||l.start<arr||l.start>=dep||seated&&!l.seated)continue
+let p=quote(l),lead=pre?l.start-pre.end-opt.enter:l.start-arr-opt.rail,tail=dep-l.end-opt.rail
+let name=(pre?'地铁 + ':'')+l.n
+if(lead<0||tail<0){reasons.push(name+' '+(lead<tail?'前':'后')+'段换乘少 '+(-Math.min(lead,tail))+' 分钟');continue}
+let cost=p.best?(pre?.cost||0)+p.best.n:null
+accept({kind:'train',name,via:(pre?pre.via+'，再乘 ':'')+orig+' → '+b+' '+(p.best?.label||'待核价'),start:l.start,end:l.end,ride:l.end-l.start+(pre?.ride||0),cost,slack:Math.min(lead,tail),wait:lead,pad:opt.rail+(pre?opt.enter+opt.exit:opt.rail),pre,lead,tail,l})
+}}}
+options.sort((a,b)=>opt.mode==='time'?a.end-b.end||b.slack-a.slack:(a.cost??Infinity)-(b.cost??Infinity)||b.slack-a.slack)
+return {options,best:options[0],need,checked,from,to,reasons}
+}
+function localCard(r,yuan){
+let {local,x,y,parts}=r
+if(!local)return ''
+let {options,best,need,checked,from,to,reasons}=local
+let base=parts.every(p=>p.best)?parts[0].best.n+parts[1].best.n:null
+let lines=options.slice(0,10).map(o=>{
+let rail=o.kind==='train'
+let text=(o.pre?clock(o.pre.start)+'–'+clock(o.pre.end)+' 地铁约 ¥'+o.pre.cost/10+'，':'')+clock(o.start)+'–'+clock(o.end)+' '+esc(o.via)
+if(!rail)text='出站步行预留 '+preferences().exit+' 分 · '+clock(o.start)+' 开始接驳'+interchange.guide(o,y.start,Math.min(+v('chCut'),preferences().enter),Math.max(0,preferences().enter-v('chCut')))
+if(rail)text+='<br>距发车 '+(y.start-o.end)+' 分 · 按提前 '+Number(v('chCut'))+' 分停检估算，站内换乘可用 '+(y.start-o.end-v('chCut'))+' 分';let timing=rail?'两端扣除预留后余 '+o.lead+' / '+o.tail+' 分钟':'出站与进站预留 '+o.pad+' 分钟'+(o.wait?' · 延后 '+o.wait+' 分钟':'')+' · 余 '+o.slack+' 分钟'
+return '<div class="hop"><div class="row"><b>'+esc(o.name)+'</b>'+(o.slack<10?'<span class="tag warm">时间紧 · 仅余 '+o.slack+' 分</span>':'')+(best===o?'<span class="tag">已计入</span>':'')+'<span class="grow"></span><b>'+(o.cost?'接驳 '+yuan(o.cost)+(base?' · 全程 '+yuan(base+o.cost):''):'待核价')+'</b></div>'+text+'<br><small>接驳用时 '+dur(o.ride)+' · '+timing+(rail?'　'+link(o.l.a,o.l.b,date(q.d,Math.floor(o.start/1440)),'查接驳票'):'')+'</small></div>'
+})
+return '<div class="leg localPanel">'+(lines.join('')||'<b>暂无符合时间和偏好的接驳</b>')+(reasons.length?'<small>'+esc(reasons.slice(0,3).join(' · '))+'</small>':'')+(checked&&!options.some(o=>o.kind==='train')&&!reasons.length?'<small> 未找到能接上的有票列车</small>':'')+(mapReady?'<button type="button" class="plain" data-amap="'+esc(mapTrip(r,preferences()).key)+'">查此时高德接驳</button>':'')+(need.length?'<button type="button" class="plain" data-local="'+esc(JSON.stringify([x.b,y.a,from,to]))+'" '+(busyNet?'disabled':'')+'>补查市内列车</button>':'')+'</div>'
+}
+$('nlist').addEventListener('click',e=>{if(e.target.dataset.amap)mapBatch(true,e.target.dataset.amap);if(e.target.dataset.local)requestLocal(...JSON.parse(e.target.dataset.local))})
+
+function finishHubs(){
+exploring=false;lockNet(false);mapBatch()
+hubStatus((stopAfter?'已停止 · ':'')+(q.reports.join('　')||'没有更多候选，可手动补查城市。')+(q.hubs.length?'　下一站候选 '+q.hubs.slice(0,3).join('、'):''))
+paintNet()
+}
+async function expandHubs(cities,manual=false){
+if(!q||exploring||!web)return
+let run=q
+stopAfter=false;exploring=true;lockNet(true)
+try{
+for(let h of cities){
+if(stopAfter)break
+q.hubs=q.hubs.filter(x=>x!==h)
+hubStatus('正在查 '+q.a+' → '+h+'　'+q.reports.join('　'))
+const incoming=manual&&interchange.resolve(v('atHub'))||h,outgoing=manual&&interchange.resolve(v('outHub'))||h
+let p=await legRequest(q.a,incoming,q.d)
+if(q!==run)return
+let first=extract(p,q.a,incoming,q.d,0).filter(x=>cityOf(x.b)===cityOf(h)||x.b===h)
+if(!first.length){q.reports.push(h+(p?' 无可用前段':' 前段未读到'));continue}
+let dates=new Set(),ok=0,miss=0
+for(let x of first){
+dates.add(Math.floor(x.end/1440))
+if(x.end%1440+Math.max(+v('nmax'),+v('crossMax'))>=1440)dates.add(Math.floor(x.end/1440)+1)
+}
+for(let day of [...dates].sort((a,b)=>a-b).slice(0,3)){
+if(stopAfter)break
+let d=date(q.d,day)
+hubStatus('正在查 '+h+' → '+q.b+' · '+d+'　'+q.reports.join('　'))
+let back=await legRequest(outgoing,q.b,d)
+if(!back){miss++;continue}
+let last=extract(back,outgoing,q.b,d,day).filter(y=>cityOf(y.a)===cityOf(h)||y.a===h)
+ok+=joinHub(h,first,last)
+q.time='读取于 '+new Date().toLocaleTimeString();statusNet();window.homeRail?.sync();paintNet()
+}
+if(ok&&!stopAfter)await autoLocal(h)
+q.reports.push(h+(ok?' 已组合':' 暂无组合')+(miss?'（部分日期未读到）':''))
+}
+}finally{if(q===run)finishHubs()}
+}
+$('stopH').onclick=()=>{stopAfter=true;hubStatus('完成本次读取后停止，已查结果保留。')}
+$('moreH').onclick=()=>expandHubs(q.hubs.slice(0,1))
+$('tryH').onclick=()=>{
+let raw=interchange.resolve(v('addHub')||v('atHub')),h=Object.hasOwn(codes,raw)?raw:interchange.names(raw)[0]
+if(cityOf(interchange.resolve(v('atHub')))!==cityOf(h))set('atHub','')
+if(cityOf(interchange.resolve(v('outHub')))!==cityOf(h))set('outHub','')
+interchange.refresh()
+if(!q?.hubs||!Object.hasOwn(codes,h)||[cityOf(q.a),cityOf(q.b)].includes(cityOf(h))){$('hubStatus').textContent='请先联网查询，再选择不同于起终点的中转站。';return}
+expandHubs([h],true)
+}
+
+const web=window.chrome?.webview
+let q=null,busyNet=false
+function netPage(){
+showPage(false)
+document.querySelector('main:not(#rescue):not(#online)').hidden=true
+$('home').classList.remove('current')
+$('goOnline').classList.add('current')
+$('online').hidden=false
+$('mode').hidden=$('edit').hidden=true
+document.querySelector('header small').textContent='联网查车'
+}
+$('goOnline').onclick=netPage
+set('nd',today)
+$('nstatus').textContent=web?'输入两地和日期，点击「联网查询」。无需录入车次。':'自动读取请通过桌面「山海行」打开。网页版可以跳转到 12306。'
+$('nswap').onclick=()=>{let f=v('nf');set('nf',v('nt'));set('nt',f);clearNet()}
+function clearNet(){if(busyNet)return;q=null;hubStatus('自动按铁路走向选取候选城市。跨站接驳按实际时间窗比选。');$('tryH').disabled=true;for(let id of ['ncount','nlist','nlinks','nstatus','nPairs','scheduleMatches'])$(id).textContent=''}
+$('netForm').oninput=clearNet
+function lockNet(on){busyNet=on;$('nlist').toggleAttribute('data-wait',on);window.homeRail?.sync();for(let x of $('netForm').elements)x.disabled=on;$('nquery').textContent=on?'查询中…':'联网查询'}
+function statusNet(){
+$('nstatus').textContent=[q.a+' → '+q.b+' · '+q.d,q.direct??'正在读取直达',q.transfer??'等待中转结果',q.time||''].join('　')
+}
+$('netForm').onsubmit=e=>{
+e.preventDefault();if(busyNet)return;clearNet();stopAfter=false
+$('netRight').scrollTop=0
+$('netSide').classList.remove('expanded');$('netSide').scrollTop=0;$('filterTitle').setAttribute('aria-expanded','false')
+let a=interchange.resolve(v('nf')),b=interchange.resolve(v('nt')),d=v('nd')
+if(!Object.hasOwn(codes,a)||!Object.hasOwn(codes,b)||a===b){$('nstatus').textContent='请从车站列表选择两个不同的地点。';return}
+q={home:window.homeRail?.submitting,a,b,d,items:[],keys:new Set(),reports:[],local:new Map()};$('tryH').disabled=true;for(let id of ['firstNo','atHub','outHub'])set(id,'')
+$('nlinks').innerHTML=link(a,b,d,'12306 直达')+link(a,b,d,'12306 中转').replace('leftTicket','lcQuery')
+if(!q.home)window.showSchedule?.(q)
+if(window.RailInfo?.gtfs&&!scheduleRange(d)){
+ q.direct='常规预售期外，仅显示本地参考时刻';q.transfer='请到路线规划查看本地中转'
+ if(!q.home){statusNet();$('scheduleMatches').querySelector('details')?.setAttribute('open','');$('nlist').textContent='时刻表仅供参考，实际开行请以 12306 为准。'}
+ return
+}
+if(!web){$('nstatus').textContent='当前没有桌面联网组件，请用筛选栏中的链接查票。';$('nlist').textContent='从桌面快捷方式打开山海行即可自动查车。';return}
+lockNet(true);statusNet()
+q.request=String(++runId)
+const current=q
+q.timer=setTimeout(()=>{if(q===current&&busyNet){
+ q.direct??='直达查询超时';q.transfer??='中转查询超时';q.transferNote='未收到完整结果，请到官网核查'
+ lockNet(false);statusNet()
+}},55000)
+web.postMessage('net:'+q.request+':'+[codes[a],codes[b],d,a,b].join('|'))
+}
+const seatNames=['商务/特等','优选一等','一等','二等/二等包座','高级软卧','软卧/一等卧','硬卧/二等卧','软座','硬座','无座']
+function netData({page,payload:p,request}){
+if(!q||!busyNet||request!==q.request||!['leftTicket','lcQuery'].includes(page)||q.transfer)return
+let direct=page==='leftTicket',error=railFailure(p,q.a,q.b,q.d,direct?1:2)
+if(!error&&p.rows.some(r=>r.legs.length!==(direct?1:2)||(!direct&&typeof r.summary!=='string')))error='车次结构不完整，请到官网核查'
+let valid=!error,rows=valid?p.rows:[],count=0
+let fail=error||(rows.length?'未匹配到所选站点或时刻，请核对官网':direct?'未查到直达列车':'未查到一次换乘余票')
+const span=t=>{let [h,m]=t.split(':').map(Number);return h*60+m}
+const duration=t=>{let m=t.match(/(?:(\d+)小时)?(?:(\d+)分)?/);return + (m[1]||0)*60+ +(m[2]||0)}
+function storeRoute(x,y,source){
+let key=JSON.stringify([x.n,x.a,x.b,x.start,y?.n,y?.a,y?.b,y?.start]);if(q.keys.has(key))return
+q.keys.add(key)
+q.items.push({x,y,source,total:(y||x).end-x.start,gap:y?y.start-x.end:0,change:y&&x.n===y.n})
+}
+let first=[],last=[],observed=[]
+for(let row of rows){
+let [x,y]=row.legs
+if(!x||direct&&!/^\d+:\d\d$/.test(x.len)||!direct&&!y)continue
+let ok=true
+for(let l of row.legs){
+if(!/^\d\d:\d\d$/.test(l.s)||!/^\d\d:\d\d$/.test(l.e))ok=false
+l.fast=serviceClass(l,q.d)
+l.avail=l.seats.map((t,i)=>/^(有|[1-9]\d*)$/.test(t)?seatNames[i]+' '+t:null).filter(Boolean)
+l.seated=l.avail.some(s=>!s.startsWith('无座'))
+}
+if(!ok)continue
+x.start=span(x.s)
+if(direct){if(cityOf(q.a)===cityOf(q.b)&&(x.a!==q.a||x.b!==q.b))continue;x.end=x.start+span(x.len);if(x.end%1440!==span(x.e))continue;observed.push(x);storeRoute(x,null,'直达');count++;continue}
+if(cityOf(q.a)===cityOf(q.b))continue;let times=[...row.summary.matchAll(/(?:\d+小时(?:\d+分)?|\d+分)/g)].map(m=>duration(m[0]))
+if(times.length<3)continue
+x.end=x.start+times[0];y.end=x.start+times.at(-1);y.start=y.end-times.at(-2)
+if(x.end%1440!==span(x.e)||y.start%1440!==span(y.s)||y.end%1440!==span(y.e)||y.start<x.end)continue
+observed.push(x,y);storeRoute(x,y,'12306');first.push(x);last.push(y);count++
+}
+if(observed.length)window.fareModel?.learn(observed,q.d)
+const noSeat=direct&&count&&!q.items.some(r=>r.x.avail.length)
+q[direct?'directNote':'transferNote']=count?(noSeat?'直达暂无显示可购的席位':''):(error?(direct?'直达查询':'中转查询')+' · '+error:fail)
+const timeNote=valid&&p.skippedTimes?.length?' · 已跳过 '+p.skippedTimes.length+' 组异常时刻（'+p.skippedTimes.slice(0,3).map(n=>/^[A-Z0-9/]{1,24}$/.test(n)?n:'待核').join('、')+'）':''
+if(timeNote)q[direct?'directNote':'transferNote']+=timeNote
+if(p?.error==='verify'||p?.error==='http:429'||p?.error==='http:403')q.blocked=true
+if(direct)q.direct=count?'直达 '+count+' 趟'+(noSeat?'，暂无显示可购的席位':'')+timeNote:q.directNote
+else{
+let before=q.items.length
+for(let x of first)for(let y of last)if(x.b===y.a&&x.n!==y.n&&y.start>x.end&&y.start-x.end<=1440)storeRoute(x,y,'山海行组合')
+q.transfer=count?'中转及换座 '+count+' 组 · 另组合 '+(q.items.length-before)+' 组'+timeNote:q.transferNote
+clearTimeout(q.timer);q.hubs=discover(q.a,q.b)
+if(cityOf(q.a)===cityOf(q.b)&&mapReady&&$('mapAuto').checked){
+ set('mapCity',cityOf(q.a));set('mapFrom',q.a);set('mapTo',q.b);set('mapDate',q.d)
+ $('mapTool').open=true;$('mapPanel').querySelector('details').open=true
+ $('mapDirect').click()
+}
+
+if(cityOf(q.a)===cityOf(q.b)&&metroMap.has(q.a+'|'+q.b)){lockNet(false);hubStatus('同城直查 · 比较地铁参考方案与下方铁路班次');showMetroDirect()}else if(!q.blocked&&!q.home&&web&&$('autoH').checked&&q.hubs.length)expandHubs(q.hubs.slice(0,2))
+else{lockNet(false);mapBatch();hubStatus(q.hubs.length?'可补查 '+q.hubs.slice(0,4).join('、'):'本地走向库未覆盖，可手动补查城市。')}
+}
+q.time='读取于 '+new Date().toLocaleTimeString();statusNet();window.homeRail?.sync();paintNet()
+}
+web?.addEventListener('message',e=>{let d=e.data;if(d.sync||d.chase)return;if(d.network){dbReceive(d.network);return}if(d.mapId){requests.get(d.mapId)?.(d);return}if(d.part){if(reply?.id===d.part)reply.finish(d.payload)}else netData(d)})
+function showMetroDirect(){
+let a=q.a,b=q.b,m=metroMap.get(a+'|'+b)
+if(!m)return
+let fare=date(q.d,0)>='2026-12-01'?m.fare:m.old
+$('hubStatus').textContent='地铁参考 · '+m.route+' · 约 '+(m.mins+preferences().delay)+' 分钟 · ¥'+fare+'，另留进出站时间。下方为铁路班次。'
+}
+function paintNet(){
+if(window.interchangeReady)interchange.refresh()
+if(!q)return
+let type=$('ntype').selectedIndex,order=$('norder').selectedIndex,seated=$('nseat').checked
+const yuan=n=>'¥'+(n/10).toFixed(n%10?1:0)
+let memo=new Map();function quote(l){if(memo.has(l))return memo.get(l)
+let available=[]
+l.seats.forEach((s,i)=>{
+if(!/^(有|[1-9]\d*)$/.test(s)||seated&&i===9)return
+let n=l.prices?.[i]
+available.push({i,s,label:seatNames[i],n:Number.isSafeInteger(n)&&n>0?n:null})})
+available.sort((a,b)=>(a.n??Infinity)-(b.n??Infinity))
+let x={available,best:available[0]?.n?available[0]:null};memo.set(l,x);return x
+}
+if(q.a&&metroMap.has(q.a+'|'+q.b))showMetroDirect();let opt=preferences(),hiddenTransfers=0;let filNo=v('firstNo').toUpperCase(),filIn=v('atHub'),filOut=v('outHub'),minHere=Math.max(1,+v('nmin')),maxHere=+v('nmax'),minAway=Math.max(1,+v('crossMin')),maxAway=+v('crossMax')
+let list=q.items.filter(({x,y,change,gap,hub})=>{
+if(filNo&&x.n!==filNo||filIn&&(!y||!interchange.match(x.b,filIn))||filOut&&(!y||!interchange.match(y.a,filOut)))return false
+if(seated&&(!x.seated||y&&!y.seated))return false
+let cross=y&&x.b!==y.a
+if(y&&!change&&(gap<(cross?minAway:minHere)||gap>(cross?maxAway:maxHere)))return false
+return [true,!y,y&&!change,change,!x.fast&&(!y||!y.fast),x.fast&&y&&!y.fast,y&&!y.fast,cross,hub][type]}).map(r=>{
+let parts=[r.x,r.y].filter(Boolean).map(quote)
+let totalFare=parts.every(p=>p.best)?parts.reduce((s,p)=>s+p.best.n,0):null
+let local=null
+if(r.y&&r.x.b!==r.y.a){
+local=findLocal(r,opt,quote,seated)
+totalFare=totalFare&&local.best?.cost!=null?totalFare+local.best.cost:null
+if(!local.options.length&&$('mOnly').checked&&!(nightMeters&&railwayMetro[r.x.b]&&railwayMetro[r.y.a]&&opt.mode!=='rail'&&forRail(railwayMetro[r.x.b],railwayMetro[r.y.a],r.x.end,opt.exit,q.d,+v('railChange'),+v('railWait'))?.miss)){hiddenTransfers++;return null}
+}
+return {...r,parts,totalFare,local}
+}).filter(Boolean)
+let metric=r=>[r.total,(r.y||r.x).end,interchange.wait(r,r.local?.best),r.x.start,r.totalFare??Infinity,(r.totalFare??Infinity)+r.total*Math.max(0,+v('worth'))/6][order]
+list.sort((a,b)=>metric(a)-metric(b)||a.total-b.total||a.x.start-b.x.start)
+let priced=list.filter(r=>r.totalFare),minPrice=priced.reduce((n,r)=>Math.min(r.totalFare,n),Infinity)
+$('ncount').textContent='符合筛选 '+list.length+' 条 · 直达 '+list.filter(r=>!r.y).length+' · 换乘 '+list.filter(r=>r.y&&!r.change).length+' · 车内换座 '+list.filter(r=>r.change).length+(hiddenTransfers?' · 隐藏未核接驳 '+hiddenTransfers+' 条':'')+' · 可比价 '+priced.length+' 条'+(priced.length?' · 全程最低参考 '+yuan(minPrice):'')
+let top=new Map()
+for(let r of priced)if(r.hub){
+let k=r.x.b+' → '+r.y.a,prev=top.get(k)
+if(!prev||prev.totalFare>r.totalFare||prev.totalFare===r.totalFare&&r.total<prev.total)top.set(k,r)
+}
+$('nPairs').innerHTML=''
+if(top.size){
+let title=document.createElement('small');title.textContent='按换乘站看含接驳最低参考价 · 点击筛选';$('nPairs').append(title)
+for(let [k,r] of [...top].sort((a,b)=>a[1].totalFare-b[1].totalFare).slice(0,8)){
+let btn=document.createElement('button');btn.textContent=(r.x.b===r.y.a?r.x.b:k)+' '+yuan(r.totalFare)+' 起'
+btn.onclick=()=>{set('atHub',r.x.b);set('outHub',r.y.a);$('netFilters').oninput()}
+$('nPairs').append(btn)
+}}
+if(filIn||filOut||filNo){
+let btn=document.createElement('button');btn.textContent='清除站名与车次筛选';btn.onclick=()=>{for(let id of ['atHub','outHub','firstNo'])set(id,'');$('netFilters').oninput()};$('nPairs').append(btn)
+}
+function leg(l,p){
+return '<div class="ticket"><div><b>'+esc(l.n)+'</b><small>'+link(l.a,l.b,date(q.d,Math.floor(l.start/1440)),'核对票价')+'</small></div><div><b>'+clock(l.start)+'</b><small>'+esc(l.a)+'</small><small>'+esc(interchange.tag(l.a))+'</small></div><div><b>'+clock(l.end)+'</b><small>'+esc(l.b)+'</small><small>'+esc(interchange.tag(l.b))+'</small></div><div>'+ (p.available.map(o=>'<span class="tag '+(o===p.best?'warm':'')+'">'+o.label+' '+(o.n?yuan(o.n):'待核价')+' · '+(o.s==='有'?'有票':'余'+o.s)+'</span>').join('')||'<small>未显示可用余票</small>')+(!p.best&&window.fareModel?.label(l,q.d)?'<small>'+esc(fareModel.label(l,q.d))+'</small>':'')+'</div></div>'}
+$('nlist').innerHTML=list.slice(0,q.limit||50).map(r=>{let {x,y,change,total,gap,source,parts,totalFare,local}=r
+let cross=y&&y.a!==x.b
+let label=!y?'直达':change?'车内换座 · '+esc(x.b):esc(x.b)+(cross?' → '+esc(y.a)+' 异站换乘':' 换乘')+' · '+dur(gap)
+if(cross)label+=local.best?'（含接驳 · 净等 '+dur(interchange.wait(r,local.best))+'）':'（待核）';let detail=parts.map(p=>p.best?p.best.label+' '+yuan(p.best.n):p.available.length?'待核价':'未显示有票').join(' + ')
+return '<article class="card"><div class="bar"><b>'+label+'</b><small>'+(source==='直达'?'12306':source)+'　总耗时 '+dur(total)+'</small></div>'+leg(x,parts[0])+(cross?railNight(x,y.a):'')+localCard(r,yuan)+(y?leg(y,parts[1]):'')+railNight(y||x,null)+'<div class="foot"><div>'+detail+(cross?(local.best?.cost!=null?' + 接驳 '+yuan(local.best.cost):' · 接驳未核价'):'')+(totalFare===minPrice?' <span class="tag">全程最低参考</span>':'')+'</div><div class="buyActions"><strong style="font-size:20px;color:#b95a21">'+(totalFare?yuan(totalFare)+' 起':'暂不计价')+'</strong>'+bookingButton([x,y],q.d,parts.map(p=>p.best?.label))+'</div></div></article>'
+}).join('')||(busyNet?'还在查中转…':'没有匹配的路线。可取消「仅显示有可用接驳的异站方案」查看未接上原因，或调整时间窗。')
+if(list.length>(q.limit||50)){let more=document.createElement('button');more.className='wide';more.textContent='再显示 50 条 · 已显示 '+(q.limit||50)+' / '+list.length;more.onclick=()=>{q.limit=(q.limit||50)+50;paintNet()};$('nlist').append(more)}
+}
+
+$('filterTitle').onclick=()=>{
+ if(matchMedia('(max-width:760px)').matches){
+  $('netSide').scrollTop=0
+  $('filterTitle').setAttribute('aria-expanded',$('netSide').classList.toggle('expanded'))
+ }
+}
+$('filterTitle').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('filterTitle').click()}}
+$('netFilters').oninput=()=>{interchange.refresh();if(q)q.limit=50;$('netRight').scrollTop=0;paintNet()}
+$('filterReset').onclick=()=>{
+ for(const id of ['ntype','norder','mMode'])$(id).selectedIndex=id==='norder'?4:0
+ for(const id of ['nmin','nmax','crossMin','crossMax','firstNo','atHub','outHub','railEnd','railWait','railChange','mExit','mEnter','mRail','mDelay'])set(id,$(id).defaultValue)
+ for(const id of ['nseat','mAvoid','mOnly'])$(id).checked=$(id).defaultChecked
+ $('netFilters').oninput()
+}
+$('discovery').oninput=$('netFilters').oninput
+let mapSeq=0,mapReady=false,mapRunning=false,mapEpoch=0
+const requests=new Map(),places=new Map()
+const mapNote=s=>$('mapNote').textContent=s
+function mapCall(...args){
+ return new Promise((resolve,reject)=>{
+ const id=String(++mapSeq)
+ const timer=setTimeout(()=>{requests.delete(id);reject(Error('高德响应超时'))},args[0]==='edit'?600000:15000)
+ requests.set(id,({error,data})=>{
+ clearTimeout(timer);requests.delete(id)
+ if(error)return reject(Error(error))
+ if(typeof data!=='boolean'&&data?.status!='1')return reject(Error('高德返回 '+(data?.infocode||'异常')+'，请检查 Key、权限或配额'))
+ resolve(data)})
+ web.postMessage(['map',id,...args].join('|'))
+ })
+}
+async function configureMap(cmd){
+ try{
+ mapReady=await mapCall(cmd)
+ if(cmd==='edit'){mapEpoch++;places.clear();if(q){q.maps=new Map();paintNet()}}
+ $('mapKey').textContent=mapReady?'管理高德 Key':'设置高德 Key'
+ $('mapAuto').disabled=!mapReady
+ $('mapAuto').checked=false
+ mapNote(mapReady?'已配置 · 首次查询时验证权限':'未配置 · 可使用铁路和本地地铁估算')
+ }catch(e){mapNote(e.message)}
+}
+async function stationPoint(city,name){
+ const k=city+'|'+name
+ if(places.has(k))return places.get(k)
+ const data=await mapCall('poi',city,name)
+ const matches=(data.pois||[]).filter(p=>[name+'站',name+'火车站'].includes(p.name)&&/^1502/.test(p.typecode)&&/^\d{2,4}$/.test(p.citycode)&&/^\d+\.\d+,\d+\.\d+$/.test(p.location))
+ if(matches.length!==1)throw Error(city+' · '+name+'站未唯一匹配，请核对城市和铁路站名')
+ const point={citycode:matches[0].citycode,location:matches[0].location};places.set(k,point);return point
+}
+function transitRows(data){
+ let rows=[]
+ for(const t of data.route?.transits||[]){
+ if(!(Number(t.duration)>0)||!Array.isArray(t.segments))continue
+ let via=[],metro=true,invalid=false
+ for(const s of t.segments){
+ if(Object.keys(s.railway||{}).length||Object.keys(s.taxi||{}).length){invalid=true;break}
+ const l=s.bus?.buslines?.[0]
+ if(+s.walking?.distance)via.push('步行 '+Math.ceil(s.walking.distance)+' 米'+(+s.walking.duration?'约 '+Math.ceil(s.walking.duration/60)+' 分':''))
+ if(!l?.name)continue
+ metro=metro&&/地铁|轻轨/.test(l.type+' '+l.name)
+ via.push([l.departure_stop?.name,l.name+(l.via_num!=null&&/^\d+$/.test(l.via_num)?' 乘 '+(+l.via_num+1)+' 站':'')+(+l.duration?' 约 '+Math.ceil(l.duration/60)+' 分':'')+(+l.cost?' ¥'+Number(l.cost):''),l.arrival_stop?.name].filter(Boolean).join(' → '))
+ }
+ if(invalid||!via.some(x=>x.includes('→')))continue
+ let cost=/^\d+(\.\d+)?$/.test(String(t.cost))&&+t.cost>0?Math.ceil(+t.cost*10):null
+ rows.push({name:metro?'高德 · 地铁':'高德 · 公交换乘',metro,cost,mins:Math.ceil(t.duration/60),via:via.join(' → ')+(+t.walking_distance?' · 步行约 '+Number(t.walking_distance)+' 米':'')})
+ }
+ return rows
+}
+async function transit(city,a,b,d,time){
+ let x=await stationPoint(city,a),y=await stationPoint(city,b)
+ if(x.citycode!==y.citycode||x.location===y.location)throw Error('两站须位于同一城市且位置不同')
+ return transitRows(await mapCall('bus',x.citycode,x.location,y.location,d,time))
+}
+function mapTrip(r,opt){
+ const start=r.x.end+Math.ceil(opt.exit),a=r.x.b,b=r.y.a
+ return {start,a,b,city:cityOf(r.hub||a),key:[a,b,start].join('|')}
+}
+function applyMap(r,opt,accept,reasons){
+ if(opt.mode==='rail')return false
+ const {key,start}=mapTrip(r,opt),res=q.maps?.get(key)
+ if(!res)return false
+ if(res.error){reasons.push(res.error);return false}
+ if(!res.rows.length){reasons.push('高德未返回公交或地铁');return false}
+ for(const row of res.rows){
+ if(opt.mode==='metro'&&!row.metro)continue
+ const ride=row.mins+opt.delay,end=start+ride
+ if(opt.peak&&/9号线/.test(row.via)&&start%1440<540&&start%1440+ride>420){reasons.push('已避开早高峰 9 号线');continue}
+ accept({...row,kind:'map',ride,start,end,pad:opt.exit+opt.enter,wait:0,slack:r.y.start-end-opt.enter})
+ }
+ return true
+}
+async function mapBatch(manual=false,one=null){
+ if(!mapReady||!web||!q||mapRunning||(!manual&&(!$('mapAuto').checked||stopAfter)))return
+ const run=q,epoch=mapEpoch,opt=preferences(),jobs=new Map()
+ run.maps??=new Map()
+ if(opt.mode==='rail'){if(manual)mapNote('请先切换到允许公交或地铁的接驳偏好');return}
+ for(const r of run.items){
+ if(!r.y||r.x.b===r.y.a||r.gap<+v('crossMin')||r.gap>+v('crossMax'))continue
+ const t=mapTrip(r,opt)
+ if(one?t.key!==one:(v('atHub')&&!interchange.match(t.a,v('atHub'))||v('outHub')&&!interchange.match(t.b,v('outHub'))||v('firstNo')&&v('firstNo').toUpperCase()!==r.x.n))continue
+ if(!one&&run.maps.has(t.key)&&!(manual&&run.maps.get(t.key).error))continue
+ if(!jobs.has(t.key)||jobs.get(t.key).total>r.total)jobs.set(t.key,{...t,total:r.total})
+ }
+ if(!jobs.size){if(manual)mapNote('当前筛选下没有待查的异站接驳');return}
+ mapRunning=true
+ let n=0,ok=0,last=''
+ try{
+ for(const t of [...jobs.values()].sort((a,b)=>a.total-b.total).slice(0,4)){
+ if(n)await new Promise(done=>setTimeout(done,350))
+ if(run!==q||epoch!==mapEpoch||!manual&&!$('mapAuto').checked)return
+ const time=clock(t.start).slice(0,5)
+ mapNote('高德查询中 · '+t.a+' → '+t.b+' '+time)
+ try{
+ let rows=await transit(t.city,t.a,t.b,date(run.d,Math.floor(t.start/1440)),time)
+ run.maps.set(t.key,{rows});if(run.home)window.homeRail?.sync();if(rows.length)ok++
+ }catch(e){last=e.message;run.maps.set(t.key,{error:last})}
+ n++
+ if(run!==q||epoch!==mapEpoch)return
+ paintNet()
+ if(last.includes('高德')||last.includes('超时'))break
+ }
+ mapNote('高德 · 本批查询 '+n+' 组，返回路线 '+ok+' 组，剩余 '+(jobs.size-n)+' 组。'+last)
+ }finally{mapRunning=false}
+}
+$('mapKey').onclick=()=>configureMap('edit')
+$('mapMore').onclick=()=>{if(!mapReady||!q)return mapNote('请配置 Key 后先联网查车');mapBatch(true)}
+$('mapDirect').onclick=async()=>{
+ if(!mapReady||mapRunning)return mapNote(mapReady?'请等本批查询完成':'请先配置高德 Web 服务 Key')
+ const [city,a,b,d,time]=['mapCity','mapFrom','mapTo','mapDate','mapTime'].map(v)
+ if(!city||!a||!b||a===b||!d||!time)return mapNote('请填写城市、两个不同的铁路站名和出发日期时间')
+ const box=$('mapResult')
+ box.textContent='查询中…';mapRunning=true
+ try{
+ const rows=await transit(city,a,b,d,time)
+ box.textContent=city+' · '+a+' → '+b+'　'+d+' '+time+(rows.length?'':' · 暂无公交地铁方案')
+ for(const r of rows){
+ const el=document.createElement('div');el.className='hop'
+ el.textContent=r.name+'　约 '+r.mins+' 分钟　'+(r.cost===null?'待核价':'约 ¥'+r.cost/10)+'　'+r.via
+ box.append(el)}
+ }catch(e){box.textContent=e.message}finally{mapRunning=false}
+}
+set('mapDate',today)
+if(web)configureMap('status')
+else $('mapKey').disabled=true
+
+
+// Open route planning first
+</script><style>
+#offline{width:min(1020px,96vw);max-height:93vh;border:none;padding:0;border-radius:22px;background:#f5f6f1;color:#173f36;box-shadow:0 22px 80px #102d2940}
+#offline::backdrop{background:#0a2926aa}
+#offline .head{position:sticky;top:0;z-index:2;padding:20px 26px;background:#103e36;color:#fff;display:flex;align-items:center;gap:14px}
+#dbClose{color:#103e36;background:white}#offline .head b{font-size:21px}
+#offline .wrap{padding:18px 24px}
+#offline .row{flex-wrap:wrap}
+#offline select,#offline input{margin:4px 0 0;width:100%;min-width:0;background:white;font-size:14px}
+#offline .fields{display:grid;grid-template-columns:1.4fr auto 1.4fr 1.2fr 1fr;gap:10px;align-items:end}
+#offline .options label{flex:1;min-width:110px}
+#offline #dbHint{color:#8f501b;background:#fff1d7;padding:9px 14px;border-radius:10px;margin:12px 0}
+#offline .route{padding:18px 22px;margin:12px 0;background:white;border:1px solid #dce6dd;border-radius:16px}
+#offline .route:first-child{border-top:4px solid #277a68}
+#offline .step{display:grid;grid-template-columns:140px 1fr auto;padding:9px 0;border-top:1px solid #edf0eb;gap:8px}
+#offline small{display:block;color:#56706a}#offline .head small{color:#b7dace}
+#offline .price{color:#995018;font-size:20px}
+#offline details{margin:12px 0}
+#offline fieldset{border:0;margin:0;padding:0;min-width:0}
+#offline button{white-space:nowrap}
+#offline summary{cursor:pointer}
+#offline #dbKind{max-width:220px}
+@media(max-width:790px){#offline .fields{grid-template-columns:1fr auto 1fr}#offline .step{grid-template-columns:1fr}#offline .head{flex-wrap:wrap}}
+</style>
+<dialog id="offline">
+<div class="head"><div><b>本地寻路</b><small>山海行　/　离线规划</small></div><span class="grow"></span><select id="dbKind" aria-label="选择数据库"><option value="local">三城地铁 · 正式库</option><option value="demo">云川 · 虚构演示库</option></select><button id="dbClose">关闭</button></div>
+<div class="wrap">
+<div class="row"><b id="dbStats">正在读取本地交通库…</b><span class="grow"></span><button id="dbReload">重新读取</button></div>
+<div id="dbHint"></div>
+<section id="metroBox" hidden>
+<form id="metroForm" class="row">
+<label>城市<select id="mCity"></select></label>
+<label style="flex:1;min-width:140px">出发站<input list="mStations" id="mStart" autocomplete="off" required></label>
+<button id="mReverse" type="button" aria-label="交换地铁站">⇄</button>
+<label style="flex:1;min-width:140px">到达站<input list="mStations" id="mEnd" autocomplete="off" required></label>
+<button class="primary">查换乘</button><datalist id="mStations"></datalist>
+</form>
+<div class="row options" style="background:white;padding:12px;border-radius:12px;margin:12px 0">
+<label>火车到站日期<input id="trainDay" type="date"></label><label>到站时间（选填）<input id="trainArr" type="time"></label>
+<label>出站至站台（分）<input id="trainExit" type="number" min="0" value="10"></label><label>换乘步行（分）<input id="trainChange" type="number" min="0" value="6"></label><label>候车预留（分）<input id="trainWait" type="number" min="0" value="8"></label></div><details><summary>出发站全部线路时刻</summary><div id="stationSheet"></div></details><details><summary>浏览各线站序与分支</summary><select id="mLine" aria-label="地铁线路"></select><div id="mStops"></div></details>
+<small>2026-12-27 线路快照 · © OpenStreetMap contributors · ODbL 1.0 · www.openstreetmap.org/copyright</small>
+</section>
+<form id="dbForm"><fieldset id="dbFields" disabled>
+<div class="fields"><label>从<select id="dbFrom"></select></label><button type="button" id="dbSwap" aria-label="交换车站">⇄</button><label>到<select id="dbTo"></select></label><label>出发日期<input required type="date" id="dbDate"></label><label>最早出发<input required type="time" id="dbTime" value="08:00"></label></div>
+<details><summary>调整预算、步行和换乘条件</summary><div class="row options">
+<label>预算（元）<input id="dbBudget" type="number" min="0" step=".01" placeholder="不限"></label>
+<label>最多换乘（次）<input required id="dbChanges" type="number" min="0" max="8" value="3"></label>
+<label>换乘至少（分）<input required id="dbPad" type="number" min="0" max="120" value="4"></label>
+<label>步行上限（分）<input required id="dbWalk" type="number" min="0" max="180" value="30"></label>
+<label>行程上限（小时）<input required id="dbHorizon" type="number" min="1" max="48" value="4"></label>
+<label>交通方式<select id="dbModes"><option value="metro,bus,rail,ferry">全部</option><option value="metro">地铁</option><option value="rail">铁路</option><option value="bus">公交</option><option value="ferry">轮渡</option></select></label>
+</div><small>步行接驳后另计换乘预留，取站点要求与你的设置中较大值。设定预算会排除票价未知的路线。</small></details>
+<div class="row"><label>优先<select id="dbSort"><option value="fast">最早到达</option><option value="price">票价最低</option><option value="few">少换乘</option></select></label><span class="grow"></span><button class="primary" id="dbGo">本地计算</button></div>
+</fieldset></form>
+<p id="dbStatus" role="status"></p><div id="dbList"></div>
+</div></dialog>
+
+<script>function routeNetwork(db,opt){
+ const stops=new Map(db.stops.map(([id,city,name,pad])=>[id,{pad:+pad,rides:[],walks:[],seen:[]}]))
+ const lines=new Map(db.lines.map(([id,name,mode])=>[id,{name,mode}]))
+ const services=new Map(db.services.map(([id,line,f,l,h,days,since,until,fare])=>
+ [id,{...lines.get(line),f:+f,l:+l,h:+h,days:+days,since,until,fare:fare===null?null:+fare,calls:[],prices:new Map(),dates:new Map()}]))
+ for(const [id,i,j,p] of db.fares)services.get(id).prices.set(i+':'+j,+p)
+ for(const [id,d,x] of db.exceptions)services.get(id).dates.set(d,!!+x)
+ for(const [id,i,stop,a,d] of db.calls){
+  const s=services.get(id),last=s.calls.at(-1)
+  if(last&&+a<last.d)throw Error('停靠时刻顺序错误')
+  stops.get(stop).rides.push([s,s.calls.length])
+  s.calls.push({i,stop,a:+a,d:+d})
+ }
+ for(const [a,b,t] of db.walks)stops.get(a).walks.push([b,+t])
+ const end=opt.start+opt.horizon
+ const calendar=[]
+ for(let day=-4;day<=Math.floor(end/1440);day++){
+  const d=new Date(Date.parse(opt.date)+86400000*day)
+  calendar.push([day*1440,d.toISOString().slice(0,10),1<<((d.getUTCDay()+6)%7)])
+ }
+ function next(s,offset,ready){
+  let best=Infinity
+  for(const [day,date,mask] of calendar){
+   if(!(s.dates.get(date)??(date>=s.since&&date<=s.until&&(s.days&mask))))continue
+   let first=day+s.f+offset,delta=ready-first
+   if(delta>0&&!s.h)continue
+   let t=delta>0?first+Math.ceil(delta/s.h)*s.h:first
+   if(t<=day+s.l+offset&&t<best)best=t
+  }
+  return best
+ }
+ const cost=x=>x.fare??Infinity
+ const dominates=(a,b)=>a.t<=b.t&&cost(a)<=cost(b)&&a.n<=b.n&&a.walk<=b.walk
+ const queue=[]
+ function add(x){
+  if(x.t>end||x.walk>opt.walk||opt.budget!==null&&cost(x)>opt.budget)return
+  let stop=stops.get(x.id)
+  // A first boarding has no transfer buffer. Keep it distinct from subsequent boardings.
+  if(stop.seen.some(y=>!!x.n===!!y.n&&dominates(y,x)))return
+  stop.seen=stop.seen.filter(y=>!!x.n!==!!y.n||!dominates(x,y))
+  stop.seen.push(x)
+  let i=queue.length
+  while(i&&queue[(i-1)>>1].t>x.t){queue[i]=queue[(i-1)>>1];i=(i-1)>>1}
+  queue[i]=x
+ }
+ function take(){
+  const x=queue[0],z=queue.pop()
+  if(queue.length){
+   let i=0
+   while(i*2+1<queue.length){
+    let j=i*2+1;if(j+1<queue.length&&queue[j+1].t<queue[j].t)j++
+    if(queue[j].t>=z.t)break
+    queue[i]=queue[j];i=j
+   }
+   queue[i]=z
+  }
+  return x
+ }
+ add({id:opt.from,t:opt.start,n:0,walk:0,fare:0,legs:[]})
+ let expanded=0
+ while(queue.length){
+  let x=take(),stop=stops.get(x.id)
+  if(!stop.seen.includes(x)||x.id===opt.to)continue
+  if(++expanded>200000)throw Error('搜索范围过大，请缩小时间窗或换乘次数')
+  for(const [id,mins] of stop.walks){
+   add({...x,id,t:x.t+mins,walk:x.walk+mins,legs:x.legs.concat({id,start:x.t,end:x.t+mins,name:'步行',price:0,mode:'walk'})})
+  }
+  if(x.n>opt.changes)continue
+  const pad=x.n?Math.max(stop.pad,opt.pad):0
+  for(const [s,i] of stop.rides){
+   if(!opt.modes.includes(s.mode)||i+1===s.calls.length)continue
+   const a=s.calls[i],start=next(s,a.d,x.t+pad)
+   if(start>end)continue
+   for(let j=i+1;j<s.calls.length;j++){
+    const b=s.calls[j],t=start+b.a-a.d
+    if(t>end)break
+    const price=s.prices.get(a.i+':'+b.i)??s.fare
+    const fare=x.fare===null||price===null?null:x.fare+price
+    add({id:b.stop,t,n:x.n+1,walk:x.walk,fare,legs:x.legs.concat({id:b.stop,start,end:t,name:s.name,mode:s.mode,price,pad})})
+   }
+  }
+ }
+ let out=stops.get(opt.to).seen
+ out=out.filter(x=>!out.some(y=>y!==x&&dominates(y,x)&&!dominates(x,y)))
+ const rank=x=>opt.sort==='price'?cost(x):opt.sort==='few'?Math.max(0,x.n-1):x.t
+ return out.sort((a,b)=>rank(a)-rank(b)||a.t-b.t||cost(a)-cost(b)||a.walk-b.walk)
+}
+if(typeof module!=='undefined')module.exports=routeNetwork
+
+let dbData,dbWorker,dbTimer
+function dbReset(){
+ dbWorker?.terminate();dbWorker=null
+ $('dbList').replaceChildren();$('dbStatus').textContent=''
+}
+function dbLoad(){
+ dbReset();dbData=null;$('metroBox').hidden=true;$('dbForm').hidden=true
+ $('dbFields').disabled=true
+ $('dbStats').textContent='读取中…';$('dbHint').textContent='请从山海行桌面版打开本地交通库。'
+ for(const k of ['dbFrom','dbTo'])$(k).replaceChildren()
+ if(!web)return
+ $('dbKind').disabled=$('dbReload').disabled=true
+ $('dbHint').textContent='仅访问本机 SQLite 文件，不调用在线服务。'
+ clearTimeout(dbTimer)
+ dbTimer=setTimeout(()=>dbReceive({error:true}),15000)
+ web.postMessage('db|'+v('dbKind'))
+}
+function dbReceive(d){
+ if(!d.error&&d.kind!==v('dbKind'))return
+ clearTimeout(dbTimer);$('dbKind').disabled=$('dbReload').disabled=false
+ if(d.error){$('dbStats').textContent='数据库无法读取';$('dbHint').textContent='请确认交通库目录、库类型和表结构完整，修复后重新读取。';return}
+ dbData=d
+ if(d.metro?.length){$('metroBox').hidden=false;initMetro(d);return}
+ $('dbForm').hidden=false
+ $('dbStats').textContent=d.label+'　·　'+d.stops.length+' 站　'+d.lines.length+' 线　'+d.services.length+' 组时刻　'+d.walks.length+' 条步行连接'
+ const hint=$('dbHint')
+ hint.textContent=d.kind==='demo'?'虚构城市和时刻，仅供测试。费用、到达时间和线路不可用于实际出行。':'正式库　·　仅按已收录的时刻、步行和票价计算，不含实时路况。'
+ if(d.stops.length<2){
+  hint.textContent='正式库尚未录入交通数据。可切换到独立的虚构网络体验本地寻路。　'
+  const btn=document.createElement('button');btn.textContent='试算云川路线';btn.id='dbDemo'
+  btn.onclick=()=>{set('dbKind','demo');dbLoad()};hint.append(btn);return
+ }
+ for(const k of ['dbFrom','dbTo'])for(const [id,city,name] of d.stops)$(k).add(new Option(city+' · '+name,id))
+ $('dbFields').disabled=false
+ $('dbTo').selectedIndex=1
+ if(d.kind==='demo')set('dbTo','5')
+ if($('offline').open)$('dbForm').requestSubmit()
+}
+function dbPaint(routes,opt){
+ const names=new Map(dbData.stops.map(s=>[s[0],s[2]]))
+ const money=n=>n===null?'待核价':'¥'+(n/100).toFixed(2).replace(/\.00$/,'')
+ $('dbStatus').textContent=routes.length?'共 '+routes.length+' 种取舍 · 已按'+$('dbSort').selectedOptions[0].text+'排序，时间包含候车和步行。':'当前条件下没有可达路线，请调整出发时刻、预算或换乘上限。'
+ $('dbList').innerHTML=routes.map((r,i)=>{
+  let a=opt.from,t=opt.start
+  const steps=r.legs.map(l=>{
+   const gap=l.start-t
+   const row='<div class="step"><div>'+clock(l.start)+' – '+clock(l.end)+'</div><div><b>'+esc(l.name)+'</b>　'+esc(names.get(a))+' → '+esc(names.get(l.id))+'<small>'+(gap?'上车前 '+gap+' 分钟（含预留 '+l.pad+' 分钟） · ':'')+'在途 '+(l.end-l.start)+' 分钟</small></div><span>'+money(l.price)+'</span></div>'
+   a=l.id;t=l.end;return row
+  }).join('')
+  return '<section class="route"><div class="row"><b>方案 '+(i+1)+'　'+clock(r.t)+' 到达</b><span>'+dur(r.t-opt.start)+'　换乘 '+Math.max(0,r.n-1)+' 次　步行 '+r.walk+' 分钟</span><span class="grow"></span><b class="price">'+money(r.fare)+'</b></div>'+steps+'</section>'
+ }).join('')
+}
+$('dbForm').onsubmit=e=>{
+ e.preventDefault();dbReset()
+ if(!dbData)return
+ const opt={from:v('dbFrom'),to:v('dbTo'),start:minutes(v('dbTime')),date:v('dbDate'),walk:+v('dbWalk'),changes:+v('dbChanges'),pad:+v('dbPad'),horizon:60*+v('dbHorizon'),modes:v('dbModes').split(','),budget:v('dbBudget')===''?null:Math.round(100*+v('dbBudget')),sort:v('dbSort')}
+ if(opt.from===opt.to){$('dbStatus').textContent='请选择两个不同的车站。';return}
+ $('dbStatus').textContent='正在本机计算…'
+ const url=URL.createObjectURL(new Blob([routeNetwork.toString(),'\nonmessage=e=>{try{postMessage({routes:routeNetwork(...e.data)})}catch(err){postMessage({error:err.message})}}'],{type:'text/javascript'}))
+ const worker=dbWorker=new Worker(url);URL.revokeObjectURL(url)
+ worker.onmessage=({data})=>{
+  if(worker!==dbWorker)return
+  worker.terminate();dbWorker=null
+  if(data.error)$('dbStatus').textContent='寻路失败 · '+data.error
+  else dbPaint(data.routes,opt)
+ }
+ worker.onerror=()=>{if(worker===dbWorker)$('dbStatus').textContent='计算失败，请检查数据库结构。'}
+ worker.postMessage([dbData,opt])
+}
+$('dbForm').oninput=dbReset
+$('dbSort').onchange=()=>$('dbForm').requestSubmit()
+$('dbSwap').onclick=()=>{let a=v('dbFrom');set('dbFrom',v('dbTo'));set('dbTo',a);$('dbForm').requestSubmit()}
+$('dbKind').onchange=$('dbReload').onclick=dbLoad
+$('dbClose').onclick=()=>$('offline').close()
+$('offline').onclose=dbReset
+set('dbDate',today)
+$('goLocal').onclick=()=>{$('offline').showModal();if(dbData?.metro?.length)metroPaint();else if(!$('dbKind').disabled)dbLoad()}
+
+function metroIndex(data){
+ const paths=new Map(),boarding=new Map(),labels=new Map(data.lines.map(([id,name])=>[id,name]))
+ for(const [line,key,id] of data.metro){
+  if(!paths.has(key))paths.set(key,{line,seq:[]})
+  paths.get(key).seq.push(id)
+ }
+ for(const p of paths.values()){
+  const s=p.seq;p.loop=s[0]===s.at(-1)
+  if(p.loop)s.pop()
+  s.forEach((id,i)=>{
+   if(!boarding.has(id))boarding.set(id,[])
+   boarding.get(id).push({p,i})
+  })
+ }
+ return {paths,boarding,labels}
+}
+function metroSolve(idx,from,to,few){
+ const score=x=>few?x.legs.length*10000+x.count:x.count*10000+x.legs.length
+ const todo=[{id:from,legs:[],count:0}],best=new Map([[from,0]])
+ while(todo.length){
+  todo.sort((a,b)=>score(b)-score(a))
+  const x=todo.pop()
+  if(score(x)!==best.get(x.id))continue
+  if(x.id===to)return x
+  for(const {p,i} of idx.boarding.get(x.id)||[]){
+   const s=p.seq,via=[]
+   for(let j=1;j<(p.loop?s.length:s.length-i);j++){
+    const id=s[(i+j)%s.length];via.push(id)
+    const cost=few?(x.legs.length+1)*10000+x.count+j:(x.count+j)*10000+x.legs.length+1
+    if(cost>=(best.get(id)??Infinity))continue
+    best.set(id,cost)
+    todo.push({id,count:x.count+j,legs:x.legs.concat({from:x.id,id,line:p.line,via:[...via],toward:p.loop?s[(i+1)%s.length]:s.at(-1)})})
+   }
+  }
+ }
+ return null
+}
+if(typeof module!=='undefined')module.exports={metroIndex,metroSolve}
+
+let mp,stationIds,stationNames
+const hubExamples={'上海':['上海火车站','上海松江站'],'北京':['北京南站','北京西站'],'杭州':['火车东站','火车西站']}
+function initMetro(data){
+ mp=metroIndex(data);tickets=ticketGraph(data)
+ stationNames=new Map(data.stops.map(([id,city,name])=>[id,name]));setupNight(data)
+ $('dbHint').textContent='填火车到站时间可核对末班。沪杭资料以首末班为主，部分有定点车；北京有逐班参考。换乘按估算时长，票价按最短里程估算。'
+ $('mCity').replaceChildren(...Object.keys(hubExamples).map(c=>new Option(c,c)))
+ cityChanged()
+}
+function cityChanged(){
+ const city=v('mCity'),rows=dbData.stops.filter(([id,c])=>city===c&&mp.boarding.has(id)).sort((a,b)=>a[2].localeCompare(b[2],'zh-CN'))
+ stationIds=new Map(rows.map(([id,c,n])=>[n,id]))
+ const paths=[...mp.paths.values()].filter(p=>stationIds.has(stationNames.get(p.seq[0]))&&stationIds.get(stationNames.get(p.seq[0]))===p.seq[0])
+ const lines=[...new Set(paths.map(p=>p.line))].sort((a,b)=>mp.labels.get(a).localeCompare(mp.labels.get(b),'zh-CN',{numeric:true}))
+ $('dbStats').textContent=city+'　'+lines.length+' 条线路　·　'+rows.length+' 个站点　·　'+paths.length+' 个方向及分支'
+ $('mStations').replaceChildren(...rows.map(([id,c,n])=>new Option('',n)))
+ $('mLine').replaceChildren(...lines.map(k=>new Option(mp.labels.get(k),k)))
+ set('mStart',hubExamples[city][0]);set('mEnd',hubExamples[city][1])
+ showLine();metroPaint()
+}
+function showLine(){
+ const list=[...mp.paths.values()].filter(p=>p.line===v('mLine'))
+ $('mStops').innerHTML=list.map(p=>'<p>'+p.seq.concat(p.loop?[p.seq[0]]:[]).map(id=>esc(stationNames.get(id))).join(' → ')+'</p>').join('')
+}
+function metroPaint(){
+ stationSheet();const a=stationIds.get(v('mStart')),b=stationIds.get(v('mEnd'))
+ dbReset()
+ if(!a||!b||a===b){$('dbStatus').textContent='请从当前城市选择两个不同的地铁站。';return}
+ const n=id=>esc(stationNames.get(id))
+ const few=metroSolve(mp,a,b,true),short=metroSolve(mp,a,b,false)
+ if(!few||!short){$('dbStatus').textContent='当前站序库未找到连通路线。';return}
+ const same=few.count===short.count&&few.legs.length===short.legs.length
+ $('dbList').innerHTML=(same?[few]:[few,short]).map((r,i)=>'<section class="route"><div class="row"><b>'+(same?'少换乘 · 少站数':i?'少站数':'少换乘')+'</b><span class="grow"></span><b>'+r.count+' 站　换乘 '+(r.legs.length-1)+ ' 次</b></div><div style="color:#996025;margin:8px 0">'+fareLabel(r)+'</div>'+localNight(r)+r.legs.map(l=>'<div class="step"><b>'+esc(mp.labels.get(l.line))+'</b><div>'+n(l.from)+' → '+n(l.id)+'<small>往 '+n(l.toward)+' 方向</small><details><summary>沿途站点</summary>'+l.via.map(n).join(' → ')+'</details>'+timeTable(l.from,l.line)+'</div><b>'+l.via.length+' 站</b></div>').join('')+'</section>').join('')
+}
+$('mCity').onchange=cityChanged
+$('mLine').onchange=showLine
+$('mReverse').onclick=()=>{let a=v('mStart');set('mStart',v('mEnd'));set('mEnd',a);metroPaint()}
+$('metroForm').onsubmit=e=>{e.preventDefault();metroPaint()}
+for(const k of ['mStart','mEnd']){
+ $(k).onfocus=()=>$(k).select()
+ $(k).oninput=()=>{dbReset();stationSheet();if(stationIds.has(v(k)))metroPaint()}
+}
+
+function ticketGraph(db){
+ const graph=new Map(),tariff=new Map(),timetable=new Map()
+ for(const [key,base,bounds,inc] of db.tariffs)tariff.set(key,[+base,bounds.split(',').map(Number),+inc])
+ const extra=new Set(['bj:首都机场线','bj:大兴机场线','bj:西郊线'])
+ const ordinary=new Set()
+ for(const p of mp.paths.values())if(!extra.has(p.line))for(let i=1;i<p.seq.length+Number(p.loop);i++)ordinary.add([p.seq[i-1],p.seq[i%p.seq.length]].sort().join('|'))
+ for(const [a,b,m] of db.meters){
+  if(!ordinary.has([a,b].sort().join('|')))continue
+  for(const [i,j] of [[a,b],[b,a]]){
+   if(!graph.has(i))graph.set(i,[])
+   graph.get(i).push([j,+m])
+  }
+ }
+ for(const [line,stop,...row] of db.times){
+  const key=line+'|'+stop
+  if(!timetable.has(key))timetable.set(key,[])
+  timetable.get(key).push(row)
+ }
+ return {graph,tariff,timetable,extra}
+}
+let tickets
+function baseFare(city,m){
+ const [base,bounds,step]=tickets.tariff.get(city)
+ const idx=bounds.findIndex(t=>m<=1000*t)
+ return base+(idx<0?bounds.length-1+Math.ceil((m/1000-bounds.at(-1))/step):idx)
+}
+function ticketDistance(a,b){
+ const q=[[0,a]],seen=new Set()
+ while(q.length){
+  q.sort((x,y)=>y[0]-x[0])
+  const [m,k]=q.pop()
+  if(k===b)return m
+  if(seen.has(k))continue
+  seen.add(k)
+  for(const [n,w] of tickets.graph.get(k)||[])if(!seen.has(n))q.push([m+w,n])
+ }
+ return Infinity
+}
+function fareLabel(r){
+ let start=null,total=0,items=[]
+ function finish(end){
+  if(!start)return
+  const m=ticketDistance(start,end)
+  total+=baseFare(start.slice(0,2),m);items.push('普通线约 '+(m/1000).toFixed(1)+' 公里');start=null
+ }
+ for(const l of r.legs){
+  if(!tickets.extra.has(l.line)){start??=l.from;continue}
+  finish(l.from)
+  let fee=25
+  if(l.line==='bj:大兴机场线'){
+   const stops=[l.from,l.id]
+   fee=stops.includes('bj:大兴机场')?(stops.includes('bj:草桥')?35:25):10
+  }
+  if(l.line==='bj:西郊线'){
+   let dist=0,prev=l.from
+   for(const id of l.via){
+    const pair=dbData.meters.find(([a,b])=>a===prev&&b===id||b===prev&&a===id)
+    if(!pair)return '待核价'
+    dist+=+pair[2];prev=id
+   }
+   fee=dist<=6000?3:4
+  }
+  total+=fee;items.push(mp.labels.get(l.line)+' ¥'+fee)
+ }
+ finish(r.id)
+ return Number.isFinite(total)?'参考票价约 ¥'+total+'　<small>'+esc(items.join(' + '))+'</small>':'待核价'
+}
+function ttClock(t){
+ if(t===null)return '待核'
+ return (+t>=1440?'次日 ':'')+String(Math.floor(+t/60)%24).padStart(2,'0')+':'+String(+t%60).padStart(2,'0')
+}
+function timeTable(id,line){
+ const rows=tickets.timetable.get(line+'|'+id)||[]
+ const label=stationNames.get(id)
+ return '<details class="tt"><summary>'+esc(label)+' · '+esc(mp.labels.get(line))+' 时刻表</summary>'+rows.map(([dir,days,f,e,ts])=>{
+  const isEnd=dir.endsWith('往'+label)||dir.endsWith('往'+label+'方向')
+  return '<div style="padding:7px 0;border-top:1px solid #dce6dd">'+esc(dir)+'　'+esc(days)+(isEnd?' · 到站':'')+'<br>首 '+ttClock(f)+'　末 '+ttClock(e)+(ts?'<details><summary>'+(line.startsWith('bj:')?'展开逐班时刻':'查看已核定点班次')+'</summary><small style="max-height:160px;overflow:auto">'+ts.split(',').map(ttClock).join('　')+'</small></details>':'')+'</div>'
+ }).join('')+'</details>'
+}
+function stationSheet(){
+ const id=stationIds.get(v('mStart'))
+ $('stationSheet').innerHTML=id?[...new Set(mp.boarding.get(id).map(x=>x.p.line))].map(l=>timeTable(id,l)).join(''):''
+}
+
+const railwayMetro={
+ 上海:'sh:上海火车站',上海虹桥:'sh:虹桥火车站',上海南:'sh:上海南站',上海西:'sh:上海西站',上海松江:'sh:上海松江站',
+ 杭州:'hz:城站',杭州东:'hz:火车东站',杭州南:'hz:火车南站',杭州西:'hz:火车西站',临平南:'hz:临平南高铁站',
+ 北京:'bj:北京站',北京南:'bj:北京南站',北京西:'bj:北京西站',北京北:'bj:西直门',北京丰台:'bj:丰台站',北京朝阳:'bj:朝阳站',清河:'bj:清河站'
+}
+const nightRoutes=new Map(),nightCache=new Map()
+let nightMeters
+function setupNight(data){
+ nightRoutes.clear();nightCache.clear()
+ nightMeters=new Map(data.meters.map(([a,b,m])=>[[a,b].sort().join('|'),+m]))
+ $('railStops').replaceChildren(...data.stops.map(([id,city,n])=>new Option(city,n)))
+ if(q)paintNet()
+}
+function nightRows(l,wd){
+ const code=l.from.slice(0,3)
+ const valid=[]
+ for(const {p,i} of mp.boarding.get(l.from)||[]){
+  if(p.line!==l.line||!l.via.every((n,j)=>p.seq[p.loop?(i+j+1)%p.seq.length:i+j+1]===n))continue
+  const ring=l.line==='sh:4'?(p.seq[(p.seq.indexOf('sh:宜山路')+1)%p.seq.length]==='sh:虹桥路'?'内':'外'):null
+  for(const [dir,days,first,last,ts] of tickets.timetable.get(l.line+'|'+l.from)||[]){
+   if(last===null||days==='工作日直达')continue
+   if(days==='周五周六延时'&&wd!==5&&wd!==6||days==='周末'&&wd!==0&&wd!==6)continue
+   if(code==='bj:'&&!['常规','全日',wd===5?'星期五':'平常日',wd===0||wd===6?'双休日':'工作日',wd===0?'周日':wd===6?'周六':'工作日'].includes(days))continue
+   if(p.loop){
+    if(!ring||!dir.includes('（'+ring+'）'))continue
+    if(dir.includes('终点')&&!l.via.slice(-1).includes('sh:宜山路')&&l.via.includes('sh:宜山路'))continue
+    if(dir.includes('终点')&&l.from==='sh:宜山路')continue
+   }else{
+    if(!dir.includes('往'))continue
+    const dest=code+dir.split('往').at(-1).replace(/方向$/,'').replace('蟠祥路·','蟠祥路・')
+    if(p.seq.indexOf(dest)<i+l.via.length)continue
+    if(dir.includes('始发')&&p.seq[0]!==code+dir.split('始发')[0])continue
+    if(dir.startsWith('花桥往')&&p.seq[0]!=='sh:花桥'||dir.startsWith('嘉定北往')&&p.seq[0]!=='sh:嘉定北')continue
+   }
+   valid.push({dir,days,first:first===null?null:+first,last:+last,ts})
+  }
+ }
+ const rows=valid.filter(x=>x.days!=='常规'||!valid.some(y=>y.dir===x.dir&&y.days==='周末'))
+ return rows.sort((a,b)=>b.last-a.last)
+}
+function nightCheck(r,d,t,exit,change,wait){
+ const shift=t<180?-1:0,wd=new Date(date(d,shift)).getUTCDay()
+ let ready=t+exit-1440*shift,margin=Infinity,unknown=false,estimate=false,trace=[],miss=false
+ for(const [i,l] of r.legs.entries()){
+  const rows=nightRows(l,wd),row=rows[0]
+  if(!row){unknown=true;trace.push(stationNames.get(l.from)+' · 方向或时刻待核');break}
+  const first=Math.min(...rows.filter(x=>x.first!==null).map(x=>x.first))
+  if(ready<first&&Number.isFinite(first)){trace.push('尚未首发 · '+ttClock(first));ready=first}
+  let diff=row.last-ready
+  trace.push(stationNames.get(l.from)+' '+mp.labels.get(l.line)+' '+row.dir+' · '+ttClock(ready)+' 到站台 / 末 '+ttClock(row.last)+'（'+row.days+'）')
+  margin=Math.min(margin,diff)
+  if(diff<=0){miss=true;break}
+  if(i===r.legs.length-1)break
+  let prev=l.from,meters=0
+  for(const stop of l.via){meters+=nightMeters.get([prev,stop].sort().join('|'))||0;prev=stop}
+  if(!meters){unknown=true;break}
+  let depart=Math.min(row.last,ready+wait)
+  if(l.line.startsWith('bj:')&&row.ts)depart=row.ts.split(',').map(Number).find(x=>x>ready)??row.last
+  const ride=Math.ceil(meters/(l.line==='hz:19'?1000:550))
+  ready=depart+ride+change
+  trace.push('预计候车 '+(depart-(row.last-diff))+' 分 · 乘车约 '+ride+' 分 · 换乘 '+change+' 分')
+  estimate=true
+ }
+ const label=unknown?'待核实':miss?(estimate?'后段可能赶不上':'已到或超过末班时刻'):margin<10?'时间紧':estimate?'预计可赶上':'在末班前'
+ const text=label+(unknown?'':miss?' · 无余量'+(margin<0?'，晚 '+(-margin)+' 分':''):' · 最少余 '+margin+' 分')
+ return {text,trace,miss,unknown,margin,estimate}
+}
+function nightBox(x){
+ if(!x)return ''
+ return '<details class="hop" style="background:#f7f7ef;padding:9px 12px;border-radius:10px"><summary style="color:'+(x.margin>=10&&!x.unknown?'#18584a':'#a14f1c')+'">地铁末班 · '+esc(x.text)+'</summary>'+x.trace.map(s=>'<small style="display:block">'+esc(s)+'</small>').join('')+'<small>以常规运营日推算，未含临时调整。请核对站台公告及末班终点。</small></details>'
+}
+function forRail(a,b,arrival,exit,day,change=6,wait=8){
+ if(!nightMeters||!day||!Number.isFinite(arrival)||!a||!b||a===b||a.slice(0,3)!==b.slice(0,3)||!mp.boarding.has(b))return null
+ const pair=a+'|'+b,k=[pair,arrival,exit,day,change,wait].join('|')
+ if(nightCache.has(k))return nightCache.get(k)
+ if(!nightRoutes.has(pair)){
+  const fast=metroSolve(mp,a,b,false),few=metroSolve(mp,a,b,true)
+  nightRoutes.set(pair,[few,fast].filter(Boolean))
+ }
+ const results=nightRoutes.get(pair).map(r=>nightCheck(r,date(day,Math.floor(arrival/1440)),arrival%1440,exit,change,wait))
+ results.sort((x,y)=>Number(x.unknown)-Number(y.unknown)||y.margin-x.margin)
+ const result=results[0]
+ if(result)result.trace.unshift('列车 '+ttClock(arrival%1440)+' 到达 '+stationNames.get(a)+' · 出站至站台 '+exit+' 分 → '+stationNames.get(b))
+ if(nightCache.size>4000)nightCache.clear()
+ nightCache.set(k,result)
+ return result
+}
+function railNight(train,dest){
+ const a=railwayMetro[train.b]
+ if(!a||!nightMeters)return ''
+ const b=dest?railwayMetro[dest]:a.slice(0,3)+v('railEnd')
+ if(!dest&&!v('railEnd'))return ''
+ const result=forRail(a,b,train.end,Math.ceil(preferences().exit),q.d,+v('railChange'),+v('railWait'))
+ return result?nightBox(result):'<small>地铁末班 · 请核对同城地铁站名与换乘方向。</small>'
+}
+function localNight(r){
+ if(!v('trainArr')||!v('trainDay'))return ''
+ return nightBox(nightCheck(r,v('trainDay'),minutes(v('trainArr')),Math.max(0,+v('trainExit')),Math.max(0,+v('trainChange')),Math.max(0,+v('trainWait'))))
+}
+set('trainDay',today)
+for(const k of ['trainArr','trainDay','trainExit','trainChange','trainWait'])$(k).oninput=()=>{if(mp)metroPaint()}
+if(web)dbLoad()
+</script><style>
+#rail{overflow-y:auto}#rail #guide,#rail #finance{display:flex}
+#guidePanel{background:#f3f7f4;border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;inset:0;margin:0;border-radius:0;box-shadow:none}
+#guidePanel[open]{display:flex;flex-direction:column}
+#guideHeader{display:flex;align-items:center;justify-content:space-between;background:#fdfefd;padding:6px 20px;color:#174d40;gap:12px;border-bottom:1px solid #dee9e3}
+#guideHeader b{font-size:15px}#guideHeader span{font-size:12px;flex:1;color:#64756d}
+#guideHeader button{font-size:14px;white-space:nowrap;background:#e9f4ee;color:#0c5749;padding:7px 15px;border:0;font-weight:600;border-radius:10px}
+#guideHeader button:hover{background:#cce4da}
+#guideFrame{width:100%;flex:1;border:none;min-height:0}
+@media(max-width:1050px){#rail{overflow-x:auto;justify-content:flex-start}#rail button{flex:none;white-space:nowrap}#guideHeader span{display:none}}
+</style>
+<style>
+#feedPanel{width:min(500px,94vw);max-height:90vh;border:0;border-radius:20px;padding:24px;background:#fbfdfb;color:#19473b;box-shadow:0 18px 64px #10282144}
+#feedPanel::backdrop{background:#102d285e}
+#feedPanel p{margin:10px 0}#feedPanel .bar{margin:0}#feedPanel h2{margin:0;font-size:20px}
+#feedPanel p,#feedPanel small{font-size:13px;line-height:1.7}
+#feedPanel .feedcard{background:#e6f3ea;padding:16px;border-radius:13px;margin:16px 0;line-height:1.9;font-size:14px}
+#feedPanel button{padding:8px 14px;border-radius:9px;border:1px solid #ccdfd5;background:white;color:#175844}
+#feedPanel #feed_update{background:#176650;color:white}
+#feedPanel small{display:block;color:#4e6a60;overflow-wrap:anywhere}
+#feedNote{min-height:22px;font-weight:bold}
+#feedPanel button:disabled{opacity:.55}
+#scheduleMatches{font-size:13px;color:#1c684d}
+#scheduleMatches summary{cursor:pointer;padding:6px 2px}
+#guideHeader #feedOpen[hidden]{display:none}
+@media(max-width:760px){#guideHeader{flex-wrap:wrap;padding:5px;gap:4px}#guideHeader b{display:none}#guideHeader button{padding:6px 8px;font-size:12px}}
+</style>
+<dialog id="feedPanel" aria-labelledby="feedTitle">
+<div class="bar"><h2 id="feedTitle">铁路时刻表同步</h2><button onclick="this.closest('dialog').close()">完成</button></div>
+<div class="feedcard"><b id="feedVersion">安装包内置目录</b><div id="feedNumbers">等待首次同步</div><small id="feedRange">未同步时保留内置资料</small></div>
+<details id="farePanel" class="feedcard"><summary style="cursor:pointer"><b>铁路票价模型</b>　<span id="fareStatus">读取中…</span></summary>
+<small id="fareDates"></small><small id="fareCheck"></small>
+<p>只用 12306 常规预售期内的有效报价。相同车次、区间、席别和乘车日只保留一个最新值。近期和相近乘车日权重更高。</p>
+<small>时刻或经停不匹配时暂停估价。每天滚动清理，时刻同步不会重新询价。估价不代表有票或实际支付金额，不参与实时最低价排序。</small>
+</details><div id="feedNote"  role="status">正在读取本地时刻表…</div><small id="feedSource"></small><br><small id="feedLast"></small>
+<p><button id="feed_update">立即检查更新</button> <button id="feed_import">导入 ZIP</button></p>
+<p>每天首次打开自动检查，保持运行也会检查。下载失败时保留本地库。仅导入可信来源的 output_gtfs.zip。</p>
+<p>按始发日期展示，远期计划可能调整。票价、余票和实际开行请核对 12306。多车次名用斜线并列，具体变号站待核。</p>
+<small>中国铁路时刻表 GTFS · wensimehrp (Jeremy Gao)<br>https://github.com/wensimehrp/chinese-railway-gtfs<br>CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/<br>已转换时间格式、筛选日历和异常行程。未使用站点坐标。</small></dialog>
+
+
+<dialog id="guidePanel" aria-label="全程出行手册">
+<div id="guideHeader"><button id="guideClose">‹　返回山海行</button><b>出行手册</b><span id="guideStat">正在打开本机资料…</span><button id="guideImport">从「我的车次」导入</button><button id="feedOpen" hidden>时刻表同步</button><button id="guideRefresh">刷新目录</button></div>
+<iframe id="guideFrame" title="山海行出行手册" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+</dialog>
+<script>
+(()=>{
+const f=document.getElementById('guideFrame'),g=document.getElementById('guidePanel'),s=document.getElementById('guideStat')
+let section='rail'
+function openGuide(k){section=k;s.textContent='正在打开本机资料…';if(!g.open)g.showModal();f.src='旅行助手/index.html?v='+Date.now()+'#'+k}
+document.getElementById('guide').onclick=()=>openGuide('rail')
+document.getElementById('finance').onclick=()=>openGuide('budget')
+document.getElementById('guideClose').onclick=()=>g.close()
+document.getElementById('guideRefresh').onclick=()=>openGuide('rail')
+document.getElementById('guideImport').onclick=()=>{
+ const raw=localStorage.getItem('shanxing1')||''
+ if(!raw.trim()){s.textContent='「我的车次」尚无已保存的清单，演示数据不导入。';return}
+ if(raw.length>80000){s.textContent='清单过大，请分批粘贴。';return}
+ f.contentWindow.postMessage({type:'myTrips',text:raw},'*')
+}
+window.addEventListener('message',event=>{
+ if(!g.open||event.source!==f.contentWindow||!event.data||event.data.type!=='guideState')return
+ s.textContent=String(event.data.note||'').slice(0,140)
+})
+g.addEventListener('close',()=>{f.src='about:blank'})
+})()
+</script>
+<script src="旅行助手/rail/info.js"></script>
+<script src="旅行助手/radius.js"></script><script src="旅行助手/transfer.js"></script><script src="旅行助手/deep.js"></script><script src="旅行助手/home-rail.js"></script>
+<script src="旅行助手/chase.js"></script><script src="旅行助手/fares.js"></script><script src="旅行助手/schedule.js"></script></html>
+
+

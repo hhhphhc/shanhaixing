@@ -1,0 +1,4 @@
+﻿中国铁路 GTFS · wensimehrp (Jeremy Gao)
+https://github.com/wensimehrp/chinese-railway-gtfs/releases/tag/gtfs-20261229-095553
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+output_gtfs.zip 原包未改动。软件在内存中转换日历与时刻并隔离异常记录。仅含时刻等资料，无实时票价、余票。
