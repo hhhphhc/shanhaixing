@@ -2,11 +2,11 @@
 
 山海行 · 错过火车后，沿原车后续停站寻找追车机会，比较接回原车和改乘的时间与费用。出发前，正向搜索最早可达时间，反向推算最晚出发时间，结合 12306 余票、票价和异站接驳估算，寻找低价中转方案。
 
-[完整使用教程](docs/guide.md) · 普通用户请在本仓库 Releases 中选择 Windows 测试版，下载附件 **山海行.exe**。如尚未发布，当前仅提供源码。
+[完整使用教程](docs/guide.md) · 普通用户请下载 [ShanHaiXing-v4.0.0-beta.1.exe](https://github.com/hhhphhc/shanhaixing/releases/download/v4.0.0-beta.1/ShanHaiXing-v4.0.0-beta.1.exe)（Windows 测试版，未签名）。校验值见同页 `SHA256SUMS.txt`。
 
 **GitHub 源码版** · 采用精简站表，单文件版自带时刻表，首次启动无需联网下载。使用中文全站名查询，拼音和同城异站覆盖有限。
 
-**V4 讲解视频**（在 [Releases](https://github.com/hhhphhc/ShanHaiXing/releases) 页面的附件中下载）：`山海行V4-精华版.mp4`（3 分钟，建议先看）· `山海行V4-完整版.mp4`（10 分 31 秒）· 对应 `.srt` 中文字幕 · `山海行V4-封面.png`。两版均为 1080p，画面为界面回放与历史查询演示，不含 EXE 双击启动与实时联网查票过程。
+**V4 讲解视频**（[Releases 页面](https://github.com/hhhphhc/shanhaixing/releases/tag/v4.0.0-beta.1)）：[精华版 3 分钟](https://github.com/hhhphhc/shanhaixing/releases/download/v4.0.0-beta.1/ShanHaiXing-v4.0.0-beta.1-highlight-3min.mp4)（建议先看）· [完整版 10 分 31 秒](https://github.com/hhhphhc/shanhaixing/releases/download/v4.0.0-beta.1/ShanHaiXing-v4.0.0-beta.1-full-10min.mp4) · 对应 `.srt` 中文字幕 · 视频封面 PNG。两版均为 1080p，画面为界面回放与历史查询演示，不含 EXE 双击启动与实时联网查票过程。
 
 旧版演示：[2 分 35 秒中文讲解](docs/demo.mp4) · [中文字幕](docs/demo.zh-CN.srt) · [两轮提速实测](docs/benchmark.md) · [七条线路对比](docs/routes.md)
 
@@ -39,7 +39,7 @@
 
 ## 单文件版
 
-Windows x64 双击山海行.exe 即可。维护者可用 Windows PowerShell 运行 .\single.ps1 构建。详见[数据分发](docs/distribution.md)。
+Windows x64 下载后双击主程序即可。维护者可用 Windows PowerShell 运行 .\single.ps1 构建。详见[数据分发](docs/distribution.md)。
 
 ## 从源码运行
 
